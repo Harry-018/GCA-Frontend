@@ -18,9 +18,7 @@ const AdmissionToolbar = ({
   return (
     <div
       className={`flex w-full flex-wrap items-center gap-3 py-4 ${
-        selectionDisabled
-          ? "sm:flex-nowrap"
-          : "md:flex-nowrap"
+        selectionDisabled ? "sm:flex-nowrap" : "md:flex-nowrap"
       }`}
     >
       {/* Status pills — own row on small/tablet, shares row (right side) with Check Multiple on laptop */}

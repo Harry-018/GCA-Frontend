@@ -74,10 +74,7 @@ const Admission = () => {
   );
 
   const usesLoaderData =
-    page === 1 &&
-    limit === 10 &&
-    activeStatus === "Pending" &&
-    search === "";
+    page === 1 && limit === 10 && activeStatus === "Pending" && search === "";
 
   const { data: applicationsResult, isFetching: loading } = useQuery({
     queryKey: queryKeys.preEnrollment.applications(filters),
