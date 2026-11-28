@@ -9,6 +9,7 @@ import Vision from "../Components/LandingpageComponents/Home/Vision";
 import HymnSection from "../Components/LandingpageComponents/Home/HymnSection";
 import WhyChooseUs from "../Components/LandingpageComponents/Home/WhyChooseUs";
 import Activities from "../Components/LandingpageComponents/Home/Activities";
+import RevealOnScroll from "../Components/LandingpageComponents/RevealOnScroll";
 import HomeSidebar from "../Components/HomeSidebar";
 import Footer from "../Components/Footer";
 import LoginHeader from "../Components/LoginHeader";
@@ -67,101 +68,113 @@ const HomePage = () => {
         </div>
 
         {/* Academic Programs */}
-        <div className="flex flex-col items-center pt-5 bg-egg">
-          <div className="flex w-full max-w-full flex-col lg:gap-5">
-            <div className="flex w-full justify-center">
-              <h2 className="px-5 font-[SuperJoyful] uppercase text-parent-green text-lg leading-tight sm:text-xl md:text-4xl">
-                Academic Programs
-              </h2>
-            </div>
+        <RevealOnScroll>
+          <div className="flex flex-col items-center pt-5 bg-egg">
+            <div className="flex w-full max-w-full flex-col lg:gap-5">
+              <div className="flex w-full justify-center">
+                <h2 className="px-5 font-[SuperJoyful] uppercase text-parent-green text-lg leading-tight sm:text-xl md:text-4xl">
+                  Academic Programs
+                </h2>
+              </div>
 
-            <Suspense fallback={<AcademicProgramsSkeleton />}>
-              <Await resolve={acadprog}>
-                {(programs) => (
-                  <div className="no-scrollbar flex snap-x snap-mandatory justify-start gap-5 overflow-x-auto px-5 py-5 sm:justify-center">
-                    <div className="grid w-max grid-flow-col auto-cols-[calc(100vw-2.5rem)] gap-5 sm:w-full sm:max-w-7xl sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-2 lg:grid-cols-3">
-                      {(programs ?? []).map((program) => (
-                        <AcademicCard
-                          key={program.program_id}
-                          card={{
-                            program: program.grade_level_name,
-                            ages: `${program.min_age}–${program.max_age}`,
-                            description: program.description,
-                          }}
-                          image={optimizeCloudinaryImage(
-                            program.image_url || "/image/nursery.webp",
-                            800,
-                          )}
-                        />
-                      ))}
+              <Suspense fallback={<AcademicProgramsSkeleton />}>
+                <Await resolve={acadprog}>
+                  {(programs) => (
+                    <div className="no-scrollbar flex snap-x snap-mandatory justify-start gap-5 overflow-x-auto px-5 py-5 sm:justify-center">
+                      <div className="grid w-max grid-flow-col auto-cols-[calc(100vw-2.5rem)] gap-5 sm:w-full sm:max-w-7xl sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-2 lg:grid-cols-3">
+                        {(programs ?? []).map((program) => (
+                          <AcademicCard
+                            key={program.program_id}
+                            card={{
+                              program: program.grade_level_name,
+                              ages: `${program.min_age}–${program.max_age}`,
+                              description: program.description,
+                            }}
+                            image={optimizeCloudinaryImage(
+                              program.image_url || "/image/nursery.webp",
+                              800,
+                            )}
+                          />
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
-              </Await>
-            </Suspense>
+                  )}
+                </Await>
+              </Suspense>
+            </div>
           </div>
-        </div>
+        </RevealOnScroll>
 
-        <Suspense fallback={<ActivitiesSkeleton />}>
-          <Await resolve={childact}>
-            {(activities) => (
-              <Activities
-                title=" ACTIVITY GALLERY"
-                activities={activities ?? []}
-              />
-            )}
-          </Await>
-        </Suspense>
+        <RevealOnScroll delay={80}>
+          <Suspense fallback={<ActivitiesSkeleton />}>
+            <Await resolve={childact}>
+              {(activities) => (
+                <Activities
+                  title=" ACTIVITY GALLERY"
+                  activities={activities ?? []}
+                />
+              )}
+            </Await>
+          </Suspense>
+        </RevealOnScroll>
 
         {/* Mission & Vision */}
-        <Suspense fallback={<MissionVisionSkeleton />}>
-          <Await resolve={missionvision}>
-            {(content) => (
-              <div className="flex w-full flex-col">
-                <Mission
-                  image="/image/bb.webp"
-                  overlay="/image/90.webp"
-                  label="Our Mission"
-                  title={content?.mission_title ?? "Our Mission"}
-                  description={content?.mission_body ?? ""}
-                />
+        <RevealOnScroll delay={100}>
+          <Suspense fallback={<MissionVisionSkeleton />}>
+            <Await resolve={missionvision}>
+              {(content) => (
+                <div className="flex w-full flex-col">
+                  <Mission
+                    image="/image/bb.webp"
+                    overlay="/image/90.webp"
+                    label="Our Mission"
+                    title={content?.mission_title ?? "Our Mission"}
+                    description={content?.mission_body ?? ""}
+                  />
 
-                <Vision
-                  image="/image/nut.webp"
-                  overlay="/image/123.webp"
-                  label="Our Vision"
-                  title={content?.vision_title ?? "Our Vision"}
-                  description={content?.vision_body ?? ""}
-                />
-              </div>
-            )}
-          </Await>
-        </Suspense>
+                  <Vision
+                    image="/image/nut.webp"
+                    overlay="/image/123.webp"
+                    label="Our Vision"
+                    title={content?.vision_title ?? "Our Vision"}
+                    description={content?.vision_body ?? ""}
+                  />
+                </div>
+              )}
+            </Await>
+          </Suspense>
+        </RevealOnScroll>
 
         {/* Hymn Section */}
-        <Suspense fallback={<HymnSkeleton />}>
-          <Await resolve={video}>
-            {(content) => (
-              <div className="flex flex-col bg-egg pt-15 pb-0 -mb-10">
-                <HymnSection
-                  title={content?.video_title || "Grace Christian Academy Hymn"}
-                  videoSrc={content?.videourl}
-                />
-              </div>
-            )}
-          </Await>
-        </Suspense>
+        <RevealOnScroll delay={120}>
+          <Suspense fallback={<HymnSkeleton />}>
+            <Await resolve={video}>
+              {(content) => (
+                <div className="flex flex-col bg-egg pt-15 pb-0 -mb-10">
+                  <HymnSection
+                    title={
+                      content?.video_title || "Grace Christian Academy Hymn"
+                    }
+                    videoSrc={content?.videourl}
+                  />
+                </div>
+              )}
+            </Await>
+          </Suspense>
+        </RevealOnScroll>
 
-        <Suspense fallback={<WhyChooseUsSkeleton />}>
-          <Await resolve={reasons}>
-            {(items) => (
-              <WhyChooseUs
-                title="WHY PARENTS CHOOSE US"
-                reasons={(items ?? []).map((item) => item.reasons)}
-              />
-            )}
-          </Await>
-        </Suspense>
+        <RevealOnScroll delay={140}>
+          <Suspense fallback={<WhyChooseUsSkeleton />}>
+            <Await resolve={reasons}>
+              {(items) => (
+                <WhyChooseUs
+                  title="WHY PARENTS CHOOSE US"
+                  reasons={(items ?? []).map((item) => item.reasons)}
+                />
+              )}
+            </Await>
+          </Suspense>
+        </RevealOnScroll>
 
         <Footer admissionStatus={banner?.enrollment_status ?? "Close"} />
       </div>
