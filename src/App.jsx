@@ -43,12 +43,12 @@ const AdmissionPage = lazy(() => import("./LandingPage/AdmissionPage.jsx"));
 const TransportationPage = lazy(
   () => import("./LandingPage/TransportationPage.jsx"),
 );
+const TuitionPage = lazy(() => import("./LandingPage/TuitionPage.jsx"));
 const EmailVerificationPage = lazy(
   () => import("./LandingPage/emailVerification.jsx"),
 );
 const FormPage = lazy(() => import("./LandingPage/FormPage.jsx"));
 const ThanksforApply = lazy(() => import("./LandingPage/ThanksforApply.jsx"));
-const TuitionPage = lazy(() => import("./LandingPage/TuitionPage.jsx"));
 const TeacherRegistrationPage = lazy(
   () => import("./LandingPage/TeacherRegistrationPage.jsx"),
 );

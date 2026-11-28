@@ -78,6 +78,35 @@ const PaymentOptionSection = ({
     };
   }, [student.grade_level_id, onOptionsLoaded]);
 
+  // Default to the first available option once choices load. Keep an existing
+  // valid selection (including one restored from a saved draft), but replace a
+  // stale one after the grade level changes.
+  useEffect(() => {
+    if (loading || error || paymentOptions.length === 0) return;
+
+    const selected = String(student.gradelevel_paymentoption_id ?? "");
+    const hasValidSelection = paymentOptions.some((option) => {
+      const optionId = String(option.gradelevel_paymentoption_id ?? "");
+
+      return optionId !== "" && optionId === selected;
+    });
+
+    if (hasValidSelection) return;
+
+    const firstId = paymentOptions[0]?.gradelevel_paymentoption_id;
+
+    if (firstId === undefined || firstId === null || firstId === "") return;
+
+    onChange?.(index, "gradelevel_paymentoption_id", firstId);
+  }, [
+    loading,
+    error,
+    paymentOptions,
+    student.gradelevel_paymentoption_id,
+    index,
+    onChange,
+  ]);
+
   const studentLabel = getStudentLabel(student, index);
 
   return (

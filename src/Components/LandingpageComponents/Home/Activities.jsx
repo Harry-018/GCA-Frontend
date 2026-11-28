@@ -1,86 +1,86 @@
-import {
-  BookOpenCheck,
-  ChevronLeft,
-  ChevronRight,
-  Dumbbell,
-  HeartHandshake,
-  Sparkles,
-} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-const ACTIVITY_ICONS = [BookOpenCheck, Dumbbell, HeartHandshake, Sparkles];
+import { optimizeCloudinaryImage } from "../../../lib/cloudinary.js";
 
-const Activities = ({ title, activities }) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [maxIndex, setMaxIndex] = useState(0);
-  const [slideWidth, setSlideWidth] = useState(0);
-  const viewportRef = useRef(null);
-  const trackRef = useRef(null);
-  const isPaused = useRef(false);
+const FALLBACK_IMAGE = "/image/nursery.webp";
+const COLLAPSED_HEIGHT = 600;
+
+const CARD_STYLES = [
+  "-rotate-2 lg:translate-y-3",
+  "rotate-1 lg:-translate-y-2",
+  "-rotate-1 lg:translate-y-5",
+  "rotate-2 lg:-translate-y-4",
+  "rotate-1 lg:translate-y-2",
+  "-rotate-2 lg:-translate-y-1",
+];
+
+const ActivityPhoto = ({ activity, index }) => {
+  const image = optimizeCloudinaryImage(
+    activity.activity_image || FALLBACK_IMAGE,
+    800,
+  );
+
+  return (
+    <figure
+      className={`group relative flex h-[340px] w-[340px] max-w-[86vw] shrink-0 snap-center flex-col bg-[#fdfcf9] p-3 pb-4 shadow-[0_18px_35px_rgba(12,36,35,0.18)] ring-1 ring-black/5 transition duration-300 hover:z-10 hover:rotate-0 hover:translate-y-0 hover:shadow-[0_24px_45px_rgba(12,36,35,0.24)] sm:w-[360px] lg:w-[310px] xl:w-[340px] ${CARD_STYLES[index % CARD_STYLES.length]}`}
+    >
+      <div className="h-[72%] min-h-0 w-full overflow-hidden rounded-sm bg-[#252623]">
+        <img
+          src={image}
+          alt={activity.activity_title || "Children activity"}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      </div>
+
+      <figcaption className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1 px-2 pt-2 text-center">
+        <span className="font-[PoppinsBold] text-[10px] leading-none tracking-[0.2em] text-lime-dark uppercase">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <h3 className="line-clamp-1 font-[PoppinsBold] text-sm leading-tight text-parent-green sm:text-base">
+          {activity.activity_title}
+        </h3>
+        <p className="line-clamp-2 text-[11px] leading-tight text-neutral-600 sm:text-xs">
+          {activity.activity_description}
+        </p>
+      </figcaption>
+    </figure>
+  );
+};
+
+const Activities = ({ title, activities = [] }) => {
+  const [expanded, setExpanded] = useState(false);
+  const [canExpand, setCanExpand] = useState(false);
+  const [contentHeight, setContentHeight] = useState(COLLAPSED_HEIGHT);
+  const galleryRef = useRef(null);
 
   useEffect(() => {
-    const updateCarousel = () => {
-      const viewport = viewportRef.current;
-      const card = trackRef.current?.children[0];
+    const measure = () => {
+      const gallery = galleryRef.current;
 
-      if (!viewport || !card) return;
+      if (!gallery) return;
 
-      const cardGap = trackRef.current?.children[1]
-        ? trackRef.current.children[1].offsetLeft -
-          card.offsetLeft -
-          card.offsetWidth
-        : 12;
-      const measuredSlideWidth = card.offsetWidth + cardGap;
+      const fullHeight = gallery.scrollHeight;
 
-      setSlideWidth(measuredSlideWidth);
-      const visibleCards = Math.max(
-        1,
-        Math.floor((viewport.clientWidth + cardGap) / measuredSlideWidth),
-      );
-      const nextMaxIndex = Math.max(0, activities.length - visibleCards);
-
-      setMaxIndex(nextMaxIndex);
-      setCurrentIndex((index) => Math.min(index, nextMaxIndex));
+      setContentHeight(fullHeight);
+      setCanExpand(fullHeight > COLLAPSED_HEIGHT);
     };
 
-    updateCarousel();
-    window.addEventListener("resize", updateCarousel);
+    measure();
+    window.addEventListener("resize", measure);
 
-    return () => window.removeEventListener("resize", updateCarousel);
+    return () => window.removeEventListener("resize", measure);
   }, [activities.length]);
 
-  const scrollToActivity = (index) => {
-    setCurrentIndex(Math.min(index, maxIndex));
-  };
-
-  useEffect(() => {
-    if (maxIndex === 0) return undefined;
-
-    const timer = setInterval(() => {
-      if (isPaused.current) return;
-
-      setCurrentIndex((index) => {
-        return index >= maxIndex ? 0 : index + 1;
-      });
-    }, 4500);
-
-    return () => clearInterval(timer);
-  }, [maxIndex]);
-
-  const showPrevious = () => {
-    scrollToActivity(currentIndex <= 0 ? maxIndex : currentIndex - 1);
-  };
-
-  const showNext = () => {
-    scrollToActivity(currentIndex >= maxIndex ? 0 : currentIndex + 1);
-  };
+  if (!activities.length) return null;
 
   return (
     <section
       aria-labelledby="children-activities-title"
-      className="w-full bg-egg px-5 py-12 sm:px-10 sm:py-16"
+      className="min-h-[660px] w-full bg-egg px-5 py-12 sm:min-h-[700px] sm:px-10 sm:py-16 lg:min-h-[950px]"
     >
-      <div className="mx-auto flex w-full max-w-7xl flex-col items-center">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
         <div className="flex w-full flex-col items-center gap-3 text-center">
           <span className="font-[PoppinsBold] text-xs uppercase tracking-[0.2em] text-lime-dark">
             Learn · Play · Grow
@@ -94,109 +94,58 @@ const Activities = ({ title, activities }) => {
           <span className="h-1 w-12 rounded-full bg-lime-dark/70" />
         </div>
 
-        <div className="relative w-full max-w-6xl py-7 sm:py-8">
-          {maxIndex > 0 && (
-            <button
-              type="button"
-              onClick={showPrevious}
-              aria-label="Previous activity"
-              className="absolute left-0 top-1/2 z-20 hidden h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-white text-parent-green transition hover:scale-105 hover:bg-parent-green hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-parent-green sm:flex"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-          )}
+        {/* Phone: swipeable row of photo prints. */}
+        <div className="no-scrollbar -mx-5 overflow-x-auto px-10 pb-12 pt-10 sm:-mx-10 sm:px-20 lg:hidden">
+          <div className="mx-auto flex w-max snap-x snap-mandatory gap-4">
+            {activities.map((activity, index) => (
+              <ActivityPhoto
+                key={activity.activity_id ?? index}
+                activity={activity}
+                index={index}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop: scattered, slightly rotated photo prints. */}
+        <div className="relative hidden lg:-mx-10 lg:block xl:mx-0">
           <div
-            ref={viewportRef}
-            role="region"
-            aria-label="Children activities"
-            onMouseEnter={() => {
-              isPaused.current = true;
+            ref={galleryRef}
+            data-activity-gallery
+            className="overflow-hidden py-20 transition-[max-height] duration-700 ease-in-out"
+            style={{
+              maxHeight: `${expanded ? contentHeight : COLLAPSED_HEIGHT}px`,
             }}
-            onMouseLeave={() => {
-              isPaused.current = false;
-            }}
-            onFocus={() => {
-              isPaused.current = true;
-            }}
-            onBlur={() => {
-              isPaused.current = false;
-            }}
-            className="min-w-0 overflow-hidden px-1 py-2 sm:px-5"
           >
             <div
-              ref={trackRef}
-              className={`flex gap-3 transition-transform duration-500 ease-out sm:gap-4 ${maxIndex === 0 ? "justify-center" : ""}`}
-              style={{
-                transform: `translateX(-${currentIndex * slideWidth}px)`,
-              }}
+              data-activity-cards
+              className="flex flex-wrap items-start justify-center gap-4 lg:gap-2 xl:gap-4"
             >
-              {activities.map((activity, index) => {
-                const Icon = ACTIVITY_ICONS[index % ACTIVITY_ICONS.length];
-
-                return (
-                  <div
-                    key={activity.title}
-                    className="group relative flex h-56 w-full shrink-0 flex-col justify-end overflow-hidden rounded-3xl border-2 border-white bg-forest-green text-white transition-transform duration-300 hover:-translate-y-1 sm:h-64 sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
-                  >
-                    <img
-                      src={activity.image}
-                      alt={activity.title}
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-
-                    <div className="absolute inset-0 bg-linear-to-t from-[#0c2423]/95 via-[#0c2423]/35 to-transparent" />
-
-                    <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-white/30 bg-[#10271d]/45 px-3 py-1.5 text-xs font-[PoppinsBold] uppercase tracking-wider text-white backdrop-blur-md">
-                      <Icon
-                        aria-hidden="true"
-                        className="h-4 w-4 text-lime-green"
-                        strokeWidth={2}
-                      />
-                      <span>Activity {String(index + 1).padStart(2, "0")}</span>
-                    </div>
-
-                    <div className="relative z-10 min-w-0 px-5 pb-5 pt-12">
-                      <h3 className="font-[PoppinsBold] text-base leading-tight sm:text-lg">
-                        {activity.title}
-                      </h3>
-                      <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-white/85 sm:text-sm">
-                        {activity.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
+              {activities.map((activity, index) => (
+                <ActivityPhoto
+                  key={activity.activity_id ?? index}
+                  activity={activity}
+                  index={index}
+                />
+              ))}
             </div>
           </div>
 
-          {maxIndex > 0 && (
-            <button
-              type="button"
-              onClick={showNext}
-              aria-label="Next activity"
-              className="absolute right-0 top-1/2 z-20 hidden h-11 w-11 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-white text-parent-green transition hover:scale-105 hover:bg-parent-green hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-parent-green sm:flex"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
+          {canExpand && !expanded && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-linear-to-t from-egg via-egg/80 to-transparent" />
           )}
         </div>
 
-        {maxIndex > 0 && (
-          <div
-            className="flex items-center gap-2"
-            aria-label="Activity slides"
-          >
-            {Array.from({ length: maxIndex + 1 }).map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                onClick={() => scrollToActivity(index)}
-                aria-label={`Show activity group ${index + 1}`}
-                aria-current={index === currentIndex ? "true" : undefined}
-                className={`flex h-6 items-center rounded-full transition-all duration-300 before:h-2 before:rounded-full before:transition-all ${index === currentIndex ? "w-7 before:w-7 before:bg-swamp-green" : "w-6 before:w-2 before:bg-swamp-green/25 hover:before:bg-swamp-green/50"}`}
-              />
-            ))}
+        {canExpand && (
+          <div className="flex justify-center">
+            <button
+              type="button"
+              onClick={() => setExpanded((value) => !value)}
+              aria-expanded={expanded}
+              className="rounded-full bg-parent-green px-7 py-2 font-[PoppinsBold] text-xs tracking-wide text-white transition hover:bg-parent-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-parent-green"
+            >
+              {expanded ? "See Less" : "See More"}
+            </button>
           </div>
         )}
       </div>

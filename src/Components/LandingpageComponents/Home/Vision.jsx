@@ -10,6 +10,7 @@ const Vision = ({ image, overlay, label, title, description }) => {
             <img
               src={image}
               alt="Children learning together"
+              loading="lazy"
               className="h-full w-full object-cover brightness-90"
             />
           </div>
@@ -19,6 +20,7 @@ const Vision = ({ image, overlay, label, title, description }) => {
               <img
                 src={overlay}
                 alt="Additional campus photo"
+                loading="lazy"
                 className="h-full w-full object-cover"
               />
             </div>

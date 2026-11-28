@@ -67,46 +67,50 @@ export const admissionPageLoader = async () => {
 };
 
 export const landingPageLoader = async () => {
+  // Start every request immediately. Awaiting the banner before creating the
+  // stream promises serialized the API calls and made the below-fold sections
+  // arrive one banner-latency later than they did before the caching work.
+  const bannerPromise = admissionPageLoader();
+
+  // Below-fold sections stream independently with skeleton fallbacks.
+  const acadprog = stream({
+    queryKey: queryKeys.homepage.academicPrograms,
+    queryFn: getAcademicPrograms,
+    transform: asArray,
+    fallback: [],
+  });
+  const childact = stream({
+    queryKey: queryKeys.homepage.childrenActivities,
+    queryFn: getChildrenActivities,
+    transform: (result) => asArray(result?.r),
+    fallback: [],
+  });
+  const missionvision = stream({
+    queryKey: queryKeys.homepage.missionVision,
+    queryFn: getMissionVision,
+    transform: firstOrNull,
+    fallback: null,
+  });
+  const reasons = stream({
+    queryKey: queryKeys.homepage.reasons,
+    queryFn: getReasons,
+    transform: asArray,
+    fallback: [],
+  });
+  const video = stream({
+    queryKey: queryKeys.homepage.video,
+    queryFn: getVideo,
+    transform: firstOrNull,
+    fallback: null,
+  });
+
   // The hero is the LCP element, so await the banner and paint it once with
   // final content. Streaming it caused a late repaint and regressed LCP.
-  const banner = await admissionPageLoader();
+  const banner = await bannerPromise;
 
   preloadHeroImage(banner?.banner_image || "/image/kinder.webp");
 
-  return {
-    banner,
-    // Below-fold sections stream independently with skeleton fallbacks.
-    acadprog: stream({
-      queryKey: queryKeys.homepage.academicPrograms,
-      queryFn: getAcademicPrograms,
-      transform: asArray,
-      fallback: [],
-    }),
-    childact: stream({
-      queryKey: queryKeys.homepage.childrenActivities,
-      queryFn: getChildrenActivities,
-      transform: (result) => asArray(result?.r),
-      fallback: [],
-    }),
-    missionvision: stream({
-      queryKey: queryKeys.homepage.missionVision,
-      queryFn: getMissionVision,
-      transform: firstOrNull,
-      fallback: null,
-    }),
-    reasons: stream({
-      queryKey: queryKeys.homepage.reasons,
-      queryFn: getReasons,
-      transform: asArray,
-      fallback: [],
-    }),
-    video: stream({
-      queryKey: queryKeys.homepage.video,
-      queryFn: getVideo,
-      transform: firstOrNull,
-      fallback: null,
-    }),
-  };
+  return { banner, acadprog, childact, missionvision, reasons, video };
 };
 
 // Grade levels are awaited (small, needed for tabs), then all tuition requests

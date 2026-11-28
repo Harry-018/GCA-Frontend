@@ -7,9 +7,20 @@ const SideBanner = ({
   icon: Icon,
   to,
 }) => {
-  const content = (
+  const renderContent = (gradient) => (
     <>
-      <div className="absolute inset-0 bg-linear-to-b transition-opacity duration-300 group-hover:opacity-75" />
+      <img
+        src={image}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div
+        className="absolute inset-0 bg-linear-to-b transition-opacity duration-300 group-hover:opacity-75"
+        style={{ backgroundImage: gradient }}
+      />
 
       <div className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-3 px-4 text-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-swamp-green/25 backdrop-blur-md transition-colors duration-300 group-hover:bg-swamp-green/40">
@@ -30,8 +41,7 @@ const SideBanner = ({
     </>
   );
 
-  const className =
-    "group relative hidden overflow-hidden rounded-2xl bg-cover bg-center lg:flex";
+  const className = "group relative hidden overflow-hidden rounded-2xl lg:flex";
 
   if (to) {
     return (
@@ -39,23 +49,19 @@ const SideBanner = ({
         to={to}
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         className={className}
-        style={{
-          backgroundImage: `linear-gradient(180deg, rgba(20,30,29,.50), rgba(20,30,29,.55)), url('${image}')`,
-        }}
       >
-        {content}
+        {renderContent(
+          "linear-gradient(180deg, rgba(20,30,29,.50), rgba(20,30,29,.55))",
+        )}
       </Link>
     );
   }
 
   return (
-    <div
-      className={className}
-      style={{
-        backgroundImage: `linear-gradient(180deg, rgba(20,30,29,.15), rgba(20,30,29,.55)), url('${image}')`,
-      }}
-    >
-      {content}
+    <div className={className}>
+      {renderContent(
+        "linear-gradient(180deg, rgba(20,30,29,.15), rgba(20,30,29,.55))",
+      )}
     </div>
   );
 };
