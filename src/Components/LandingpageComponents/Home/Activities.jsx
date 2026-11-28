@@ -87,7 +87,7 @@ const Activities = ({ title, activities = [] }) => {
           </span>
           <h2
             id="children-activities-title"
-            className="text-center font-[SuperJoyful] uppercase text-xl leading-tight text-parent-green sm:text-2xl md:text-3xl"
+            className="text-center font-[SuperJoyful] uppercase text-lg leading-tight text-parent-green sm:text-xl md:text-4xl"
           >
             {title}
           </h2>
