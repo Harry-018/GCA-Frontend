@@ -144,6 +144,7 @@ const SectionInformation = () => {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadSection();
     loadTargetGradeLevels();
     loadTeachers();
@@ -390,14 +391,18 @@ const SectionInformation = () => {
       />
 
       {/* Promote Student */}
-      <PromoteStudentModal
-        isOpen={isPromoteStudentOpen}
-        onClose={() => setIsPromoteStudentOpen(false)}
-        selectedStudentIds={selectedStudentIds}
-        gradeLevels={gradeLevels}
-        currentSyGradeLevelId={section?.sy_grade_level_id}
-        onPromote={handlePromoteStudents}
-      />
+      {isPromoteStudentOpen && (
+        <PromoteStudentModal
+          isOpen={isPromoteStudentOpen}
+          onClose={() => setIsPromoteStudentOpen(false)}
+          selectedStudentIds={selectedStudentIds}
+          gradeLevels={gradeLevels}
+          currentSyGradeLevelId={section?.sy_grade_level_id}
+          currentGradeLevelName={section?.grade_level_name}
+          currentGradeLevelOrder={section?.grade_level_order}
+          onPromote={handlePromoteStudents}
+        />
+      )}
       <PromotionErrorModal
         isOpen={isPromotionErrorOpen}
         errorMessage={promotionErrorMessage}
