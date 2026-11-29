@@ -1,18 +1,31 @@
 import React, { useState } from "react";
 import { X } from "lucide-react";
 
+import {
+  ANNOUNCEMENT_TIME_OPTIONS,
+  ANNOUNCEMENT_TIME_RANGE_LABEL,
+  formatAnnouncementTime,
+  isAllowedAnnouncementTime,
+  normalizeAnnouncementTime,
+} from "./announcementTimes.js";
+
+const emptyForm = {
+  title: "",
+  eventDate: "",
+  startTime: "",
+  endTime: "",
+  venue: "",
+  description: "",
+};
+
 const AddAnnouncementModal = ({ isOpen, onClose, onAdd }) => {
-  const [formData, setFormData] = useState({
-    title: "",
-    eventDate: "",
-    startTime: "",
-    endTime: "",
-    venue: "",
-    description: "",
-  });
+  const [formData, setFormData] = useState(emptyForm);
+  const [timeError, setTimeError] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+
+    setTimeError("");
 
     setFormData((prev) => ({
       ...prev,
@@ -24,16 +37,27 @@ const AddAnnouncementModal = ({ isOpen, onClose, onAdd }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    onAdd?.(formData);
+    if (
+      !isAllowedAnnouncementTime(formData.startTime) ||
+      !isAllowedAnnouncementTime(formData.endTime)
+    ) {
+      setTimeError(`Time must be between ${ANNOUNCEMENT_TIME_RANGE_LABEL}.`);
+      return;
+    }
 
-    setFormData({
-      title: "",
-      eventDate: "",
-      startTime: "",
-      endTime: "",
-      venue: "",
-      description: "",
+    if (formData.endTime <= formData.startTime) {
+      setTimeError("End time must be after start time.");
+      return;
+    }
+
+    onAdd?.({
+      ...formData,
+      startTime: normalizeAnnouncementTime(formData.startTime),
+      endTime: normalizeAnnouncementTime(formData.endTime),
     });
+
+    setFormData(emptyForm);
+    setTimeError("");
   };
 
   if (!isOpen) return null;
@@ -42,25 +66,6 @@ const AddAnnouncementModal = ({ isOpen, onClose, onAdd }) => {
     "w-full rounded-lg border border-parent-accent/25 bg-bone px-3 py-2 text-xs text-gray-700 outline-none focus:border-parent-green focus:ring-1 focus:ring-parent-accent";
 
   const labelStyle = "text-2xs text-gray-600";
-
-  const timeOptions = Array.from({ length: 48 }, (_, index) => {
-    const hour = Math.floor(index / 4);
-    const minute = index % 2 === 0 ? "00" : "30";
-
-    return `${String(hour).padStart(2, "0")}:${minute}`;
-  });
-
-  const formatTime = (time) => {
-    const [hour, minute] = time.split(":");
-
-    const date = new Date();
-    date.setHours(Number(hour), Number(minute));
-
-    return date.toLocaleTimeString("en-US", {
-      hour: "numeric",
-      minute: "2-digit",
-    });
-  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 p-4">
@@ -136,9 +141,9 @@ const AddAnnouncementModal = ({ isOpen, onClose, onAdd }) => {
               >
                 <option value="">Select Time</option>
 
-                {timeOptions.map((time) => (
+                {ANNOUNCEMENT_TIME_OPTIONS.map((time) => (
                   <option key={time} value={time}>
-                    {formatTime(time)}
+                    {formatAnnouncementTime(time)}
                   </option>
                 ))}
               </select>
@@ -160,14 +165,20 @@ const AddAnnouncementModal = ({ isOpen, onClose, onAdd }) => {
               >
                 <option value="">Select Time</option>
 
-                {timeOptions.map((time) => (
+                {ANNOUNCEMENT_TIME_OPTIONS.map((time) => (
                   <option key={time} value={time}>
-                    {formatTime(time)}
+                    {formatAnnouncementTime(time)}
                   </option>
                 ))}
               </select>
             </div>
           </div>
+
+          {timeError && (
+            <p role="alert" className="-mt-3 text-[11px] text-red-600">
+              {timeError}
+            </p>
+          )}
 
           {/* Venue */}
           <div className="flex flex-col gap-1.5">

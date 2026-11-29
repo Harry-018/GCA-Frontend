@@ -135,8 +135,11 @@ const Grades = () => {
             studentId: matchedStudent.studentId || studentId,
           },
           attendance: {
-            totalDays: "—",
-            absences: "—",
+            totalDays:
+              matchedStudent.attendance?.totalDays ??
+              matchedStudent.schoolYear?.totalDays ??
+              "—",
+            absences: matchedStudent.attendance?.absences ?? "—",
           },
           developments,
           remarks,

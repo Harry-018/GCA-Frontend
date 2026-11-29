@@ -6,7 +6,7 @@ const NAV_ITEMS = [
     label: "Home",
     key: "home",
     path: "/admin/website",
-    subTabs: ["home", "mission-vision", "activities"],
+    subTabs: ["home", "mission-vision", "activities", "faqs"],
   },
   {
     label: "Transportation",

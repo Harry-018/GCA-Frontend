@@ -1,5 +1,11 @@
 import React from "react";
 
+import {
+  FROM_TIME_OPTIONS,
+  TO_TIME_OPTIONS,
+  formatTime,
+} from "../../../lib/scheduleTimes.js";
+
 const ApproveApplicantModal = ({
   applicant,
   schedule = { date: "", from: "", to: "" },
@@ -12,6 +18,10 @@ const ApproveApplicantModal = ({
   scheduleTitle = "Submission and assessment schedule:",
   cancelLabel = "Cancel",
   approveLabel = "Approve",
+  usedTimes = new Set(),
+  availabilityLoading = false,
+  availabilityError = false,
+  canApprove,
 }) => {
   if (!applicant) return null;
 
@@ -21,7 +31,15 @@ const ApproveApplicantModal = ({
     Boolean(schedule.to) &&
     schedule.to > schedule.from;
 
+  const availabilityBlocked =
+    !schedule.date || availabilityLoading || availabilityError;
+
+  const hasBookedSelection =
+    usedTimes.has(schedule.from) || usedTimes.has(schedule.to);
+
+  const isApproveEnabled = canApprove ?? isScheduleComplete;
   const today = new Date().toISOString().split("T")[0];
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 px-4">
       <div className="w-full max-w-102.5 rounded-2xl bg-bone px-6 py-5 shadow-[0_4px_12px_rgba(0,0,0,0.2)]">
@@ -69,20 +87,33 @@ const ApproveApplicantModal = ({
 
               <select
                 value={schedule.from}
-                onChange={(event) =>
-                  onScheduleChange("from", event.target.value)
-                }
-                className="h-8 w-full rounded-lg border border-gray-400 bg-transparent px-2 py-0 text-start text-[11px] lg:text-xs xl:text-sm leading-8 text-gray-600 outline-none"
+                disabled={availabilityBlocked}
+                onChange={(event) => {
+                  const fromTime = event.target.value;
+
+                  onScheduleChange("from", fromTime);
+
+                  if (
+                    schedule.to &&
+                    (schedule.to <= fromTime || usedTimes.has(schedule.to))
+                  ) {
+                    onScheduleChange("to", "");
+                  }
+                }}
+                className="h-8 w-full rounded-lg border border-gray-400 bg-transparent px-2 py-0 text-start text-[11px] lg:text-xs xl:text-sm leading-8 text-gray-600 outline-none disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <option value="">select time</option>
-                <option value="08:00">08:00 AM</option>
-                <option value="08:30">08:30 AM</option>
-                <option value="09:00">09:00 AM</option>
-                <option value="09:30">09:30 AM</option>
-                <option value="10:00">10:00 AM</option>
-                <option value="10:30">10:30 AM</option>
-                <option value="11:00">11:00 AM</option>
-                <option value="11:30">11:30 AM</option>
+
+                {FROM_TIME_OPTIONS.map((time) => {
+                  const isTaken = usedTimes.has(time);
+
+                  return (
+                    <option key={time} value={time} disabled={isTaken}>
+                      {formatTime(time)}
+                      {isTaken ? " (booked)" : ""}
+                    </option>
+                  );
+                })}
               </select>
             </div>
 
@@ -93,20 +124,51 @@ const ApproveApplicantModal = ({
 
               <select
                 value={schedule.to}
+                disabled={availabilityBlocked || !schedule.from}
                 onChange={(event) => onScheduleChange("to", event.target.value)}
-                className="h-8 w-full rounded-lg border border-gray-400 bg-transparent px-2 py-0 text-start text-[11px] lg:text-xs xl:text-sm leading-8 text-gray-600 outline-none"
+                className="h-8 w-full rounded-lg border border-gray-400 bg-transparent px-2 py-0 text-start text-[11px] lg:text-xs xl:text-sm leading-8 text-gray-600 outline-none disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <option value="">select time</option>
-                <option value="08:30">08:30 AM</option>
-                <option value="09:00">09:00 AM</option>
-                <option value="09:30">09:30 AM</option>
-                <option value="10:00">10:00 AM</option>
-                <option value="10:30">10:30 AM</option>
-                <option value="11:00">11:00 AM</option>
-                <option value="11:30">11:30 AM</option>
-                <option value="12:00">12:00 PM</option>
+
+                {TO_TIME_OPTIONS.filter(
+                  (time) => !schedule.from || time > schedule.from,
+                ).map((time) => {
+                  const isTaken = usedTimes.has(time);
+
+                  return (
+                    <option key={time} value={time} disabled={isTaken}>
+                      {formatTime(time)}
+                      {isTaken ? " (booked)" : ""}
+                    </option>
+                  );
+                })}
               </select>
             </div>
+
+            {availabilityLoading && schedule.date && (
+              <p className="col-span-full text-[11px] text-gray-500">
+                Checking booked times for this date...
+              </p>
+            )}
+
+            {availabilityError && schedule.date && (
+              <p className="col-span-full text-[11px] text-red-600">
+                Could not check availability for this date. Please try again.
+              </p>
+            )}
+
+            {hasBookedSelection && !availabilityLoading && !availabilityError && (
+              <p className="col-span-full text-[11px] text-red-600">
+                A selected time is already booked on this date. Choose another
+                time.
+              </p>
+            )}
+
+            {!schedule.date && !availabilityLoading && !availabilityError && (
+              <p className="col-span-full text-[11px] text-gray-500">
+                Select a date first to see the available times.
+              </p>
+            )}
           </div>
         </div>
 
@@ -122,7 +184,7 @@ const ApproveApplicantModal = ({
           <button
             type="button"
             onClick={onApprove}
-            disabled={!isScheduleComplete}
+            disabled={!isApproveEnabled}
             className="rounded-full bg-parent-green px-8 py-2 text-xs font-[Poppins] text-white transition hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-parent-accent"
           >
             {approveLabel}

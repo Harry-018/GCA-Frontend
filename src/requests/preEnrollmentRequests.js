@@ -91,6 +91,31 @@ export const getApprovedApplicants = async (
   });
 };
 
+// Approval availability needs every schedule booked on the selected day, not
+// just one table page. Fetch any remaining pages before disabling time options.
+export const getApprovedApplicantsForDate = async (sub_date) => {
+  const firstPage = await getApprovedApplicants(sub_date, "", 1, 1000);
+  const applicants = Array.isArray(firstPage?.data?.data)
+    ? firstPage.data.data
+    : [];
+  const totalPages = Number(firstPage?.data?.pagination?.totalPages ?? 1);
+
+  if (!Number.isFinite(totalPages) || totalPages <= 1) return applicants;
+
+  const remainingPages = await Promise.all(
+    Array.from({ length: totalPages - 1 }, (_, index) =>
+      getApprovedApplicants(sub_date, "", index + 2, 1000),
+    ),
+  );
+
+  return [
+    ...applicants,
+    ...remainingPages.flatMap((response) =>
+      Array.isArray(response?.data?.data) ? response.data.data : [],
+    ),
+  ];
+};
+
 export const enrollApplicant = (app_approval_id) => {
   return API.post(`/api/preEnrollment/students/${app_approval_id}`);
 };

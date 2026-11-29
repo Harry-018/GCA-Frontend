@@ -1,31 +1,45 @@
 import React, { useEffect, useState } from "react";
 import { X } from "lucide-react";
 
+import {
+  ANNOUNCEMENT_TIME_OPTIONS,
+  ANNOUNCEMENT_TIME_RANGE_LABEL,
+  formatAnnouncementTime,
+  isAllowedAnnouncementTime,
+  normalizeAnnouncementTime,
+} from "./announcementTimes.js";
+
+const emptyForm = {
+  title: "",
+  eventDate: "",
+  startTime: "",
+  endTime: "",
+  venue: "",
+  description: "",
+};
+
 const EditAnnouncementModal = ({ isOpen, onClose, onSave, announcement }) => {
-  const [formData, setFormData] = useState({
-    title: "",
-    eventDate: "",
-    startTime: "",
-    endTime: "",
-    venue: "",
-    description: "",
-  });
+  const [formData, setFormData] = useState(emptyForm);
+  const [timeError, setTimeError] = useState("");
 
   useEffect(() => {
     if (announcement) {
       setFormData({
         title: announcement.title || "",
         eventDate: announcement.eventDate || "",
-        startTime: announcement.startTime || "",
-        endTime: announcement.endTime || "",
+        startTime: normalizeAnnouncementTime(announcement.startTime),
+        endTime: normalizeAnnouncementTime(announcement.endTime),
         venue: announcement.venue || "",
         description: announcement.description || "",
       });
+      setTimeError("");
     }
   }, [announcement]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+
+    setTimeError("");
 
     setFormData((prev) => ({
       ...prev,
@@ -37,9 +51,24 @@ const EditAnnouncementModal = ({ isOpen, onClose, onSave, announcement }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    if (
+      !isAllowedAnnouncementTime(formData.startTime) ||
+      !isAllowedAnnouncementTime(formData.endTime)
+    ) {
+      setTimeError(`Time must be between ${ANNOUNCEMENT_TIME_RANGE_LABEL}.`);
+      return;
+    }
+
+    if (formData.endTime <= formData.startTime) {
+      setTimeError("End time must be after start time.");
+      return;
+    }
+
     onSave?.({
       ...announcement,
       ...formData,
+      startTime: normalizeAnnouncementTime(formData.startTime),
+      endTime: normalizeAnnouncementTime(formData.endTime),
     });
   };
 
@@ -49,27 +78,6 @@ const EditAnnouncementModal = ({ isOpen, onClose, onSave, announcement }) => {
     "w-full rounded-lg border border-parent-accent/25 bg-bone px-3 py-2 text-xs text-gray-600 outline-none focus:border-parent-green focus:ring-1 focus:ring-parent-accent";
 
   const labelStyle = "text-2xs text-gray-600";
-
-  const timeOptions = Array.from({ length: 48 }, (_, index) => {
-    const hour = Math.floor(index / 2);
-    const minute = index % 2 === 0 ? "00" : "30";
-
-    return `${String(hour).padStart(2, "0")}:${minute}`;
-  });
-
-  const formatTime = (time) => {
-    if (!time) return "";
-
-    const [hour, minute] = time.split(":");
-
-    const date = new Date();
-    date.setHours(Number(hour), Number(minute));
-
-    return date.toLocaleTimeString("en-US", {
-      hour: "numeric",
-      minute: "2-digit",
-    });
-  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 p-4">
@@ -147,9 +155,9 @@ const EditAnnouncementModal = ({ isOpen, onClose, onSave, announcement }) => {
               >
                 <option value="">Select Time</option>
 
-                {timeOptions.map((time) => (
+                {ANNOUNCEMENT_TIME_OPTIONS.map((time) => (
                   <option key={time} value={time}>
-                    {formatTime(time)}
+                    {formatAnnouncementTime(time)}
                   </option>
                 ))}
               </select>
@@ -171,14 +179,20 @@ const EditAnnouncementModal = ({ isOpen, onClose, onSave, announcement }) => {
               >
                 <option value="">Select Time</option>
 
-                {timeOptions.map((time) => (
+                {ANNOUNCEMENT_TIME_OPTIONS.map((time) => (
                   <option key={time} value={time}>
-                    {formatTime(time)}
+                    {formatAnnouncementTime(time)}
                   </option>
                 ))}
               </select>
             </div>
           </div>
+
+          {timeError && (
+            <p role="alert" className="-mt-3 text-[11px] text-red-600">
+              {timeError}
+            </p>
+          )}
 
           {/* Venue */}
           <div className="flex flex-col gap-1.5">

@@ -1,4 +1,4 @@
-import { Suspense, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import { Await, useLoaderData } from "react-router-dom";
 
 import SideBanner from "../Components/LandingpageComponents/Home/SideBanner";
@@ -6,9 +6,9 @@ import MainBanner from "../Components/LandingpageComponents/Home/MainBanner";
 import AcademicCard from "../Components/LandingpageComponents/Home/AcademicCard";
 import Mission from "../Components/LandingpageComponents/Home/Mission";
 import Vision from "../Components/LandingpageComponents/Home/Vision";
-import HymnSection from "../Components/LandingpageComponents/Home/HymnSection";
 import WhyChooseUs from "../Components/LandingpageComponents/Home/WhyChooseUs";
 import Activities from "../Components/LandingpageComponents/Home/Activities";
+import FAQSection from "../Components/LandingpageComponents/Home/FAQSection";
 import RevealOnScroll from "../Components/LandingpageComponents/RevealOnScroll";
 import HomeSidebar from "../Components/HomeSidebar";
 import Footer from "../Components/Footer";
@@ -16,8 +16,8 @@ import LoginHeader from "../Components/LoginHeader";
 import {
   AcademicProgramsSkeleton,
   MissionVisionSkeleton,
-  HymnSkeleton,
-  WhyChooseUsSkeleton,
+  WhyChooseUsVideoSkeleton,
+  FaqSkeleton,
   ActivitiesSkeleton,
 } from "../Components/LandingpageComponents/Home/LandingSkeletons.jsx";
 
@@ -26,10 +26,17 @@ import { optimizeCloudinaryImage } from "../lib/cloudinary.js";
 import BackToTopButton from "../Components/BackToTopButton.jsx";
 
 const HomePage = () => {
-  const { banner, acadprog, childact, missionvision, reasons, video } =
+  const { banner, acadprog, childact, missionvision, reasons, video, faqs } =
     useLoaderData();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  // The hymn video and the reasons render side by side as two titled sections,
+  // so wait for both streamed promises before replacing the combined skeleton.
+  const whyChooseUsContent = useMemo(
+    () => Promise.all([video, reasons]),
+    [video, reasons],
+  );
 
   return (
     <div className="flex h-full w-full flex-col">
@@ -145,33 +152,29 @@ const HomePage = () => {
           </Suspense>
         </RevealOnScroll>
 
-        {/* Hymn Section */}
+        {/* Why Parents Choose Us + Hymn Video */}
         <RevealOnScroll delay={120}>
-          <Suspense fallback={<HymnSkeleton />}>
-            <Await resolve={video}>
-              {(content) => (
-                <div className="flex flex-col bg-egg pt-15 pb-0 -mb-10">
-                  <HymnSection
-                    title={
-                      content?.video_title || "Grace Christian Academy Hymn"
-                    }
-                    videoSrc={content?.videourl}
-                  />
-                </div>
+          <Suspense fallback={<WhyChooseUsVideoSkeleton />}>
+            <Await resolve={whyChooseUsContent}>
+              {([videoContent, items]) => (
+                <WhyChooseUs
+                  title="WHY PARENTS CHOOSE US"
+                  reasons={(items ?? []).map((item) => item.reasons)}
+                  videoTitle={
+                    videoContent?.video_title || "Grace Christian Academy Hymn"
+                  }
+                  videoSrc={videoContent?.videourl}
+                />
               )}
             </Await>
           </Suspense>
         </RevealOnScroll>
 
+        {/* FAQ */}
         <RevealOnScroll delay={140}>
-          <Suspense fallback={<WhyChooseUsSkeleton />}>
-            <Await resolve={reasons}>
-              {(items) => (
-                <WhyChooseUs
-                  title="WHY PARENTS CHOOSE US"
-                  reasons={(items ?? []).map((item) => item.reasons)}
-                />
-              )}
+          <Suspense fallback={<FaqSkeleton />}>
+            <Await resolve={faqs}>
+              {(items) => <FAQSection faqs={items ?? []} />}
             </Await>
           </Suspense>
         </RevealOnScroll>

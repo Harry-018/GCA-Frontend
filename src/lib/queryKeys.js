@@ -11,6 +11,12 @@ export const queryKeys = {
     video: ["homepage", "video"],
   },
 
+  faqs: {
+    all: ["faqs"],
+    admin: ["faqs", "admin"],
+    active: ["faqs", "active"],
+  },
+
   tuition: {
     all: ["tuition"],
     gradeLevels: ["tuition", "grade-levels"],

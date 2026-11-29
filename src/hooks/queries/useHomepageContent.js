@@ -8,6 +8,10 @@ import {
   getReasons,
   getVideo,
 } from "../../requests/homepageRequests.js";
+import {
+  getActiveFaqs,
+  getFaqs,
+} from "../../requests/faqRequeests.js";
 import { queryKeys } from "../../lib/queryKeys.js";
 import { QUERY_STALE_TIME } from "../../lib/queryClient.js";
 
@@ -54,5 +58,19 @@ export const useHomepageVideo = () =>
   useQuery({
     queryKey: queryKeys.homepage.video,
     queryFn: getVideo,
+    ...staticOptions,
+  });
+
+export const useFaqs = () =>
+  useQuery({
+    queryKey: queryKeys.faqs.admin,
+    queryFn: getFaqs,
+    ...staticOptions,
+  });
+
+export const useActiveFaqs = () =>
+  useQuery({
+    queryKey: queryKeys.faqs.active,
+    queryFn: getActiveFaqs,
     ...staticOptions,
   });

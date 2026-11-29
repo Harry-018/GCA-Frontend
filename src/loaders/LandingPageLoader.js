@@ -6,6 +6,7 @@ import {
   getReasons,
   getVideo,
 } from "../requests/homepageRequests.js";
+import { getActiveFaqs } from "../requests/faqRequeests.js";
 import {
   getTuition,
   getTuitionGradeLevels,
@@ -103,6 +104,12 @@ export const landingPageLoader = async () => {
     transform: firstOrNull,
     fallback: null,
   });
+  const faqs = stream({
+    queryKey: queryKeys.faqs.active,
+    queryFn: getActiveFaqs,
+    transform: asArray,
+    fallback: [],
+  });
 
   // The hero is the LCP element, so await the banner and paint it once with
   // final content. Streaming it caused a late repaint and regressed LCP.
@@ -110,7 +117,7 @@ export const landingPageLoader = async () => {
 
   preloadHeroImage(banner?.banner_image || "/image/kinder.webp");
 
-  return { banner, acadprog, childact, missionvision, reasons, video };
+  return { banner, acadprog, childact, missionvision, reasons, video, faqs };
 };
 
 // Grade levels are awaited (small, needed for tabs), then all tuition requests

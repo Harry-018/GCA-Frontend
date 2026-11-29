@@ -70,19 +70,75 @@ export const HymnSkeleton = () => (
 );
 
 export const WhyChooseUsSkeleton = () => (
-  <section className="w-full bg-linear-to-br from-forest-green via-[#1d5033] to-parent-green px-5 py-12 sm:py-14 lg:py-16">
+  <section className="w-full bg-egg px-5 py-12 sm:py-14 lg:py-16">
     <div className="relative z-10 flex flex-col items-center gap-3">
-      <SkeletonBlock dark className="h-1 w-12 rounded-full" />
-      <SkeletonBlock dark className="h-8 w-64 sm:h-9 sm:w-80" />
-      <SkeletonBlock dark className="h-px w-24" />
+      <SkeletonBlock className="h-1 w-12 rounded-full" />
+      <SkeletonBlock className="h-8 w-64 sm:h-9 sm:w-80" />
+      <SkeletonBlock className="h-px w-24" />
     </div>
     <div className="relative z-10 mx-auto flex w-full max-w-240 flex-col items-center gap-5 py-7 sm:py-8">
       <div className="flex w-full flex-wrap justify-center gap-5">
         {[0, 1, 2].map((item) => (
           <SkeletonBlock
             key={item}
-            dark
             className="h-24 w-70 max-w-[calc(100vw-2.5rem)] rounded-2xl lg:w-[calc((100%-2.5rem)/3)]"
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+export const WhyChooseUsVideoSkeleton = () => (
+  <div className="w-full bg-egg px-5 py-12 sm:py-14 lg:py-16">
+    <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-8 py-7 sm:py-8 lg:grid-cols-2 lg:items-start">
+      <section className="flex w-full flex-col items-center gap-4">
+        <div className="flex flex-col items-center gap-3">
+          <SkeletonBlock className="h-1 w-12 rounded-full" />
+          <SkeletonBlock className="h-8 w-72 sm:h-9 sm:w-96" />
+          <SkeletonBlock className="h-px w-24" />
+        </div>
+
+        <SkeletonBlock className="aspect-video w-full rounded-2xl" />
+      </section>
+
+      <section className="flex w-full flex-col items-center gap-4 lg:border-l lg:border-parent-accent/25 lg:pl-8">
+        <div className="flex flex-col items-center gap-3">
+          <SkeletonBlock className="h-1 w-12 rounded-full" />
+          <SkeletonBlock className="h-8 w-64 sm:h-9 sm:w-80" />
+          <SkeletonBlock className="h-px w-24" />
+        </div>
+
+        <div className="grid w-full grid-cols-1 gap-4 overflow-hidden sm:grid-cols-2 lg:aspect-video lg:content-start">
+          {[0, 1, 2, 3, 4, 5].map((item) => (
+            <SkeletonBlock key={item} className="h-24 w-full rounded-2xl" />
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+);
+
+export const FaqSkeleton = () => (
+  <section className="relative isolate w-full overflow-hidden bg-linear-to-br from-forest-green via-[#1d5033] to-parent-green px-5 py-12 sm:px-10 sm:py-16">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -left-24 -top-28 h-80 w-80 rounded-full border-36 border-white/5"
+    />
+
+    <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center">
+      <div className="flex flex-col items-center gap-3 pb-8 sm:pb-10">
+        <SkeletonBlock dark className="h-1 w-12 rounded-full" />
+        <SkeletonBlock dark className="h-8 w-64 sm:h-9 sm:w-96" />
+        <SkeletonBlock dark className="h-px w-24" />
+      </div>
+
+      <div className="flex w-full flex-col gap-3">
+        {[0, 1, 2, 3].map((item) => (
+          <SkeletonBlock
+            key={item}
+            dark
+            className="h-14 w-full rounded-2xl sm:h-16"
           />
         ))}
       </div>

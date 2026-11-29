@@ -11,6 +11,7 @@ import {
   getApplications,
   getApplicationById,
   getRejectionReasons,
+  getApprovedApplicantsForDate,
   approveApplicant,
   bulkApproveApplicants,
   rejectApplicant,
@@ -19,6 +20,7 @@ import { useLoaderData } from "react-router-dom";
 import DataTable from "../Components/DataTable";
 import { queryKeys } from "../lib/queryKeys.js";
 import { QUERY_STALE_TIME } from "../lib/queryClient.js";
+import { getUsedScheduleTimes } from "../lib/scheduleTimes.js";
 
 const columnHelper = createColumnHelper();
 
@@ -133,6 +135,63 @@ const Admission = () => {
     to: "",
   });
 
+  // Fetch every booking on the chosen day so the approval modal can hide times
+  // that another applicant has already taken. This only runs while an approval
+  // modal is open and a date has been selected.
+  const isApprovalModalOpen = Boolean(
+    applicantToApprove || activeModal === "approve",
+  );
+
+  const scheduleAvailabilityFilters = useMemo(
+    () => ({ date: approvalSchedule.date, search: "", page: 1, limit: 1000 }),
+    [approvalSchedule.date],
+  );
+
+  const {
+    data: approvedApplicantsForSchedule = [],
+    isFetching: isFetchingScheduleAvailability,
+    isError: scheduleAvailabilityFailed,
+  } = useQuery({
+    queryKey: queryKeys.preEnrollment.approvedApplicants(
+      scheduleAvailabilityFilters,
+    ),
+    queryFn: async () =>
+      getApprovedApplicantsForDate(scheduleAvailabilityFilters.date),
+    enabled: isApprovalModalOpen && Boolean(scheduleAvailabilityFilters.date),
+    // Availability can change from another browser, so always check again
+    // when the modal is reopened or the selected date changes.
+    staleTime: 0,
+  });
+
+  const checkingScheduleAvailability = Boolean(
+    approvalSchedule.date && isFetchingScheduleAvailability,
+  );
+  const scheduleAvailabilityError = Boolean(
+    approvalSchedule.date && scheduleAvailabilityFailed,
+  );
+
+  const usedScheduleTimes = useMemo(
+    () =>
+      getUsedScheduleTimes(
+        approvedApplicantsForSchedule,
+        approvalSchedule.date,
+      ),
+    [approvedApplicantsForSchedule, approvalSchedule.date],
+  );
+
+  const isScheduleConflict =
+    usedScheduleTimes.has(approvalSchedule.from) ||
+    usedScheduleTimes.has(approvalSchedule.to);
+
+  const canSubmitApproval =
+    Boolean(approvalSchedule.date) &&
+    Boolean(approvalSchedule.from) &&
+    Boolean(approvalSchedule.to) &&
+    approvalSchedule.to > approvalSchedule.from &&
+    !isScheduleConflict &&
+    !checkingScheduleAvailability &&
+    !scheduleAvailabilityError;
+
   const [applicantToReject, setApplicantToReject] = useState(null);
   const [selectedReason, setSelectedReason] = useState("");
 
@@ -236,14 +295,28 @@ const Admission = () => {
   };
 
   const handleScheduleChange = (field, value) => {
-    setApprovalSchedule((prev) => ({
-      ...prev,
-      [field]: value,
-    }));
+    setApprovalSchedule((prev) => {
+      if (field === "date") {
+        return { date: value, from: "", to: "" };
+      }
+
+      if (usedScheduleTimes.has(value)) return prev;
+
+      if (field === "from") {
+        const nextTo =
+          prev.to && prev.to > value && !usedScheduleTimes.has(prev.to)
+            ? prev.to
+            : "";
+
+        return { ...prev, from: value, to: nextTo };
+      }
+
+      return { ...prev, to: value };
+    });
   };
 
   const confirmApproveApplicant = async () => {
-    if (!applicantToApprove) return;
+    if (!applicantToApprove || !canSubmitApproval) return;
     try {
       await approveApplicant({
         application_id: applicantToApprove.application_id,
@@ -315,7 +388,7 @@ const Admission = () => {
    * Backend bulk approval request is not connected yet.
    */
   const confirmApproveSelected = async () => {
-    if (selectedIds.length === 0) return;
+    if (selectedIds.length === 0 || !canSubmitApproval) return;
 
     try {
       await bulkApproveApplicants({
@@ -612,6 +685,10 @@ const Admission = () => {
         <ApproveApplicantModal
           applicant={applicantToApprove}
           schedule={approvalSchedule}
+          usedTimes={usedScheduleTimes}
+          availabilityLoading={checkingScheduleAvailability}
+          availabilityError={scheduleAvailabilityError}
+          canApprove={canSubmitApproval}
           onScheduleChange={handleScheduleChange}
           onApprove={confirmApproveApplicant}
           onCancel={() => setApplicantToApprove(null)}
@@ -639,6 +716,10 @@ const Admission = () => {
             purpose: "Enrollment & Assessment",
           }}
           schedule={approvalSchedule}
+          usedTimes={usedScheduleTimes}
+          availabilityLoading={checkingScheduleAvailability}
+          availabilityError={scheduleAvailabilityError}
+          canApprove={canSubmitApproval}
           title={`Approve ${selectedIds.length} Applicants`}
           onScheduleChange={handleScheduleChange}
           onApprove={confirmApproveSelected}

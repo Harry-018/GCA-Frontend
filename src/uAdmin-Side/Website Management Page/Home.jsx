@@ -22,6 +22,9 @@ import RemoveModal from "../../Components/AdminComponents/Website Management/Rem
 import AddChildrenActivityModal from "../../Components/AdminComponents/Website Management/Home/AddChildrenActivityModal";
 import EditChildrenActivityModal from "../../Components/AdminComponents/Website Management/Home/EditChildrenActivity";
 import RemoveChildrenActivityModal from "../../Components/AdminComponents/Website Management/Home/RemoveChildrenActivityModal";
+import FaqCard from "../../Components/AdminComponents/Website Management/Home/FaqCard";
+import FaqFormModal from "../../Components/AdminComponents/Website Management/Home/FaqFormModal";
+import RemoveFaqModal from "../../Components/AdminComponents/Website Management/Home/RemoveFaqModal";
 
 import {
   editBanner,
@@ -39,8 +42,14 @@ import {
   deleteChildrenActivity,
 } from "../../requests/homepageRequests";
 import {
+  createFaq,
+  editFaq,
+  deleteFaq,
+} from "../../requests/faqRequeests";
+import {
   useAcademicPrograms,
   useChildrenActivities,
+  useFaqs,
   useHomepageBanner,
   useHomepageVideo,
   useMissionVision,
@@ -52,6 +61,7 @@ const SECONDARY_ITEMS = [
   { label: "Homepage", key: "home" },
   { label: "Mission / Vision", key: "mission-vision" },
   { label: "Activities", key: "activities" },
+  { label: "FAQs", key: "faqs" },
 ];
 
 const asArray = (value) => (Array.isArray(value) ? value : []);
@@ -79,6 +89,7 @@ const Home = () => {
   const { data: bannerData } = useHomepageBanner();
   const { data: academicPrograms } = useAcademicPrograms();
   const { data: childrenActivitiesData } = useChildrenActivities();
+  const { data: faqsData } = useFaqs();
   const { data: missionVisionList } = useMissionVision();
   const { data: reasonsData } = useReasons();
   const { data: videoList } = useHomepageVideo();
@@ -143,6 +154,11 @@ const Home = () => {
   const [selectedActivity, setSelectedActivity] = useState(null);
 
   const [activityLoading, setActivityLoading] = useState(false);
+  const [faqLoading, setFaqLoading] = useState(false);
+  const [addFaqOpen, setAddFaqOpen] = useState(false);
+  const [editFaqOpen, setEditFaqOpen] = useState(false);
+  const [removeFaqOpen, setRemoveFaqOpen] = useState(false);
+  const [selectedFaq, setSelectedFaq] = useState(null);
   const [processing, setProcessing] = useState(false);
 
   const runWithProcessing = async (action) => {
@@ -194,6 +210,8 @@ const Home = () => {
     () => asArray(childrenActivitiesData?.r),
     [childrenActivitiesData],
   );
+
+  const faqs = useMemo(() => asArray(faqsData), [faqsData]);
 
   const selectedProgramName = selectedProgram || programs[0]?.name || "";
 
@@ -566,6 +584,73 @@ const Home = () => {
     }
   };
 
+  const openAddFaq = () => {
+    setAddFaqOpen(true);
+  };
+
+  const addFaq = async (form) => {
+    try {
+      setFaqLoading(true);
+
+      await createFaq(form);
+
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.faqs.all,
+      });
+      setAddFaqOpen(false);
+    } catch (error) {
+      console.error("Failed to add FAQ:", error);
+    } finally {
+      setFaqLoading(false);
+    }
+  };
+
+  const openEditFaq = (faq) => {
+    setSelectedFaq(faq);
+    setEditFaqOpen(true);
+  };
+
+  const saveEditFaq = async (form) => {
+    try {
+      setFaqLoading(true);
+
+      await editFaq(selectedFaq.faq_id, form);
+
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.faqs.all,
+      });
+      setEditFaqOpen(false);
+      setSelectedFaq(null);
+    } catch (error) {
+      console.error("Failed to update FAQ:", error);
+    } finally {
+      setFaqLoading(false);
+    }
+  };
+
+  const openRemoveFaq = (faq) => {
+    setSelectedFaq(faq);
+    setRemoveFaqOpen(true);
+  };
+
+  const removeFaq = async (faqId) => {
+    try {
+      setFaqLoading(true);
+
+      await deleteFaq(faqId);
+
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.faqs.all,
+      });
+      setRemoveFaqOpen(false);
+      setSelectedFaq(null);
+    } catch (error) {
+      console.error("Failed to remove FAQ:", error);
+    } finally {
+      setFaqLoading(false);
+    }
+  };
+
   return (
     <div className="flex min-h-0 flex-1 cursor-default flex-col gap-4 overflow-hidden bg-egg font-[Poppins]">
       <Header activeTab={activeTab} onTabChange={setActiveTab} />
@@ -680,6 +765,55 @@ const Home = () => {
                 />
               ))}
             </div>
+          </div>
+        )}
+
+        {activeTab === "faqs" && (
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <span className="font-[PoppinsBold] text-xs uppercase tracking-[0.2em] text-lime-dark">
+                  Help · Support · Guidance
+                </span>
+                <h2 className="text-sm font-[PoppinsBold] text-parent-green sm:text-base">
+                  Frequently Asked Questions
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                onClick={openAddFaq}
+                className="rounded-xl bg-parent-green px-4 py-2 text-xs font-[PoppinsBold] text-white transition hover:bg-parent-accent"
+              >
+                Add FAQ
+              </button>
+            </div>
+
+            {faqs.length === 0 ? (
+              <div className="rounded-2xl border border-parent-accent/20 bg-bone p-8 text-center">
+                <p className="font-[PoppinsBold] text-sm text-parent-green">
+                  No FAQs yet
+                </p>
+                <p className="mt-1 text-xs text-gray-500">
+                  Add your first FAQ to display it on the landing page.
+                </p>
+              </div>
+            ) : (
+              <div className="grid auto-rows-fr grid-cols-1 content-start gap-4 pb-4 lg:grid-cols-2">
+                {faqs.map((faq, index) => (
+                  <FaqCard
+                    key={faq.faq_id}
+                    index={index}
+                    question={faq.question}
+                    answer={faq.answer}
+                    displayOrder={faq.display_order}
+                    status={faq.faq_status}
+                    onEdit={() => openEditFaq(faq)}
+                    onRemove={() => openRemoveFaq(faq)}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -829,6 +963,38 @@ const Home = () => {
         }}
         onConfirm={removeActivity}
         loading={activityLoading}
+      />
+
+      <FaqFormModal
+        key={addFaqOpen ? "faq-add-open" : "faq-add-closed"}
+        isOpen={addFaqOpen}
+        faq={null}
+        onClose={() => setAddFaqOpen(false)}
+        onSubmit={addFaq}
+        loading={faqLoading}
+      />
+
+      <FaqFormModal
+        key={selectedFaq?.faq_id ?? "faq-edit-closed"}
+        isOpen={editFaqOpen}
+        faq={selectedFaq}
+        onClose={() => {
+          setEditFaqOpen(false);
+          setSelectedFaq(null);
+        }}
+        onSubmit={saveEditFaq}
+        loading={faqLoading}
+      />
+
+      <RemoveFaqModal
+        isOpen={removeFaqOpen}
+        faq={selectedFaq}
+        onClose={() => {
+          setRemoveFaqOpen(false);
+          setSelectedFaq(null);
+        }}
+        onConfirm={removeFaq}
+        loading={faqLoading}
       />
     </div>
   );
