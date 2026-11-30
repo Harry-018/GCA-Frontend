@@ -11,6 +11,7 @@ import LandingPageHeader from "../Components/LandingpageComponents/LandingPageHe
 
 import { getTransportation } from "../requests/transporationRequests.js";
 import BackToTopButton from "../Components/BackToTopButton.jsx";
+import { formatCurrency, formatDistanceKm } from "../lib/formatters.js";
 
 const PAGE_TITLE = "TRANSPORTATION";
 
@@ -86,21 +87,16 @@ const TransportationPage = () => {
     .map((item) => parseFloat(item.distance))
     .filter((distance) => Number.isFinite(distance) && distance >= 0);
 
-  const formatPrice = (price) =>
-    `₱${price.toLocaleString("en-PH", {
-      maximumFractionDigits: 2,
-    })}`;
-
   const feeRange =
     prices.length > 0
       ? prices.every((price) => price === prices[0])
-        ? formatPrice(prices[0])
-        : `${formatPrice(Math.min(...prices))} – ${formatPrice(Math.max(...prices))}`
+        ? formatCurrency(prices[0])
+        : `${formatCurrency(Math.min(...prices))} – ${formatCurrency(Math.max(...prices))}`
       : "Not available";
 
   const maxDistance =
     distances.length > 0
-      ? `${Math.max(...distances).toLocaleString("en-PH")} km`
+      ? formatDistanceKm(Math.max(...distances))
       : "Not available";
 
   const STATS = [

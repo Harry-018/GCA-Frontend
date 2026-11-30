@@ -28,7 +28,7 @@ const LandingShellSkeleton = ({ children }) => (
 );
 
 const BannerSkeleton = () => (
-  <SkeletonBlock className="min-h-44 w-full rounded-xl sm:min-h-48 md:min-h-56" />
+  <SkeletonBlock className="h-32 w-full rounded-xl sm:h-36 md:h-40" />
 );
 
 const PageHeaderSkeleton = () => (

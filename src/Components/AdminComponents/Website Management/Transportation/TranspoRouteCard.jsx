@@ -1,3 +1,5 @@
+import { formatCurrency, formatDistanceKm } from "../../../../lib/formatters.js";
+
 const TranspoRouteCard = ({ location, distance, price, onEdit, onRemove }) => {
   return (
     <div className="flex h-full min-w-0 flex-col rounded-2xl bg-white/10 p-4 ring-1 ring-white/10 backdrop-blur-sm">
@@ -7,11 +9,15 @@ const TranspoRouteCard = ({ location, distance, price, onEdit, onRemove }) => {
       <div className="mt-4 grid grid-cols-2 gap-3">
         <div className="rounded-xl bg-white/5 px-3 py-2 ring-1 ring-white/10">
           <p className="text-[10px] uppercase tracking-wide text-white/45">Distance</p>
-          <p className="mt-1 text-xs font-[PoppinsBold] text-bone sm:text-sm">{distance}</p>
+          <p className="mt-1 text-xs font-[PoppinsBold] text-bone sm:text-sm">
+            {formatDistanceKm(distance)}
+          </p>
         </div>
         <div className="rounded-xl bg-white/5 px-3 py-2 ring-1 ring-white/10">
           <p className="text-[10px] uppercase tracking-wide text-white/45">Price</p>
-          <p className="mt-1 text-xs font-[PoppinsBold] text-parent-mint sm:text-sm">₱{price}</p>
+          <p className="mt-1 text-xs font-[PoppinsBold] text-parent-mint sm:text-sm">
+            {formatCurrency(price)}
+          </p>
         </div>
       </div>
 

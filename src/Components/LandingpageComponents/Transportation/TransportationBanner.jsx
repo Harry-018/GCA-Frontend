@@ -3,7 +3,7 @@ const TransportationBanner = ({
   backgroundImage = "/image/sb1.webp",
 }) => {
   return (
-    <div className="relative flex min-h-44 w-full flex-col justify-between overflow-hidden rounded-xl px-4 py-4 text-bone sm:min-h-48 sm:px-10 sm:py-6 md:min-h-56">
+    <div className="relative flex h-auto w-full flex-col overflow-hidden rounded-xl px-4 py-4 text-bone sm:px-10 sm:py-6">
       <div
         className="absolute -inset-2 bg-cover bg-center blur-sm"
         style={{
