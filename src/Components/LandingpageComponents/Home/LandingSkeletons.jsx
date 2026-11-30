@@ -91,27 +91,30 @@ export const WhyChooseUsSkeleton = () => (
 
 export const WhyChooseUsVideoSkeleton = () => (
   <div className="w-full bg-egg px-5 py-12 sm:py-14 lg:py-16">
-    <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-8 py-7 sm:py-8 lg:grid-cols-2 lg:items-start">
-      <section className="flex w-full flex-col items-center gap-4">
+    <div className="relative z-10 mx-auto grid min-w-0 w-full max-w-7xl grid-cols-1 gap-8 py-7 sm:py-8 lg:grid-cols-2 lg:items-start">
+      <section className="flex min-w-0 w-full flex-col items-center gap-4">
         <div className="flex flex-col items-center gap-3">
           <SkeletonBlock className="h-1 w-12 rounded-full" />
-          <SkeletonBlock className="h-8 w-72 sm:h-9 sm:w-96" />
+          <SkeletonBlock className="h-8 w-72 max-w-full sm:h-9 sm:w-96" />
           <SkeletonBlock className="h-px w-24" />
         </div>
 
         <SkeletonBlock className="aspect-video w-full rounded-2xl" />
       </section>
 
-      <section className="flex w-full flex-col items-center gap-4 lg:border-l lg:border-parent-accent/25 lg:pl-8">
+      <section className="flex min-w-0 w-full flex-col items-center gap-4 lg:border-l lg:border-parent-accent/25 lg:pl-8">
         <div className="flex flex-col items-center gap-3">
           <SkeletonBlock className="h-1 w-12 rounded-full" />
-          <SkeletonBlock className="h-8 w-64 sm:h-9 sm:w-80" />
+          <SkeletonBlock className="h-8 w-64 max-w-full sm:h-9 sm:w-80" />
           <SkeletonBlock className="h-px w-24" />
         </div>
 
-        <div className="grid w-full grid-cols-1 gap-4 overflow-hidden sm:grid-cols-2 lg:aspect-video lg:content-start">
+        <div className="flex min-w-0 w-full gap-4 overflow-hidden lg:aspect-video lg:grid lg:grid-cols-2 lg:content-start lg:gap-5">
           {[0, 1, 2, 3, 4, 5].map((item) => (
-            <SkeletonBlock key={item} className="h-24 w-full rounded-2xl" />
+            <SkeletonBlock
+              key={item}
+              className="h-24 w-70 max-w-[calc(100vw-2.5rem)] shrink-0 rounded-2xl lg:w-full lg:max-w-none"
+            />
           ))}
         </div>
       </section>

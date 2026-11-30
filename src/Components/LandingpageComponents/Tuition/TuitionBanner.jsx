@@ -3,7 +3,7 @@ const TuitionBanner = ({
   backgroundImage = "/images/tuition-banner.jpg",
 }) => {
   return (
-    <div className="relative flex h-auto w-full flex-col overflow-hidden rounded-xl px-4 py-4 text-white sm:px-10 sm:py-6">
+    <div className="relative flex h-auto min-h-86 w-full flex-col overflow-hidden rounded-xl px-4 py-4 text-white min-72:min-h-72 sm:min-h-69 md:min-h-57.5 lg:min-h-46.25 xl:min-h-35 sm:px-10 sm:py-6">
       <div
         className="absolute -inset-2 bg-cover bg-center blur-sm"
         style={{
@@ -12,7 +12,7 @@ const TuitionBanner = ({
         }}
       />
 
-      <p className="relative text-[9px] leading-relaxed text-white/90 md:text-sm">
+      <p className="relative text-xs leading-relaxed text-white/90 sm:text-sm">
         <span className="font-[PoppinsBold]">Disclaimer:</span> {description}
       </p>
     </div>

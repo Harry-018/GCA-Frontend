@@ -47,12 +47,12 @@ const EditVideoModal = ({
             className="w-full rounded-lg border border-parent-accent/25 bg-bone px-3 py-2 font-[Poppins] text-[9px] text-[#555555] outline-none sm:text-2xs"
           />
 
-          <p className="font-[Poppins] text-[8px] text-gray-500 sm:text-[10px]">
+          <p className="font-[Poppins] text-[8px] text-gray-500 sm:text-xs">
             Leave empty to keep the current video.
           </p>
 
           {video && (
-            <p className="truncate font-[Poppins] text-[8px] text-gray-600 sm:text-[10px]">
+            <p className="truncate font-[Poppins] text-[8px] text-gray-600 sm:text-xs">
               Selected: {video.name}
             </p>
           )}

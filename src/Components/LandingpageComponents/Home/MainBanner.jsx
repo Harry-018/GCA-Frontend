@@ -5,6 +5,7 @@ import AdmissionOpeningNotice from "../Admission/AdmissionOpeningNotice";
 import { HERO_SIZES, heroSrc, heroSrcSet } from "../../../lib/heroImage.js";
 
 const MainBanner = ({
+  className = "",
   schoolYear,
   admissionStatus,
   title,
@@ -13,7 +14,7 @@ const MainBanner = ({
   schoolStart,
 }) => {
   return (
-    <div className="relative flex min-w-0 flex-col items-center justify-around overflow-hidden rounded-2xl bg-[#252623] px-5 py-6 text-center sm:px-8 sm:py-7 lg:px-14 lg:py-6">
+    <div className={`relative flex min-h-65 min-w-0 flex-col items-center justify-around overflow-hidden rounded-2xl bg-[#252623] px-4 py-6 text-center sm:min-h-75 sm:px-8 sm:py-7 lg:min-h-0 lg:px-14 lg:py-6 ${className}`}>
       {/* Real <img> instead of a CSS background: discoverable as the LCP
           candidate and eligible for high fetch priority. */}
       <img

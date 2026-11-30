@@ -211,19 +211,19 @@ const AdminSectionName = () => {
   };
 
   return (
-    <div className="flex min-h-0 flex-1 cursor-default flex-col gap-6 bg-egg font-[Poppins]">
+    <div className="flex min-h-0 flex-1 cursor-default flex-col gap-6 font-[Poppins]">
       <SettingHeader />
 
       <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-1 pb-4">
-        <section className="shrink-0 overflow-hidden rounded-2xl bg-[#0c2423] p-4 shadow-sm sm:p-6">
+        <section className="shrink-0 overflow-hidden rounded-2xl bg-bone p-4 shadow-sm ring-1 ring-parent-accent/10 sm:p-6">
           <div className="min-w-0">
-            <span className="font-[PoppinsBold] text-xs uppercase tracking-[0.2em] text-parent-mint/80 sm:tracking-[0.25em]">
+            <span className="font-[PoppinsBold] text-xs uppercase tracking-[0.2em] text-parent-green/70 sm:tracking-[0.25em]">
               Academic Settings
             </span>
-            <h1 className="mt-3 wrap-break-words font-[SuperJoyful] text-2xl leading-tight text-parent-mint xs:text-3xl sm:text-4xl">
+            <h1 className="mt-3 wrap-break-words font-[SuperJoyful] text-2xl leading-tight text-parent-green xs:text-3xl sm:text-4xl">
               Section Names
             </h1>
-            <p className="mt-3 max-w-xl text-xs leading-relaxed text-bone/75 sm:text-sm">
+            <p className="mt-3 max-w-xl text-xs leading-relaxed text-parent-green/75 sm:text-sm">
               Manage the section names used to organize classes across the
               school.
             </p>
@@ -240,7 +240,7 @@ const AdminSectionName = () => {
                 }
               }}
               placeholder="New section name"
-              className="w-full rounded-xl border border-white/10 bg-white/10 px-4 py-2.5 font-[Poppins] text-sm text-white outline-none placeholder:text-white/45 focus:border-parent-mint/60 focus:ring-1 focus:ring-parent-mint/40"
+              className="w-full rounded-xl border border-parent-accent/25 bg-bone px-4 py-2.5 font-[Poppins] text-sm text-[#555555] outline-none placeholder:text-gray-400 focus:border-parent-green focus:ring-1 focus:ring-parent-green/30"
               aria-label="New section name"
             />
 
@@ -248,7 +248,7 @@ const AdminSectionName = () => {
               type="button"
               onClick={handleAddSection}
               disabled={!newSection.trim() || saving}
-              className="flex shrink-0 items-center justify-center gap-1 rounded-xl bg-white/15 px-5 py-2.5 text-xs font-[PoppinsBold] text-white ring-1 ring-white/20 transition hover:bg-white/25 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex shrink-0 items-center justify-center gap-1 rounded-xl bg-parent-green/90 px-5 py-2.5 text-xs font-[PoppinsBold] text-white transition hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Plus size={14} strokeWidth={2.5} />
               {saving ? "Saving..." : "Add"}

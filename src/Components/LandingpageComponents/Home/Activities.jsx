@@ -22,7 +22,7 @@ const ActivityPhoto = ({ activity, index }) => {
 
   return (
     <figure
-      className={`group relative flex h-[340px] w-[340px] max-w-[86vw] shrink-0 snap-center flex-col bg-[#fdfcf9] p-3 pb-4 shadow-[0_18px_35px_rgba(12,36,35,0.18)] ring-1 ring-black/5 transition duration-300 hover:z-10 hover:rotate-0 hover:translate-y-0 hover:shadow-[0_24px_45px_rgba(12,36,35,0.24)] sm:w-[360px] lg:w-[310px] xl:w-[300px] ${CARD_STYLES[index % CARD_STYLES.length]}`}
+      className={`group relative flex h-85 w-85 max-w-[86vw] shrink-0 snap-center flex-col bg-[#fdfcf9] p-3 pb-4 shadow-[0_18px_35px_rgba(12,36,35,0.18)] ring-1 ring-black/5 transition duration-300 hover:z-10 hover:rotate-0 hover:translate-y-0 hover:shadow-[0_24px_45px_rgba(12,36,35,0.24)] sm:w-90 lg:w-77.5 xl:w-75 ${CARD_STYLES[index % CARD_STYLES.length]}`}
     >
       <div className="h-[72%] min-h-0 w-full overflow-hidden rounded-sm bg-[#252623]">
         <img
@@ -35,7 +35,7 @@ const ActivityPhoto = ({ activity, index }) => {
       </div>
 
       <figcaption className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1 px-2 pt-2 text-center">
-        <span className="font-[PoppinsBold] text-[10px] leading-none tracking-[0.2em] text-lime-dark uppercase">
+        <span className="font-[PoppinsBold] text-xs leading-none tracking-[0.2em] text-lime-dark uppercase">
           {String(index + 1).padStart(2, "0")}
         </span>
         <h3 className="line-clamp-1 font-[PoppinsBold] text-sm leading-tight text-parent-green sm:text-base">
@@ -78,7 +78,7 @@ const Activities = ({ title, activities = [] }) => {
   return (
     <section
       aria-labelledby="children-activities-title"
-      className="min-h-[660px] w-full bg-egg px-5 py-12 sm:min-h-[700px] sm:px-10 sm:py-16 lg:min-h-[950px]"
+      className="min-h-165 w-full bg-egg px-5 py-12 sm:min-h-175 sm:px-10 sm:py-16 lg:min-h-237.5"
     >
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
         <div className="flex w-full flex-col items-center gap-3 text-center">
@@ -95,7 +95,7 @@ const Activities = ({ title, activities = [] }) => {
         </div>
 
         {/* Phone: swipeable row of photo prints. */}
-        <div className="no-scrollbar -mx-5 overflow-x-auto px-10 pb-12 pt-10 sm:-mx-10 sm:px-20 lg:hidden">
+        <div className="no-scrollbar -mx-5 overflow-x-auto px-5 pb-12 pt-10 sm:-mx-10 sm:px-20 lg:hidden">
           <div className="mx-auto flex w-max snap-x snap-mandatory gap-4">
             {activities.map((activity, index) => (
               <ActivityPhoto

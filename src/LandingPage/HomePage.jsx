@@ -45,8 +45,8 @@ const HomePage = () => {
       <HomeSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <div className="flex w-full flex-col overflow-x-hidden">
-        <div className="flex w-full justify-center px-3 bg-egg py-3 sm:px-5 lg:px-6 lg:py-5">
-          <div className="grid h-auto w-full max-w-7xl grid-cols-1 gap-2 sm:h-87.5 lg:h-92.5 lg:grid-cols-[210px_minmax(0,1fr)_210px] lg:gap-3">
+        <div className="flex w-full justify-center bg-egg px-5 py-3 lg:px-6 lg:py-5">
+          <div className="grid w-full max-w-7xl grid-cols-2 gap-2 lg:h-92.5 lg:grid-cols-[210px_minmax(0,1fr)_210px] lg:gap-3">
             <SideBanner
               image="/image/sb.webp"
               title="Transportation"
@@ -58,6 +58,7 @@ const HomePage = () => {
             />
 
             <MainBanner
+              className="order-first col-span-2 lg:order-0 lg:col-span-1"
               schoolYear={banner?.school_year ?? ""}
               admissionStatus={banner?.enrollment_status ?? "Close"}
               title={banner?.banner_title ?? ""}
@@ -91,8 +92,8 @@ const HomePage = () => {
               <Suspense fallback={<AcademicProgramsSkeleton />}>
                 <Await resolve={acadprog}>
                   {(programs) => (
-                    <div className="no-scrollbar flex snap-x snap-mandatory justify-start gap-5 overflow-x-auto px-10 pt-5 pb-14 sm:justify-center">
-                      <div className="grid w-max grid-flow-col auto-cols-[calc(100vw-5rem)] gap-5 sm:w-full sm:max-w-7xl sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="no-scrollbar flex snap-x snap-mandatory justify-start gap-5 overflow-x-auto px-5 pt-5 pb-14 sm:justify-center sm:px-10">
+                      <div className="grid w-max grid-flow-col auto-cols-[calc(100vw-2.5rem)] gap-5 sm:w-full sm:max-w-7xl sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-2 lg:grid-cols-3">
                         {(programs ?? []).map((program, index) => (
                           <AcademicCard
                             key={program.program_id}

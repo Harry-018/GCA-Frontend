@@ -7,7 +7,7 @@ const Mission = ({
   onEdit,
 }) => {
   return (
-    <section className="relative w-full overflow-hidden rounded-2xl bg-egg px-5 pb-12 pt-12 shadow-sm sm:px-10 lg:px-16 lg:pb-16 lg:pt-16">
+    <section className="relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-parent-accent/30 bg-egg px-4 pb-8 pt-12 shadow-[0_8px_20px_rgba(47,107,69,0.12)] sm:px-6 lg:px-6">
       <button
         type="button"
         onClick={onEdit}
@@ -16,8 +16,8 @@ const Mission = ({
         Edit
       </button>
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
-        <div className="relative mx-auto w-full max-w-lg py-8 lg:mx-0">
+      <div className="mx-auto grid w-full max-w-xl grid-cols-1 items-center gap-4">
+        <div className="relative mx-auto w-full max-w-sm py-4">
           <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-swamp-green/20 sm:-right-14 sm:-top-14 sm:h-60 sm:w-60" />
           <div className="absolute -left-2 top-8 h-[calc(100%-2rem)] w-[calc(85%+1rem)] rounded-[4rem] border border-swamp-green sm:-left-4 sm:top-10 sm:rounded-[5rem]" />
 
@@ -42,14 +42,14 @@ const Mission = ({
           )}
         </div>
 
-        <div className="flex w-full flex-col gap-5 lg:max-w-xl">
-          <span className="font-[PoppinsBold] text-sm uppercase tracking-[0.35em] text-parent-green/80 lg:text-base">
+        <div className="flex w-full flex-col gap-3">
+          <span className="font-[PoppinsBold] text-xs uppercase tracking-[0.3em] text-parent-green/80 sm:text-sm">
             {label}
           </span>
-          <h2 className="max-w-lg font-[SuperJoyful] text-4xl leading-[1.05] text-parent-green sm:text-5xl lg:text-6xl">
+          <h2 className="max-w-lg font-[SuperJoyful] text-3xl leading-[1.05] text-parent-green sm:text-4xl">
             {title}
           </h2>
-          <p className="max-w-xl font-[Poppins] text-sm leading-relaxed text-egg-dark/75 sm:text-base lg:text-lg">
+          <p className="max-w-xl font-[Poppins] text-sm leading-relaxed text-egg-dark/75 sm:text-base">
             {description}
           </p>
         </div>
