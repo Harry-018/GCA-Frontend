@@ -8,9 +8,11 @@ import Footer from "../Components/Footer";
 import HomeSidebar from "../Components/HomeSidebar.jsx";
 import { TuitionContentSkeleton } from "../Components/LandingpageComponents/LandingPageSkeletons.jsx";
 import BackToTopButton from "../Components/BackToTopButton.jsx";
+import LandingPageHeader from "../Components/LandingpageComponents/LandingPageHeader.jsx";
+
+const PAGE_TITLE = "TUITION FEES";
 
 const BANNER_PROPS = {
-  title: "TUITION FEES",
   description:
     "The tuition fees listed above represent the basic breakdown of the school's standard charges for each grade level. However, the total amount may vary depending on the student's selected payment option, additional services, and other applicable miscellaneous fees during enrollment. Parents and guardians are encouraged to review the complete assessment of fees provided by the school administration to ensure they are fully informed of the total amount payable. For further clarification regarding tuition costs, payment arrangements, or additional charges, please feel free to contact the school office for assistance.",
   backgroundImage: "/image/money.webp",
@@ -112,13 +114,16 @@ const TuitionPage = () => {
       <HomeSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <div className="flex w-full flex-1 flex-col overflow-x-hidden">
-        <div className="flex w-full flex-1 flex-col bg-egg px-3 pt-3 pb-10 font-[Poppins] text-egg-dark sm:px-5 sm:pb-12 lg:px-6 lg:pb-14">
+        <div className="flex w-full flex-1 flex-col bg-egg px-3 pt-6 pb-10 font-[Poppins] text-egg-dark sm:px-5 sm:pt-8 sm:pb-12 lg:px-6 lg:pt-10 lg:pb-14">
           <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 sm:gap-10">
-            <TuitionBanner
-              title={BANNER_PROPS.title}
-              description={BANNER_PROPS.description}
-              backgroundImage={BANNER_PROPS.backgroundImage}
-            />
+            <div className="flex w-full flex-col gap-6 sm:gap-8 lg:gap-10">
+              <LandingPageHeader title={PAGE_TITLE} />
+
+              <TuitionBanner
+                description={BANNER_PROPS.description}
+                backgroundImage={BANNER_PROPS.backgroundImage}
+              />
+            </div>
 
             <Suspense fallback={<TuitionContentSkeleton />}>
               <Await resolve={tuitionByLevel}>

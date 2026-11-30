@@ -10,6 +10,9 @@ import HomeSidebar from "../Components/HomeSidebar";
 import Footer from "../Components/Footer";
 import { FileBadge, Camera, FileEdit } from "lucide-react";
 import BackToTopButton from "../Components/BackToTopButton.jsx";
+import LandingPageHeader from "../Components/LandingpageComponents/LandingPageHeader.jsx";
+
+const PAGE_TITLE = "ADMISSION";
 
 const AdmissionPage = () => {
   const banner = useLoaderData();
@@ -24,9 +27,13 @@ const AdmissionPage = () => {
       <HomeSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <div className="flex w-full flex-1 flex-col overflow-x-hidden">
-        <div className="flex w-full flex-1 flex-col bg-egg px-3 pt-3 pb-10 font-[Poppins] text-egg-dark sm:px-5 sm:pb-12 lg:px-6 lg:pb-14">
+        <div className="flex w-full flex-1 flex-col bg-egg px-3 pt-6 pb-10 font-[Poppins] text-egg-dark sm:px-5 sm:pt-8 sm:pb-12 lg:px-6 lg:pt-10 lg:pb-14">
           <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 sm:gap-10">
-            <AdmissionBanner />
+            <div className="flex w-full flex-col gap-6 sm:gap-8 lg:gap-10">
+              <LandingPageHeader title={PAGE_TITLE} />
+
+              <AdmissionBanner />
+            </div>
 
             <div className="flex flex-col gap-3">
               <h2 className="font-[PoppinsBold] uppercase text-lg text-parent-green">

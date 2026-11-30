@@ -22,7 +22,7 @@ const Mission = ({
           />
 
           <div
-            className={`relative z-10 mb-8 aspect-[1.45/1] w-[85%] overflow-hidden rounded-[3.5rem] border-8 border-white shadow-[0_12px_24px_rgba(19,50,21,0.18)] sm:mb-10 sm:rounded-[4.5rem] ${reversed ? "mr-10 ml-0" : "ml-10"}`}
+            className={`relative z-10 mb-8 aspect-[1.45/1] w-[85%] -rotate-2 overflow-hidden rounded-[3.5rem] border-8 border-white shadow-[0_12px_24px_rgba(19,50,21,0.18)] transition duration-300 hover:rotate-0 sm:mb-10 sm:rounded-[4.5rem] ${reversed ? "mr-10 ml-0" : "ml-10"}`}
           >
             <img
               src={image}
@@ -34,7 +34,7 @@ const Mission = ({
 
           {overlay && (
             <div
-              className={`absolute -bottom-6 z-20 h-36 w-36 overflow-hidden rounded-4xl border-4 border-white shadow-[0_8px_20px_rgba(19,50,21,0.25)] sm:h-44 sm:w-44 ${reversed ? "-left-4 sm:-left-6" : "-right-4 sm:-right-6"}`}
+              className={`absolute -bottom-6 z-20 h-36 w-36 rotate-3 overflow-hidden rounded-4xl border-4 border-white shadow-[0_8px_20px_rgba(19,50,21,0.25)] transition duration-300 hover:rotate-0 sm:h-44 sm:w-44 ${reversed ? "-left-4 sm:-left-6" : "-right-4 sm:-right-6"}`}
             >
               <img
                 src={overlay}

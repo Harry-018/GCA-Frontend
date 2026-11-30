@@ -1,6 +1,19 @@
-const AcademicCard = ({ card, image }) => {
+const ACADEMIC_TILTS = [
+  "-rotate-1",
+  "rotate-1",
+  "-rotate-2",
+  "rotate-2",
+  "rotate-1",
+  "-rotate-1",
+];
+
+const AcademicCard = ({ card, image, index = 0 }) => {
+  const tilt = ACADEMIC_TILTS[index % ACADEMIC_TILTS.length];
+
   return (
-    <div className="relative h-80 w-full shrink-0 snap-center overflow-hidden rounded-2xl bg-[#252623] p-5 text-bone inset-shadow-med transition-transform duration-300 hover:scale-105 lg:h-90 lg:w-full">
+    <div
+      className={`group relative h-80 w-full shrink-0 snap-center overflow-hidden rounded-2xl bg-[#252623] p-5 text-bone inset-shadow-med transition duration-300 hover:z-10 hover:rotate-0 hover:scale-105 hover:shadow-[0_14px_30px_rgba(12,36,35,0.3)] ${tilt} lg:h-90 lg:w-full`}
+    >
       <img
         src={image}
         alt=""
@@ -10,16 +23,19 @@ const AcademicCard = ({ card, image }) => {
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-linear-to-b from-transparent to-egg-dark" />
+
       <div className="relative z-10 flex h-full flex-col justify-end gap-y-2">
-        <span className="inline-block w-fit rounded-full bg-swamp-green/40 px-2 py-0.5 text-xs backdrop-blur-sm lg:text-[13px]">
+        <span className="inline-block w-fit rounded-full bg-swamp-green/40 px-3 py-1 text-xs backdrop-blur-sm transition-all duration-300 group-hover:px-2 group-hover:py-0.5 group-hover:text-[10px] lg:text-sm lg:group-hover:text-[11px]">
           {card.ages} Years Old
         </span>
 
-        <h2 className="font-[PoppinsBold] text-base leading-tight lg:text-xl">
+        <h2 className="font-[PoppinsBold] text-lg leading-tight transition-all duration-300 group-hover:text-base lg:text-2xl lg:group-hover:text-xl">
           {card.program}
         </h2>
 
-        <p className="min-h-20 text-xs lg:text-sm">{card.description}</p>
+        <p className="max-h-0 overflow-hidden text-xs text-bone/85 opacity-0 transition-all duration-300 ease-in-out group-hover:max-h-32 group-hover:opacity-100 lg:text-sm">
+          {card.description}
+        </p>
       </div>
     </div>
   );

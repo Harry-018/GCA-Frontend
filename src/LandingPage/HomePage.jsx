@@ -53,6 +53,8 @@ const HomePage = () => {
               subtitle="Services"
               icon={Bus}
               to="/transport"
+              tilt="rotate-0"
+              hoverTilt="hover:-rotate-3"
             />
 
             <MainBanner
@@ -70,6 +72,8 @@ const HomePage = () => {
               subtitle="& Fees"
               icon={GraduationCap}
               to="/tuitionfee"
+              tilt="rotate-0"
+              hoverTilt="hover:rotate-3"
             />
           </div>
         </div>
@@ -87,11 +91,12 @@ const HomePage = () => {
               <Suspense fallback={<AcademicProgramsSkeleton />}>
                 <Await resolve={acadprog}>
                   {(programs) => (
-                    <div className="no-scrollbar flex snap-x snap-mandatory justify-start gap-5 overflow-x-auto px-5 py-5 sm:justify-center">
-                      <div className="grid w-max grid-flow-col auto-cols-[calc(100vw-2.5rem)] gap-5 sm:w-full sm:max-w-7xl sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-2 lg:grid-cols-3">
-                        {(programs ?? []).map((program) => (
+                    <div className="no-scrollbar flex snap-x snap-mandatory justify-start gap-5 overflow-x-auto px-10 pt-5 pb-14 sm:justify-center">
+                      <div className="grid w-max grid-flow-col auto-cols-[calc(100vw-5rem)] gap-5 sm:w-full sm:max-w-7xl sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-2 lg:grid-cols-3">
+                        {(programs ?? []).map((program, index) => (
                           <AcademicCard
                             key={program.program_id}
+                            index={index}
                             card={{
                               program: program.grade_level_name,
                               ages: `${program.min_age}–${program.max_age}`,

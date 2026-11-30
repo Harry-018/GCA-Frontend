@@ -6,6 +6,8 @@ const SideBanner = ({
   subtitle,
   icon: Icon,
   to,
+  tilt = "rotate-0",
+  hoverTilt = "hover:rotate-3",
 }) => {
   const renderContent = (gradient) => (
     <>
@@ -41,7 +43,7 @@ const SideBanner = ({
     </>
   );
 
-  const className = "group relative hidden overflow-hidden rounded-2xl lg:flex";
+  const className = `group relative hidden overflow-hidden rounded-2xl transition duration-300 hover:z-10 hover:shadow-[0_14px_30px_rgba(12,36,35,0.35)] lg:flex ${tilt} ${hoverTilt}`;
 
   if (to) {
     return (

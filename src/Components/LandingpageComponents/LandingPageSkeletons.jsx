@@ -16,7 +16,7 @@ const LandingShellSkeleton = ({ children }) => (
     </div>
 
     <div className="flex w-full flex-1 flex-col overflow-x-hidden">
-      <div className="flex w-full flex-1 flex-col bg-egg px-3 pt-3 pb-10 sm:px-5 lg:px-6">
+      <div className="flex w-full flex-1 flex-col bg-egg px-3 pt-6 pb-10 sm:px-5 sm:pt-8 lg:px-6 lg:pt-10">
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 sm:gap-10">
           {children}
         </div>
@@ -28,12 +28,22 @@ const LandingShellSkeleton = ({ children }) => (
 );
 
 const BannerSkeleton = () => (
-  <SkeletonBlock className="h-44 w-full rounded-xl sm:h-48 md:h-56" />
+  <SkeletonBlock className="min-h-44 w-full rounded-xl sm:min-h-48 md:min-h-56" />
+);
+
+const PageHeaderSkeleton = () => (
+  <div className="flex w-full items-center justify-between gap-4">
+    <SkeletonBlock className="h-8 w-40 sm:h-9 sm:w-52 lg:h-10 lg:w-64" />
+    <SkeletonBlock className="h-9 w-20 rounded-full" />
+  </div>
 );
 
 export const AdmissionPageSkeleton = () => (
   <LandingShellSkeleton>
-    <BannerSkeleton />
+    <div className="flex w-full flex-col gap-6 sm:gap-8 lg:gap-10">
+      <PageHeaderSkeleton />
+      <BannerSkeleton />
+    </div>
 
     <div className="flex flex-col gap-3">
       <SkeletonBlock className="h-5 w-48" />
@@ -99,7 +109,10 @@ export const TuitionContentSkeleton = () => (
 
 export const TuitionPageSkeleton = () => (
   <LandingShellSkeleton>
-    <BannerSkeleton />
+    <div className="flex w-full flex-col gap-6 sm:gap-8 lg:gap-10">
+      <PageHeaderSkeleton />
+      <BannerSkeleton />
+    </div>
     <TuitionContentSkeleton />
   </LandingShellSkeleton>
 );
@@ -137,7 +150,10 @@ export const TransportationContentSkeleton = () => (
 
 export const TransportationPageSkeleton = () => (
   <LandingShellSkeleton>
-    <BannerSkeleton />
+    <div className="flex w-full flex-col gap-6 sm:gap-8 lg:gap-10">
+      <PageHeaderSkeleton />
+      <BannerSkeleton />
+    </div>
     <TransportationContentSkeleton />
   </LandingShellSkeleton>
 );
