@@ -586,9 +586,9 @@ const Tuition = () => {
 
     if (loading && gradeLevels.length === 0) {
     return (
-      <div className="flex min-h-0 flex-1 cursor-default flex-col gap-4 overflow-hidden bg-egg font-[Poppins]">
-        <Header activeTab="tuition" />
-        <div className="no-scrollbar flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-4">
+        <div className="flex min-h-0 flex-1 cursor-default flex-col gap-4 overflow-hidden font-[Poppins]">
+          <Header activeTab="tuition" />
+          <div className="no-scrollbar flex min-h-0 w-full flex-1 flex-col gap-5 overflow-y-auto pb-6">
           <AdminPageSkeleton variant="tuition" />
         </div>
       </div>
@@ -600,33 +600,37 @@ const Tuition = () => {
   /* ---------------------------------------- */
 
   return (
-    <div className="flex min-h-0 flex-1 cursor-default flex-col gap-4 overflow-hidden bg-egg font-[Poppins]">
+    <div className="flex min-h-0 flex-1 cursor-default flex-col gap-4 overflow-hidden font-[Poppins]">
       <Header activeTab="tuition" />
 
-      <div className="no-scrollbar flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-1 pb-4">
-        <section className="relative w-full rounded-2xl bg-egg shadow-sm">
-          <button
-            type="button"
-            onClick={openAddLevel}
-            className="absolute right-4 top-4 z-30 rounded-xl bg-parent-green px-4 py-2 text-xs font-[PoppinsBold] text-white transition hover:bg-parent-accent"
-          >
-            Add grade level
-          </button>
+      <div className="no-scrollbar flex min-h-0 w-full flex-1 flex-col gap-5 overflow-y-auto pb-6">
+        <section className="relative w-full rounded-2xl">
+          <div className="flex flex-col gap-4 py-3">
+            <div className="flex items-center justify-between gap-3">
+              <span className="font-[PoppinsBold] text-xs uppercase tracking-[0.25em] text-lime-dark sm:text-sm sm:tracking-[0.35em]">
+                Tuition &amp; Fees
+              </span>
+              <button
+                type="button"
+                onClick={openAddLevel}
+                className="shrink-0 rounded-xl bg-parent-green px-4 py-2 text-xs font-[PoppinsBold] text-white transition hover:bg-parent-accent"
+              >
+                + Add grade level
+              </button>
+            </div>
 
-          <div className="px-5 py-12 sm:px-10 lg:px-16 lg:py-16">
-            <div className="mx-auto max-w-7xl">
-              <span className="font-[PoppinsBold] text-sm uppercase tracking-[0.35em] text-parent-green/80">Tuition & Fees</span>
-              <h2 className="mt-4 max-w-2xl font-[SuperJoyful] text-4xl leading-[1.05] text-parent-green sm:text-5xl">
+            <div className="min-w-0">
+              <h2 className="wrap-break-word font-[SuperJoyful] text-2xl leading-[1.05] text-parent-green sm:text-4xl lg:text-5xl">
                 {activeGrade?.grade_level_name || "Grade Level Fees"}
               </h2>
 
-              <div className="mt-6 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-2 sm:mt-6">
                 {gradeLevels.map((grade) => (
                   <button
                     key={grade.grade_level_id}
                     type="button"
                     onClick={() => setActiveLevel(grade.grade_level_id)}
-                    className={`rounded-full px-4 py-2 text-xs font-[PoppinsBold] transition ${
+                    className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-[PoppinsBold] transition sm:px-4 sm:py-2 sm:text-xs ${
                       String(activeLevel) === String(grade.grade_level_id)
                         ? "bg-parent-green text-white"
                         : "bg-parent-pale/60 text-parent-green hover:bg-parent-pale"
@@ -636,18 +640,30 @@ const Tuition = () => {
                   </button>
                 ))}
               </div>
+            </div>
 
-              <div className="mt-8 grid w-full grid-cols-1 gap-6 xl:grid-cols-2">
-                <GradeLevelCard
-                  title={activeGrade?.grade_level_name ?? ""}
-                  gradeLevels={[]}
-                  subtotal={`₱${formatCurrency(subtotalBoys)} - ₱${formatCurrency(subtotalGirls)}`}
-                  activeGrade={activeLevel}
-                  onGradeChange={setActiveLevel}
-                  fees={fees}
-                  onEdit={openEditLevel}
-                  onRemove={openRemoveLevel}
-                />
+            <div className="flex flex-col gap-8 sm:mt-8">
+              <GradeLevelCard
+                title={activeGrade?.grade_level_name ?? ""}
+                gradeLevels={[]}
+                subtotal={`₱${formatCurrency(subtotalBoys)} - ₱${formatCurrency(subtotalGirls)}`}
+                activeGrade={activeLevel}
+                onGradeChange={setActiveLevel}
+                fees={fees}
+                onEdit={openEditLevel}
+                onRemove={openRemoveLevel}
+              />
+
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center gap-3">
+                  <h3 className="font-[PoppinsBold] text-sm uppercase tracking-wider text-parent-green sm:text-base">
+                    Payment Options
+                  </h3>
+                  <span className="rounded-full bg-parent-pale px-2.5 py-0.5 text-xs font-[PoppinsBold] text-parent-green">
+                    {paymentOptions.length}
+                  </span>
+                  <span className="h-px flex-1 bg-parent-accent/20" />
+                </div>
 
                 <PaymentOptionCard options={paymentOptions} onEdit={openEditOption} />
               </div>

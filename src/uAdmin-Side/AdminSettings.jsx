@@ -148,7 +148,7 @@ const AdminSettings = () => {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-0 flex-1 cursor-default flex-col gap-6 bg-egg font-[Poppins]">
+      <div className="flex min-h-0 flex-1 cursor-default flex-col gap-6 bg-bone font-[Poppins]">
         <SettingHeader />
 
         <div className="flex min-h-0 flex-1 items-center justify-center">
@@ -159,7 +159,7 @@ const AdminSettings = () => {
   }
 
   return (
-    <div className="flex min-h-0 flex-1 cursor-default flex-col gap-6 bg-egg font-[Poppins]">
+    <div className="flex min-h-0 flex-1 cursor-default flex-col gap-6 font-[Poppins]">
       <SettingHeader />
 
       <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-1 pb-4">

@@ -1,40 +1,62 @@
+import { Pencil, Trash2 } from "lucide-react";
 import { formatCurrency, formatDistanceKm } from "../../../../lib/formatters.js";
 
-const TranspoRouteCard = ({ location, distance, price, onEdit, onRemove }) => {
+const TranspoRouteCard = ({
+  location,
+  distance,
+  price,
+  onEdit,
+  onRemove,
+}) => {
   return (
-    <div className="flex h-full min-w-0 flex-col rounded-2xl bg-white/10 p-4 ring-1 ring-white/10 backdrop-blur-sm">
-      <p className="text-xs font-[PoppinsBold] uppercase tracking-wide text-white/50">Location</p>
-      <p className="mt-1 font-[PoppinsBold] text-sm text-white sm:text-base">{location}</p>
+    <div className="group relative flex w-full flex-col gap-4 overflow-hidden rounded-2xl border border-parent-accent/25 bg-bone p-4 shadow-[0_8px_20px_rgba(47,107,69,0.12)] sm:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-parent-green hover:shadow-[0_14px_28px_rgba(47,107,69,0.18)]">
+      <div className="pr-16 sm:pr-20">
+        <p className="font-[PoppinsBold] text-[10px] uppercase tracking-wider text-parent-green/60">
+          Route
+        </p>
 
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        <div className="rounded-xl bg-white/5 px-3 py-2 ring-1 ring-white/10">
-          <p className="text-[10px] uppercase tracking-wide text-white/45">Distance</p>
-          <p className="mt-1 text-xs font-[PoppinsBold] text-bone sm:text-sm">
+        <h3 className="mt-2 line-clamp-3 font-[PoppinsBold] text-xs leading-relaxed text-parent-green sm:mt-3 sm:text-base">
+          {location}
+        </h3>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3 sm:gap-4">
+        <div className="rounded-xl bg-parent-pale px-3 py-2.5 sm:px-4 sm:py-3">
+          <p className="font-[PoppinsBold] text-[9px] uppercase tracking-wider text-parent-green/60">
+            Distance
+          </p>
+          <p className="mt-2 truncate font-[PoppinsBold] text-[11px] text-parent-green sm:text-sm">
             {formatDistanceKm(distance)}
           </p>
         </div>
-        <div className="rounded-xl bg-white/5 px-3 py-2 ring-1 ring-white/10">
-          <p className="text-[10px] uppercase tracking-wide text-white/45">Price</p>
-          <p className="mt-1 text-xs font-[PoppinsBold] text-parent-mint sm:text-sm">
+
+        <div className="rounded-xl bg-parent-pale px-3 py-2.5 sm:px-4 sm:py-3">
+          <p className="font-[PoppinsBold] text-[9px] uppercase tracking-wider text-parent-green/60">
+            Price
+          </p>
+          <p className="mt-2 truncate font-[PoppinsBold] text-[11px] text-parent-green sm:text-sm">
             {formatCurrency(price)}
           </p>
         </div>
       </div>
 
-      <div className="mt-auto flex items-center gap-2 pt-4">
+      <div className="absolute right-3 top-3 z-20 flex items-center gap-2 sm:right-4 sm:top-4">
         <button
           type="button"
           onClick={onEdit}
-          className="flex-1 rounded-lg bg-white/10 px-3 py-2 text-xs font-[PoppinsBold] text-white ring-1 ring-white/15 transition hover:bg-white/20"
+          aria-label={`Edit ${location}`}
+          className="flex h-7 w-7 items-center justify-center rounded-full border border-parent-accent/25 bg-bone text-parent-green transition hover:bg-parent-pale sm:h-8 sm:w-8"
         >
-          Edit
+          <Pencil className="h-3.5 w-3.5" />
         </button>
+
         <button
           type="button"
           onClick={onRemove}
-          className="flex-1 rounded-lg bg-reject/20 px-3 py-2 text-xs font-[PoppinsBold] text-red-200 ring-1 ring-reject/30 transition hover:bg-reject/30"
+          aria-label={`Remove ${location}`}
+          className="flex h-7 w-7 items-center justify-center rounded-full bg-reject/10 text-reject transition hover:bg-reject/20 sm:h-8 sm:w-8"
         >
-          Remove
+          <Trash2 className="h-3.5 w-3.5" />
         </button>
       </div>
     </div>

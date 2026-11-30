@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import {
   BookOpenCheck,
   HeartHandshake,
@@ -21,7 +21,7 @@ const ReasonCard = ({ reason, index, compact = false }) => {
   return (
     <div
       data-reason-card
-      className={`group flex w-70 max-w-[calc(100vw-2.5rem)] shrink-0 snap-start flex-col items-center justify-center gap-3 rounded-2xl border border-parent-accent/25 bg-bone px-5 py-5 text-center shadow-[0_8px_20px_rgba(47,107,69,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-parent-green hover:bg-parent-pale/60 hover:shadow-[0_14px_28px_rgba(47,107,69,0.18)] sm:w-[45vw] lg:max-w-none lg:flex-row lg:justify-start lg:text-left lg:px-7 ${
+      className={`group flex w-70 max-w-[calc(100vw-2.5rem)] shrink-0 snap-start flex-col items-center justify-center gap-3 rounded-2xl border border-parent-accent/25 bg-bone px-5 py-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-parent-green hover:bg-parent-pale/60 hover:shadow-[0_14px_28px_rgba(47,107,69,0.18)] sm:w-[45vw] lg:max-w-none lg:flex-row lg:justify-start lg:text-left lg:px-7 ${
         compact ? "lg:w-full" : "lg:w-[calc((100%-2.5rem)/3)]"
       }`}
     >
@@ -52,30 +52,30 @@ const WhyChooseUs = ({ title, reasons = [], videoTitle, videoSrc }) => {
   const scrollRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const getStep = () => {
+  const getStep = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return 0;
     const cards = el.querySelectorAll("[data-reason-card]");
     if (cards.length < 2) return 0;
     return cards[1].offsetLeft - cards[0].offsetLeft;
-  };
+  }, []);
 
-  const handleScroll = () => {
+  const handleScroll = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
     const step = getStep();
     if (!step) return;
     const index = Math.round(el.scrollLeft / step);
     setActiveIndex(Math.min(index, reasons.length - 1));
-  };
+  }, [getStep, reasons.length]);
 
-  const scrollToCard = (index) => {
+  const scrollToCard = useCallback((index) => {
     const el = scrollRef.current;
     if (!el) return;
     const step = getStep();
     if (!step) return;
     el.scrollTo({ left: index * step, behavior: "smooth" });
-  };
+  }, [getStep]);
 
   useLayoutEffect(() => {
     handleScroll();
@@ -87,7 +87,7 @@ const WhyChooseUs = ({ title, reasons = [], videoTitle, videoSrc }) => {
       el.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
     };
-  }, []);
+  }, [handleScroll]);
 
   const hasVideo = Boolean(videoSrc);
   const correctedVideoTitle = videoTitle?.replace(/\bHYMM\b/gi, "HYMN");
@@ -100,7 +100,7 @@ const WhyChooseUs = ({ title, reasons = [], videoTitle, videoSrc }) => {
       />
 
       <div
-        className={`relative z-10 mx-auto grid w-full gap-8 py-7 sm:py-8 ${
+        className={`relative z-10 mx-auto grid min-w-0 w-full grid-cols-1 gap-8 py-7 sm:py-8 ${
           hasVideo
             ? "max-w-7xl lg:grid-cols-2 lg:items-start"
             : "max-w-240"
@@ -109,13 +109,13 @@ const WhyChooseUs = ({ title, reasons = [], videoTitle, videoSrc }) => {
         {hasVideo && (
           <section
             aria-labelledby="gca-hymn-title"
-            className="flex w-full flex-col items-center gap-4"
+            className="flex min-w-0 w-full flex-col items-center gap-4"
           >
             <SectionHeading id="gca-hymn-title">
               {correctedVideoTitle}
             </SectionHeading>
 
-            <div className="w-full overflow-hidden rounded-2xl bg-parent-green/5 shadow-[0_18px_40px_rgba(47,107,69,0.16)]">
+            <div className="min-w-0 w-full overflow-hidden rounded-2xl bg-parent-green/5 shadow-[0_18px_40px_rgba(47,107,69,0.16)]">
               <video
                 aria-labelledby="gca-hymn-title"
                 className="aspect-video w-full object-cover"
@@ -131,7 +131,7 @@ const WhyChooseUs = ({ title, reasons = [], videoTitle, videoSrc }) => {
 
         <section
           aria-labelledby="why-choose-us-title"
-          className={`flex w-full flex-col items-center gap-4 ${
+          className={`flex min-w-0 w-full flex-col items-center gap-4 ${
             hasVideo ? "lg:border-l lg:border-parent-accent/25 lg:pl-8" : ""
           }`}
         >
@@ -139,7 +139,7 @@ const WhyChooseUs = ({ title, reasons = [], videoTitle, videoSrc }) => {
 
           <div
             ref={scrollRef}
-            className="flex w-full snap-x snap-mandatory gap-4 overflow-x-auto pb-2 scroll-smooth no-scrollbar sm:gap-5 lg:hidden"
+            className="flex min-w-0 w-full snap-x snap-mandatory gap-4 overflow-x-auto pb-2 scroll-smooth no-scrollbar sm:gap-5 lg:hidden"
           >
             {reasons.map((reason, index) => (
               <ReasonCard
@@ -154,8 +154,8 @@ const WhyChooseUs = ({ title, reasons = [], videoTitle, videoSrc }) => {
           <div
             className={
               hasVideo
-                ? "thin-scrollbar hidden w-full gap-5 lg:aspect-video lg:grid lg:grid-cols-2 lg:content-start lg:overflow-y-auto lg:px-1 lg:py-2"
-                : "hidden w-full flex-wrap justify-center gap-5 lg:flex"
+                ? "thin-scrollbar hidden min-w-0 w-full gap-5 lg:aspect-video lg:grid lg:grid-cols-2 lg:content-start lg:overflow-y-auto lg:px-1 lg:py-2"
+                : "hidden min-w-0 w-full flex-wrap justify-center gap-5 lg:flex"
             }
           >
             {reasons.map((reason, index) => (

@@ -1,4 +1,5 @@
 const ChildrenActivityCard = ({
+  index = 0,
   title,
   description,
   image,
@@ -6,56 +7,46 @@ const ChildrenActivityCard = ({
   onRemove,
 }) => {
   return (
-    <div className="flex h-full min-h-0 w-full shrink-0 flex-col rounded-2xl border border-parent-accent/15 bg-bone p-4 shadow-md">
-      <div>
-        <label className="text-[9px] sm:text-xs text-gray-600">Title:</label>
+    <div className="group relative flex h-64 w-full flex-col overflow-hidden rounded-2xl border border-parent-accent/25 bg-bone shadow-[0_8px_20px_rgba(47,107,69,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-parent-green hover:shadow-[0_14px_28px_rgba(47,107,69,0.18)]">
+      <div className="relative h-32 shrink-0 overflow-hidden">
+        <img
+          src={image}
+          alt={title}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
 
-        <div className="mt-1 min-h-8.75 rounded-lg border border-parent-accent/25 bg-bone px-3 py-2 text-[9px] sm:text-xs text-gray-500">
+        <span className="absolute bottom-2 left-2 rounded-full bg-parent-green/85 px-2 py-0.5 font-[PoppinsBold] text-[8px] uppercase tracking-wider text-white">
+          Activity {String(index + 1).padStart(2, "0")}
+        </span>
+      </div>
+
+      <div className="flex min-h-0 flex-1 flex-col p-3">
+        <h3 className="truncate font-[PoppinsBold] text-xs leading-tight text-parent-green sm:text-sm">
           {title}
-        </div>
-      </div>
+        </h3>
 
-      {/* Description */}
-      <div className="flex min-h-0 flex-1 flex-col pt-3">
-        <label className="text-[9px] sm:text-xs text-gray-600">
-          Description:
-        </label>
-
-        <div className="mt-1 h-full flex-1 rounded-lg border border-parent-accent/25 bg-bone px-3 py-2 text-[9px] sm:text-xs leading-relaxed text-gray-500">
+        <p className="mt-1 line-clamp-2 font-[Poppins] text-[10px] leading-relaxed text-parent-green/80 sm:text-xs">
           {description}
+        </p>
+
+        <div className="mt-auto flex items-center gap-2 pt-2">
+          <button
+            type="button"
+            onClick={onEdit}
+            className="flex-1 rounded-full border border-parent-accent/25 px-3 py-1.5 font-[Poppins] text-[10px] text-parent-green transition hover:bg-parent-pale sm:text-xs"
+          >
+            Edit
+          </button>
+
+          <button
+            type="button"
+            onClick={onRemove}
+            className="flex-1 rounded-full bg-reject/10 px-3 py-1.5 font-[Poppins] text-[10px] text-reject transition hover:bg-reject/20 sm:text-xs"
+          >
+            Remove
+          </button>
         </div>
-      </div>
-
-      {/* Image */}
-      <div className="pt-3">
-        <label className="text-[9px] sm:text-xs text-gray-600">Image:</label>
-
-        <div className="pt-2">
-          <img
-            src={image}
-            alt={title}
-            className="h-17.5 w-full rounded-lg object-cover"
-          />
-        </div>
-      </div>
-
-      {/* Actions */}
-      <div className="mt-auto flex items-center gap-2 pt-4">
-        <button
-          type="button"
-          onClick={onEdit}
-          className="flex-1 rounded-full border border-parent-accent/25 px-4 py-2 text-[9px] sm:text-xs text-gray-600 transition hover:bg-gray-100"
-        >
-          Edit
-        </button>
-
-        <button
-          type="button"
-          onClick={onRemove}
-          className="flex-1 rounded-full bg-reject px-4 py-2 text-[9px] sm:text-xs text-white transition hover:bg-reject/80"
-        >
-          Remove
-        </button>
       </div>
     </div>
   );

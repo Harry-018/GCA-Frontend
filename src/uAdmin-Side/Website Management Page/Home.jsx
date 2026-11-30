@@ -9,7 +9,7 @@ import VideoPresentation from "../../Components/AdminComponents/Website Manageme
 import WhyParentsChooseUs from "../../Components/AdminComponents/Website Management/Home/WhyParentsChooseUs";
 import Mission from "../../Components/AdminComponents/Website Management/Mission&Vision/Mission";
 import Vision from "../../Components/AdminComponents/Website Management/Mission&Vision/Vision";
-import ActivityCarouselCard from "../../Components/LandingpageComponents/Home/ActivityCarouselCard";
+import ChildrenActivityCard from "../../Components/AdminComponents/Website Management/ChildrenActivityCard";
 import EditBannerModal from "../../Components/AdminComponents/Website Management/Home/EditBannerModal";
 import AddProgramModal from "../../Components/AdminComponents/Website Management/Home/AddProgramModal";
 import EditProgramModal from "../../Components/AdminComponents/Website Management/Home/EditProgramModal";
@@ -652,7 +652,7 @@ const Home = () => {
   };
 
   return (
-    <div className="flex min-h-0 flex-1 cursor-default flex-col gap-4 overflow-hidden bg-egg font-[Poppins]">
+    <div className="flex min-h-0 flex-1 cursor-default flex-col gap-4 overflow-hidden font-[Poppins]">
       <Header activeTab={activeTab} onTabChange={setActiveTab} />
 
       <nav aria-label="Website content sections" className="w-full sm:w-fit">
@@ -667,50 +667,54 @@ const Home = () => {
         />
       </nav>
 
-      <div className="no-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto px-1 pb-4">
+      <div className="no-scrollbar flex min-h-0 w-full flex-1 flex-col overflow-y-auto pb-4">
         {activeTab === "home" && (
-          <div className="flex flex-col gap-5">
-            {bannerData && (
-              <Banner
-                admissionStatus={
-                  bannerData.enrollment_status === "open" ? "Open" : "Closed"
-                }
-                schoolYear={bannerData.school_year}
-                title={bannerData.banner_title}
-                quote={bannerData.banner_quote}
-                image={bannerData.banner_image}
-                onEdit={openBannerEdit}
+          <div className="flex flex-col gap-4">
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+              {bannerData && (
+                <Banner
+                  admissionStatus={
+                    bannerData.enrollment_status === "open" ? "Open" : "Closed"
+                  }
+                  schoolYear={bannerData.school_year}
+                  title={bannerData.banner_title}
+                  quote={bannerData.banner_quote}
+                  image={bannerData.banner_image}
+                  onEdit={openBannerEdit}
+                />
+              )}
+
+              <AcademicPrograms
+                programs={programs}
+                selectedProgram={selectedProgramName}
+                onProgramChange={setSelectedProgram}
+                onEdit={openEditProgram}
+                onAdd={openAddProgram}
+                onRemove={() => setRemoveProgram(true)}
               />
-            )}
+            </div>
 
-            <AcademicPrograms
-              programs={programs}
-              selectedProgram={selectedProgramName}
-              onProgramChange={setSelectedProgram}
-              onEdit={openEditProgram}
-              onAdd={openAddProgram}
-              onRemove={() => setRemoveProgram(true)}
-            />
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+              {videoData && (
+                <VideoPresentation
+                  videoTitle={videoData.videoTitle}
+                  videoSrc={videoData.videoSrc}
+                  onEdit={openEditVideo}
+                />
+              )}
 
-            {videoData && (
-              <VideoPresentation
-                videoTitle={videoData.videoTitle}
-                videoSrc={videoData.videoSrc}
-                onEdit={openEditVideo}
+              <WhyParentsChooseUs
+                reasons={reasons}
+                onAdd={openAddReason}
+                onEdit={openEditReason}
+                onRemove={openRemoveReason}
               />
-            )}
-
-            <WhyParentsChooseUs
-              reasons={reasons}
-              onAdd={openAddReason}
-              onEdit={openEditReason}
-              onRemove={openRemoveReason}
-            />
+            </div>
           </div>
         )}
 
         {activeTab === "mission-vision" && (
-          <div className="flex flex-col gap-5">
+          <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
             <Mission
               image="/image/bb.webp"
               overlay="/image/90.webp"
@@ -752,9 +756,9 @@ const Home = () => {
               </button>
             </div>
 
-            <div className="grid auto-rows-fr grid-cols-1 content-start gap-4 pb-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 content-start gap-3 pb-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
               {childrenActivities.map((activity, index) => (
-                <ActivityCarouselCard
+                <ChildrenActivityCard
                   key={activity.activity_id}
                   index={index}
                   title={activity.activity_title}

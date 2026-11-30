@@ -1,4 +1,5 @@
 import React from "react";
+import { Pencil, Trash2 } from "lucide-react";
 
 const GradeLevelCard = ({
   title,
@@ -11,7 +12,7 @@ const GradeLevelCard = ({
   onRemove,
 }) => {
   return (
-    <div className="flex h-full flex-col rounded-2xl bg-white p-5 ring-1 ring-parent-accent/15 sm:p-7">
+    <div className="group relative flex w-full flex-col gap-4 overflow-hidden rounded-2xl border border-parent-accent/25 bg-bone p-4 shadow-[0_8px_20px_rgba(47,107,69,0.12)] sm:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-parent-green hover:shadow-[0_14px_28px_rgba(47,107,69,0.18)]">
       {gradeLevels.length > 0 && (
         <div className="mb-4 flex flex-wrap items-center gap-2">
           {gradeLevels.map((grade) => (
@@ -31,38 +32,52 @@ const GradeLevelCard = ({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-[PoppinsBold] uppercase text-parent-green sm:text-base">
+      <div className="pr-16 sm:pr-20">
+        <p className="font-[PoppinsBold] text-[10px] uppercase tracking-wider text-parent-green/60">
+          Grade Level
+        </p>
+
+        <h3 className="mt-2 font-[PoppinsBold] text-xs uppercase text-parent-green sm:mt-3 sm:text-base">
           {title}
         </h3>
-
-        <div className="flex items-center gap-2">
-          <button type="button" onClick={onEdit} className="rounded-lg border border-parent-accent/25 px-4 py-2 text-xs font-[PoppinsBold] text-parent-green transition hover:bg-parent-pale/30">
-            Edit
-          </button>
-          <button type="button" onClick={onRemove} className="rounded-lg bg-reject/10 px-4 py-2 text-xs font-[PoppinsBold] text-reject ring-1 ring-reject/20 transition hover:bg-reject/15">
-            Remove
-          </button>
-        </div>
       </div>
 
-      <div className="flex flex-1 flex-col pt-4">
+      <div className="absolute right-3 top-3 z-20 flex items-center gap-2 sm:right-4 sm:top-4">
+        <button
+          type="button"
+          onClick={onEdit}
+          aria-label={`Edit ${title}`}
+          className="flex h-7 w-7 items-center justify-center rounded-full border border-parent-accent/25 bg-bone text-parent-green transition hover:bg-parent-pale sm:h-8 sm:w-8"
+        >
+          <Pencil className="h-3.5 w-3.5" />
+        </button>
+        <button
+          type="button"
+          onClick={onRemove}
+          aria-label={`Remove ${title}`}
+          className="flex h-7 w-7 items-center justify-center rounded-full bg-reject/10 text-reject transition hover:bg-reject/20 sm:h-8 sm:w-8"
+        >
+          <Trash2 className="h-3.5 w-3.5" />
+        </button>
+      </div>
+
+      <div className="flex flex-1 flex-col">
         {fees.map((fee, index) => (
           <div
             key={fee.key || fee.name}
-            className={`flex items-center justify-between py-3.5 ${index !== fees.length - 1 ? "border-b border-parent-accent/15" : ""}`}
-          >
-            <div className="min-w-0">
-              <p className="font-[Poppins] text-xs text-[#555555] sm:text-sm">{fee.name}</p>
-              {fee.description && <p className="text-[10px] text-[#999999] sm:text-xs">{fee.description}</p>}
+              className={`flex items-center justify-between gap-4 py-2.5 sm:py-3 ${index !== fees.length - 1 ? "border-b border-parent-accent/15" : ""}`}
+            >
+              <div className="min-w-0">
+                <p className="font-[Poppins] text-xs text-parent-green/80 sm:text-sm">{fee.name}</p>
+                {fee.description && <p className="text-[10px] text-parent-green/50 sm:text-xs">{fee.description}</p>}
+              </div>
+              <span className="shrink-0 font-[PoppinsBold] text-xs text-parent-green sm:text-sm">{fee.amount}</span>
             </div>
-            <span className="shrink-0 font-[PoppinsBold] text-xs text-[#555555] sm:text-sm">{fee.amount}</span>
-          </div>
         ))}
       </div>
 
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-parent-accent/20 pt-5">
-        <span className="text-xs font-[Poppins] text-[#333333] sm:text-sm">Subtotal:</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-parent-accent/20 pt-4">
+        <span className="text-xs font-[Poppins] text-parent-green/70 sm:text-sm">Subtotal:</span>
         <span className="text-sm font-[PoppinsBold] text-parent-green sm:text-base">{subtotal}</span>
       </div>
     </div>

@@ -93,10 +93,10 @@ const LoginHeader = ({ onMenuToggle }) => {
           onClick={openInquiry}
           aria-label="Parent Inquiry - Ask Us"
           title="Parent Inquiry"
-          className="fixed bottom-6 right-5 z-60 flex h-12 items-center gap-2 rounded-xl bg-parent-green px-5 text-bone shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 sm:bottom-8 sm:right-8"
+          className="fixed bottom-4 right-4 z-60 flex h-11 w-11 items-center justify-center rounded-full bg-parent-green px-0 text-bone shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 sm:bottom-8 sm:right-8 sm:h-12 sm:w-auto sm:gap-2 sm:rounded-xl sm:px-5"
         >
           <MessageCircle size={20} className="shrink-0" />
-          <span className="whitespace-nowrap text-xs font-[PoppinsBold] tracking-wide">
+          <span className="hidden whitespace-nowrap text-xs font-[PoppinsBold] tracking-wide sm:inline">
             ASK US
           </span>
         </button>

@@ -24,26 +24,26 @@ const SideBanner = ({
         style={{ backgroundImage: gradient }}
       />
 
-      <div className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-3 px-4 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-swamp-green/25 backdrop-blur-md transition-colors duration-300 group-hover:bg-swamp-green/40">
-          {Icon && <Icon className="h-6 w-6 text-white" strokeWidth={1.5} />}
+      <div className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-1.5 px-2 py-3 text-center sm:gap-2 sm:px-4 lg:gap-3">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-swamp-green/25 backdrop-blur-md transition-colors duration-300 group-hover:bg-swamp-green/40 sm:h-10 sm:w-10 lg:h-12 lg:w-12 lg:rounded-2xl">
+          {Icon && <Icon className="h-5 w-5 text-white lg:h-6 lg:w-6" strokeWidth={1.5} />}
         </div>
-        <span className="font-[SuperJoyful] text-xl  uppercase tracking-wide text-white drop-shadow-lg sm:text-2xl">
+        <span className="font-[SuperJoyful] text-sm uppercase tracking-wide text-white drop-shadow-lg sm:text-base lg:text-2xl">
           {title}
         </span>
 
-        <span className="text-2xs font-[PoppinsBold] uppercase tracking-widest text-white/70">
+        <span className="text-[9px] font-[PoppinsBold] uppercase tracking-widest text-white/70 sm:text-2xs">
           {subtitle}
         </span>
 
-        <span className="mt-1 text-2xs font-[PoppinsBold] uppercase tracking-widest text-white/70 transition-colors duration-300 group-hover:text-white">
+        <span className="hidden text-2xs font-[PoppinsBold] uppercase tracking-widest text-white/70 transition-colors duration-300 group-hover:text-white lg:mt-1 lg:block">
           View
         </span>
       </div>
     </>
   );
 
-  const className = `group relative hidden overflow-hidden rounded-2xl transition duration-300 hover:z-10 hover:shadow-[0_14px_30px_rgba(12,36,35,0.35)] lg:flex ${tilt} ${hoverTilt}`;
+  const className = `group order-last relative flex min-h-28 min-w-0 overflow-hidden rounded-xl transition duration-300 hover:z-10 hover:shadow-[0_14px_30px_rgba(12,36,35,0.35)] sm:min-h-32 lg:order-0 lg:min-h-0 lg:rounded-2xl ${tilt} ${hoverTilt}`;
 
   if (to) {
     return (

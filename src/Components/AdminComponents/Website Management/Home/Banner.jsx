@@ -10,7 +10,7 @@ const Banner = ({
     String(admissionStatus).trim().toLowerCase() === "closed";
 
   return (
-    <section className="relative w-full overflow-hidden rounded-2xl bg-egg shadow-sm">
+    <section className="relative w-full overflow-hidden rounded-2xl bg-egg shadow-[0_8px_20px_rgba(47,107,69,0.12)]">
       <button
         type="button"
         onClick={onEdit}
@@ -20,7 +20,7 @@ const Banner = ({
       </button>
 
       <div className="grid w-full items-stretch lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="relative min-h-64 sm:min-h-80 lg:min-h-105">
+        <div className="relative min-h-52 sm:min-h-64 lg:min-h-72">
           {image ? (
             <img src={image} alt="Banner" className="absolute inset-0 h-full w-full object-cover" />
           ) : (
@@ -31,7 +31,7 @@ const Banner = ({
           <div className="absolute inset-0 bg-linear-to-t from-black/20 via-transparent to-transparent" />
         </div>
 
-        <div className="flex flex-col justify-center gap-5 px-5 py-12 sm:px-10 lg:px-16 lg:py-16">
+        <div className="flex flex-col justify-center gap-4 px-4 py-8 sm:px-5 lg:px-6">
           <span className="font-[PoppinsBold] text-sm uppercase tracking-[0.35em] text-parent-green/80">
             Homepage Banner
           </span>

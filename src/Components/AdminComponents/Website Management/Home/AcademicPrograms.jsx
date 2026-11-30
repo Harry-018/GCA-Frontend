@@ -10,15 +10,15 @@ const AcademicPrograms = ({
     programs.find((program) => program.name === selectedProgram) || programs[0];
 
   return (
-    <section className="relative w-full overflow-hidden rounded-2xl bg-[#0c2423] shadow-sm">
+    <section className="relative h-full w-full overflow-hidden rounded-2xl bg-[#0c2423] shadow-[0_8px_20px_rgba(47,107,69,0.12)]">
       <div className="absolute right-4 top-4 z-30 flex flex-wrap gap-2">
         <button type="button" onClick={onEdit} className="rounded-xl bg-white/15 px-3 py-2 text-xs font-[PoppinsBold] text-white ring-1 ring-white/25 transition hover:bg-white/25">Edit</button>
         <button type="button" onClick={onAdd} className="rounded-xl bg-parent-green px-3 py-2 text-xs font-[PoppinsBold] text-white transition hover:bg-parent-accent">Add</button>
         <button type="button" onClick={onRemove} className="rounded-xl bg-reject/90 px-3 py-2 text-xs font-[PoppinsBold] text-white transition hover:bg-reject">Remove</button>
       </div>
 
-      <div className="grid w-full items-stretch lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:[&>*:first-child]:order-2">
-        <div className="relative min-h-64 sm:min-h-80 lg:min-h-105">
+      <div className="grid h-full w-full items-stretch lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:[&>*:first-child]:order-2">
+        <div className="relative h-full min-h-52 sm:min-h-64 lg:min-h-72">
           {activeProgram?.image ? (
             <img src={activeProgram.image} alt={activeProgram.name} className="absolute inset-0 h-full w-full object-cover brightness-90" />
           ) : (
@@ -27,7 +27,7 @@ const AcademicPrograms = ({
           <div className="absolute inset-0 bg-linear-to-t from-[#0c2423]/45 via-transparent to-transparent" />
         </div>
 
-        <div className="flex flex-col justify-center gap-5 px-5 py-12 sm:px-10 lg:px-16 lg:py-16">
+        <div className="flex flex-col justify-start gap-3 px-4 py-8 sm:px-5 lg:px-6">
           <span className="font-[PoppinsBold] text-sm uppercase tracking-[0.35em] text-parent-mint">Academic Programs</span>
           <h2 className="max-w-xl font-[SuperJoyful] text-4xl leading-[1.05] text-parent-mint sm:text-5xl">
             {activeProgram?.name || "Program"}
