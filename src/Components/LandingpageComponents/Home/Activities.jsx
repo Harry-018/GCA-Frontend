@@ -22,7 +22,7 @@ const ActivityPhoto = ({ activity, index }) => {
 
   return (
     <figure
-      className={`group relative flex h-[340px] w-[340px] max-w-[86vw] shrink-0 snap-center flex-col bg-[#fdfcf9] p-3 pb-4 shadow-[0_18px_35px_rgba(12,36,35,0.18)] ring-1 ring-black/5 transition duration-300 hover:z-10 hover:rotate-0 hover:translate-y-0 hover:shadow-[0_24px_45px_rgba(12,36,35,0.24)] sm:w-[360px] lg:w-[310px] xl:w-[340px] ${CARD_STYLES[index % CARD_STYLES.length]}`}
+      className={`group relative flex h-[340px] w-[340px] max-w-[86vw] shrink-0 snap-center flex-col bg-[#fdfcf9] p-3 pb-4 shadow-[0_18px_35px_rgba(12,36,35,0.18)] ring-1 ring-black/5 transition duration-300 hover:z-10 hover:rotate-0 hover:translate-y-0 hover:shadow-[0_24px_45px_rgba(12,36,35,0.24)] sm:w-[360px] lg:w-[310px] xl:w-[300px] ${CARD_STYLES[index % CARD_STYLES.length]}`}
     >
       <div className="h-[72%] min-h-0 w-full overflow-hidden rounded-sm bg-[#252623]">
         <img
@@ -112,7 +112,7 @@ const Activities = ({ title, activities = [] }) => {
           <div
             ref={galleryRef}
             data-activity-gallery
-            className="overflow-hidden py-20 transition-[max-height] duration-700 ease-in-out"
+            className="overflow-hidden py-20 transition-[max-height] duration-700 ease-in-out xl:-mx-8 xl:px-8"
             style={{
               maxHeight: `${expanded ? contentHeight : COLLAPSED_HEIGHT}px`,
             }}
