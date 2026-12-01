@@ -8,7 +8,7 @@ const api = axios.create({
   baseURL: import.meta.env.DEV ? "" : import.meta.env.VITE_API_URL,
   withCredentials: true,
 });
-
+// Intercept 401 responses to show the session expired modal. The modal is
 api.interceptors.response.use(
   (response) => response,
 
