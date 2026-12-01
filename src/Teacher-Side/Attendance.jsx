@@ -308,7 +308,7 @@ const Attendance = () => {
                   event.target.value,
                 )
               }
-              className={`rounded-lg cursor-pointer border py-2 text-xs font-[Poppins] outline-none focus:border-parent-green ${
+              className={`rounded-lg cursor-pointer border py-2 text-xs font-[Poppins] ${
                 currentStatus === "present"
                   ? "border-green-200 bg-green-50 cursor-pointer text-green-700"
                   : "border-red-200 cursor-pointer bg-red-50 text-red-700"

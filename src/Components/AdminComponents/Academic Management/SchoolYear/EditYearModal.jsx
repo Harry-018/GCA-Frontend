@@ -100,7 +100,7 @@ const EditYearModal = ({ isOpen, onClose, onEdit, schoolYearData }) => {
                 name="sy_status"
                 value={formData.sy_status}
                 onChange={handleChange}
-                className="w-full rounded-lg border border-parent-accent/25 bg-bone px-2 py-1 font-[Poppins] text-2xs text-gray-600 outline-none focus:border-parent-green"
+                className="w-full rounded-lg border border-parent-accent/25 bg-bone px-2 py-1 font-[Poppins] text-2xs text-gray-600 "
               >
                 <option value="draft">Draft</option>
                 <option value="active">Active</option>
@@ -119,7 +119,7 @@ const EditYearModal = ({ isOpen, onClose, onEdit, schoolYearData }) => {
               name="enrollment_status"
               value={formData.enrollment_status}
               onChange={handleChange}
-              className="w-full rounded-lg border border-parent-accent/25 bg-bone px-2 py-1 font-[Poppins] text-2xs text-gray-600 outline-none focus:border-parent-green"
+              className="w-full rounded-lg border border-parent-accent/25 bg-bone px-2 py-1 font-[Poppins] text-2xs text-gray-600 "
             >
               <option value="open">Open</option>
               <option value="closed">Closed</option>

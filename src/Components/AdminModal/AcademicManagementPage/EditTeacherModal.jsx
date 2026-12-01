@@ -72,7 +72,7 @@ const EditTeacherModal = ({ teacher, onClose, onSave, saving = false }) => {
                 value={formData.teacher_status}
                 onChange={handleChange}
                 disabled={saving}
-                className="h-7 w-36 border border-parent-accent/25 bg-white/80 rounded-2xl  px-2 text-2xs leading-none text-egg-dark outline-none disabled:cursor-not-allowed disabled:opacity-60"
+                className="h-7 w-36 border border-parent-accent/25 bg-white/80 rounded-2xl  px-2 text-2xs leading-none text-egg-dark disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {statusOptions.map((status) => (
                   <option key={status} value={status}>

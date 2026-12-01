@@ -1,4 +1,5 @@
 import { BookOpenCheck, Pencil, Trash2 } from "lucide-react";
+import FaqAnswer from "../../../FaqAnswer.jsx";
 
 const FaqCard = ({
   index = 0,
@@ -27,7 +28,7 @@ const FaqCard = ({
         </h3>
 
         <p className="mt-1 line-clamp-3 font-[Poppins] text-[10px] leading-relaxed text-parent-green/80 transition-colors group-hover:text-parent-green sm:text-xs">
-          {answer}
+          <FaqAnswer answer={answer} interactive={false} />
         </p>
 
         <div className="mt-2 flex items-center gap-2">

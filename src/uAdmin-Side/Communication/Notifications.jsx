@@ -69,6 +69,8 @@ const formatDueDate = (month, day) =>
 const ReminderModal = ({ reminder, onClose, onSave, serverError = "" }) => {
   const inputStyle =
     "w-full rounded-lg border border-parent-accent/25 bg-bone px-3 py-2 font-[Poppins] text-[9px] text-[#555555] outline-none focus:border-parent-accent sm:text-2xs";
+  const selectStyle =
+    "w-full rounded-lg border border-parent-accent/25 bg-bone px-3 py-2 font-[Poppins] text-[9px] text-[#555555] sm:text-2xs";
   const labelStyle = "font-[Poppins] text-[9px] text-[#555555] sm:text-2xs";
   const [form, setForm] = useState(() => ({
     dueMonth: reminder?.dueMonth ?? "",
@@ -203,7 +205,7 @@ const ReminderModal = ({ reminder, onClose, onSave, serverError = "" }) => {
                         : "",
                   }));
                 }}
-                className={inputStyle}
+                className={selectStyle}
               >
                 <option value="">Select month</option>
                 {MONTHS.map((month) => (

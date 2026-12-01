@@ -100,7 +100,7 @@ const ApproveApplicantModal = ({
                     onScheduleChange("to", "");
                   }
                 }}
-                className="h-8 w-full rounded-lg border border-gray-400 bg-transparent px-2 py-0 text-start text-[11px] lg:text-xs xl:text-sm leading-8 text-gray-600 outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                className="h-8 w-full rounded-lg border border-gray-400 bg-transparent px-2 py-0 text-start text-[11px] lg:text-xs xl:text-sm leading-8 text-gray-600 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <option value="">select time</option>
 
@@ -126,7 +126,7 @@ const ApproveApplicantModal = ({
                 value={schedule.to}
                 disabled={availabilityBlocked || !schedule.from}
                 onChange={(event) => onScheduleChange("to", event.target.value)}
-                className="h-8 w-full rounded-lg border border-gray-400 bg-transparent px-2 py-0 text-start text-[11px] lg:text-xs xl:text-sm leading-8 text-gray-600 outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                className="h-8 w-full rounded-lg border border-gray-400 bg-transparent px-2 py-0 text-start text-[11px] lg:text-xs xl:text-sm leading-8 text-gray-600 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <option value="">select time</option>
 

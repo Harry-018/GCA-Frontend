@@ -1,5 +1,4 @@
 import React from "react";
-import { ChevronDown } from "lucide-react";
 
 const RejectModal = ({
   isOpen,
@@ -18,7 +17,8 @@ const RejectModal = ({
         <p className="pt-4 text-xs leading-6 text-gray-600">
           Upon clicking &quot;Reject&quot;, you confirm that this
           applicant&apos;s submitted documents will not proceed to enrollment
-          and the application will be marked as rejected.
+          and the application will be marked as rejected. Rejected applicants
+          will automatically be deleted in 30 days.
         </p>
         <div className="flex items-center gap-4 py-5">
           <label className="w-20 shrink-0 text-xs text-gray-600">
@@ -28,7 +28,7 @@ const RejectModal = ({
             <select
               value={rejectionReasonId}
               onChange={(event) => setRejectionReasonId(event.target.value)}
-              className="h-9 w-full appearance-none rounded-md border border-parent-accent/25 bg-bone px-2 pr-8 text-xs text-gray-600 outline-none focus:border-reject"
+              className="h-9 w-full rounded-md border border-parent-accent/25 bg-bone px-2 pr-8 text-xs text-gray-600 "
             >
               <option value="">Select a reason</option>
               {rejectionReasons.map((reason) => (
@@ -40,11 +40,6 @@ const RejectModal = ({
                 </option>
               ))}
             </select>
-
-            <ChevronDown
-              size={14}
-              className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-gray-500"
-            />
           </div>
         </div>
         <div className="flex gap-2">

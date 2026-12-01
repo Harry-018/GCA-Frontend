@@ -84,7 +84,7 @@ const AddYearModal = ({ isOpen, onClose, onAdd }) => {
                 name="enrollment_status"
                 value={formData.enrollment_status}
                 onChange={handleChange}
-                className="w-full rounded-lg border border-parent-accent/25 bg-bone px-2 py-1 font-[Poppins] text-2xs text-gray-500 outline-none focus:border-parent-green"
+                className="w-full rounded-lg border border-parent-accent/25 bg-bone px-2 py-1 font-[Poppins] text-2xs text-gray-500 "
               >
                 <option value="closed">Closed</option>
                 <option value="open">Open</option>

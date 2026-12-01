@@ -461,7 +461,7 @@ const FormSelect = ({
         value={value}
         onChange={onChange}
         required={required}
-        className="w-full uppercase rounded-md border border-gray-300 bg-bone px-3 py-2.5 text-sm outline-none transition focus:border-parent-green focus:ring-1 focus:parent-green"
+        className="w-full uppercase rounded-md border border-gray-300 bg-bone px-3 py-2.5 text-sm transition "
       >
         <option value="">Select {label}</option>
 

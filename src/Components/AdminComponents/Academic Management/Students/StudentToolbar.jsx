@@ -1,5 +1,5 @@
 import React from "react";
-import { ChevronDown, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import ResponsiveFilter from "../../ResponsiveFilter";
 
 const StudentToolbar = ({
@@ -37,7 +37,7 @@ const StudentToolbar = ({
             onChange={onSchoolYearChange}
             disabled={loading || schoolYears.length === 0}
             aria-label="Filter students by school year"
-            className="h-8 max-w-44 cursor-pointer appearance-none rounded-full border border-parent-accent/25 bg-bone py-1 pl-2.5 pr-7 text-[10px] text-gray-600 outline-none transition hover:border-parent-accent focus:border-parent-green disabled:cursor-not-allowed disabled:opacity-60 sm:text-xs"
+            className="h-8 max-w-44 cursor-pointer rounded-full border border-parent-accent/25 bg-bone py-1 pl-2.5 pr-7 text-[10px] text-gray-600 transition hover:border-parent-accent disabled:cursor-not-allowed disabled:opacity-60 sm:text-xs"
           >
             {schoolYears.length === 0 && (
               <option value="">No school years</option>
@@ -52,11 +52,6 @@ const StudentToolbar = ({
               </option>
             ))}
           </select>
-
-          <ChevronDown
-            size={14}
-            className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500"
-          />
         </div>
       </div>
 

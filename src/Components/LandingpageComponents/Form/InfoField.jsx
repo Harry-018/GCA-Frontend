@@ -1,5 +1,3 @@
-import { ChevronDown } from "lucide-react";
-
 const normalizeContactNumber = (rawValue) => {
   let digits = String(rawValue || "").replace(/\D/g, "");
 
@@ -90,7 +88,7 @@ const InfoField = ({
             value={value ?? ""}
             onChange={(e) => onChange?.(e)}
             disabled={readOnly || disabled}
-            className="h-10 w-full appearance-none rounded-md border border-[#d4d5d9] bg-bone px-3 pr-9 text-sm text-neutral-700 outline-none focus:border-parent-green focus:ring-1 focus:ring-parent-accent disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-500"
+            className="h-10 w-full rounded-md border border-[#d4d5d9] bg-bone px-3 pr-9 text-sm text-neutral-700 disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-500"
           >
             <option value="" disabled>
               Select {label}
@@ -110,11 +108,6 @@ const InfoField = ({
               );
             })}
           </select>
-
-          <ChevronDown
-            size={16}
-            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500"
-          />
         </div>
       ) : (
         <input

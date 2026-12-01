@@ -43,7 +43,7 @@ const ChangeTeacherModal = ({
           <select
             value={selectedTeacherId}
             onChange={(event) => setSelectedTeacherId(event.target.value)}
-            className="h-10 w-full rounded-lg border border-parent-accent/25 bg-bone px-3 font-[Poppins] text-xs text-gray-500 outline-none focus:border-parent-green"
+            className="h-10 w-full rounded-lg border border-parent-accent/25 bg-bone px-3 font-[Poppins] text-xs text-gray-500 "
           >
             <option value="">Select teacher</option>
 

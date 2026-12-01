@@ -26,7 +26,7 @@ const AddSectionModal = ({
           <select
             value={sectionNameId}
             onChange={(event) => onSectionNameChange(event.target.value)}
-            className="h-10 w-full rounded-md border border-parent-accent/25 bg-bone px-3 text-xs text-gray-500 outline-none focus:border-parent-green"
+            className="h-10 w-full rounded-md border border-parent-accent/25 bg-bone px-3 text-xs text-gray-500 "
           >
             <option value="">Select Section</option>
 
@@ -44,7 +44,7 @@ const AddSectionModal = ({
           <select
             value={teacherId}
             onChange={(event) => onTeacherChange(event.target.value)}
-            className="h-10 w-full rounded-md border border-parent-accent/25 bg-bone px-3 text-xs text-gray-500 outline-none focus:border-parent-green"
+            className="h-10 w-full rounded-md border border-parent-accent/25 bg-bone px-3 text-xs text-gray-500 "
           >
             <option value="">Select Teacher</option>
 

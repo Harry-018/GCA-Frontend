@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import FaqAnswer from "../../FaqAnswer.jsx";
 
 const getFaqId = (faq, index) => faq.faq_id ?? faq.id ?? `faq-${index}`;
 
@@ -80,7 +81,7 @@ const FAQSection = ({ title = "Frequently Asked Questions", faqs = [] }) => {
                   >
                     <div className="overflow-hidden">
                       <p className="px-5 pb-4 font-[Poppins] text-xs leading-relaxed text-parent-green/80 sm:px-6 sm:pb-5 sm:text-sm">
-                        {faq.answer}
+                        <FaqAnswer answer={faq.answer} />
                       </p>
                     </div>
                   </div>

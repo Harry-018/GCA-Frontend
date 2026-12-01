@@ -114,7 +114,7 @@ const RetainStudentModal = ({
             <select
               value={targetSchoolYearId}
               onChange={(event) => setTargetSchoolYearId(event.target.value)}
-              className="h-10 w-full rounded-lg border border-parent-accent/25 bg-bone px-3 text-xs text-gray-700 outline-none focus:border-parent-green"
+              className="h-10 w-full rounded-lg border border-parent-accent/25 bg-bone px-3 text-xs text-gray-700 "
             >
               <option value="">Select school year</option>
 

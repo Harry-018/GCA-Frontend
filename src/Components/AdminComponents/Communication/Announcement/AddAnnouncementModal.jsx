@@ -65,6 +65,9 @@ const AddAnnouncementModal = ({ isOpen, onClose, onAdd }) => {
   const inputStyle =
     "w-full rounded-lg border border-parent-accent/25 bg-bone px-3 py-2 text-xs text-gray-700 outline-none focus:border-parent-green focus:ring-1 focus:ring-parent-accent";
 
+  const selectStyle =
+    "w-full rounded-lg border border-parent-accent/25 bg-bone px-3 py-2 text-xs text-gray-700";
+
   const labelStyle = "text-2xs text-gray-600";
 
   return (
@@ -136,7 +139,7 @@ const AddAnnouncementModal = ({ isOpen, onClose, onAdd }) => {
                 name="startTime"
                 value={formData.startTime}
                 onChange={handleChange}
-                className={inputStyle}
+                className={selectStyle}
                 required
               >
                 <option value="">Select Time</option>
@@ -160,7 +163,7 @@ const AddAnnouncementModal = ({ isOpen, onClose, onAdd }) => {
                 name="endTime"
                 value={formData.endTime}
                 onChange={handleChange}
-                className={inputStyle}
+                className={selectStyle}
                 required
               >
                 <option value="">Select Time</option>

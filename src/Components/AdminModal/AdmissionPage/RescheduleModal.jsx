@@ -106,7 +106,7 @@ const RescheduleModal = ({
                     onScheduleChange("to", "");
                   }
                 }}
-                className="h-8 w-full rounded-lg border border-gray-400 bg-transparent px-2 py-0 text-start text-[11px] lg:text-xs xl:text-sm leading-8 text-gray-600 outline-none"
+                className="h-8 w-full rounded-lg border border-gray-400 bg-transparent px-2 py-0 text-start text-[11px] lg:text-xs xl:text-sm leading-8 text-gray-600 "
               >
                 <option value="">select time</option>
 
@@ -127,7 +127,7 @@ const RescheduleModal = ({
                 value={schedule.to}
                 onChange={(event) => onScheduleChange("to", event.target.value)}
                 disabled={!schedule.from}
-                className="h-8 w-full rounded-lg border border-gray-400 bg-transparent px-2 py-0 text-start text-[11px] lg:text-xs xl:text-sm leading-8 text-gray-600 outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                className="h-8 w-full rounded-lg border border-gray-400 bg-transparent px-2 py-0 text-start text-[11px] lg:text-xs xl:text-sm leading-8 text-gray-600 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <option value="">select time</option>
 

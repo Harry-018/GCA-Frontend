@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { LoaderCircle } from "lucide-react";
+import { FAQ_LANDING_PAGE_LINKS } from "../../../../lib/faqLinks.js";
 
 const getInitialForm = (faq) => ({
   question: faq?.question || "",
@@ -16,6 +17,9 @@ const FaqFormModal = ({
   loading = false,
 }) => {
   const [form, setForm] = useState(() => getInitialForm(faq));
+  const [linkPath, setLinkPath] = useState("");
+  const answerRef = useRef(null);
+  const caretRef = useRef(null);
 
   if (!isOpen) return null;
 
@@ -26,6 +30,34 @@ const FaqFormModal = ({
       ...previous,
       [name]: value,
     }));
+  };
+
+  const handleInsertLink = () => {
+    const selected = FAQ_LANDING_PAGE_LINKS.find(
+      (link) => link.path === linkPath,
+    );
+
+    if (!selected) return;
+
+    const textarea = answerRef.current;
+    const selection = caretRef.current ?? {
+      start: form.answer.length,
+      end: form.answer.length,
+    };
+    const { start, end } = selection;
+    const needsSpace = start > 0 && !/\s/.test(form.answer[start - 1]);
+    const inserted = `${needsSpace ? " " : ""}[${selected.label}](${selected.path})`;
+    const nextAnswer = `${form.answer.slice(0, start)}${inserted}${form.answer.slice(end)}`;
+    const nextCaret = start + inserted.length;
+
+    setForm((previous) => ({ ...previous, answer: nextAnswer }));
+    setLinkPath("");
+    caretRef.current = { start: nextCaret, end: nextCaret };
+
+    requestAnimationFrame(() => {
+      textarea?.focus();
+      textarea?.setSelectionRange(nextCaret, nextCaret);
+    });
   };
 
   const handleSubmit = async (event) => {
@@ -77,14 +109,59 @@ const FaqFormModal = ({
               </label>
 
               <textarea
+                ref={answerRef}
                 name="answer"
                 value={form.answer}
                 onChange={handleChange}
+                onSelect={(event) => {
+                  caretRef.current = {
+                    start: event.target.selectionStart,
+                    end: event.target.selectionEnd,
+                  };
+                }}
                 placeholder="Enter the answer"
                 required
                 rows={5}
                 className="mt-1 w-full resize-none rounded-lg border border-parent-accent/25 bg-bone px-3 py-2 text-[9px] leading-relaxed text-gray-600 outline-none transition placeholder:text-gray-400 focus:border-parent-green sm:text-xs"
               />
+
+              <div className="mt-2 flex flex-col gap-2 rounded-lg bg-parent-pale/40 p-3 sm:flex-row sm:items-end">
+                <div className="min-w-0 flex-1">
+                  <label
+                    htmlFor="faq-link-page"
+                    className="text-[9px] text-gray-600 sm:text-xs"
+                  >
+                    Add link to landing page:
+                  </label>
+
+                  <select
+                    id="faq-link-page"
+                    value={linkPath}
+                    onChange={(event) => setLinkPath(event.target.value)}
+                    className="mt-1 h-8 w-full cursor-pointer rounded-lg border border-parent-accent/25 bg-bone px-3 text-[9px] text-gray-600 sm:text-xs"
+                  >
+                    <option value="">Select a page</option>
+                    {FAQ_LANDING_PAGE_LINKS.map((link) => (
+                      <option key={link.path} value={link.path}>
+                        {link.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleInsertLink}
+                  disabled={!linkPath}
+                  className="h-8 shrink-0 rounded-full bg-parent-green px-4 text-[9px] text-white transition hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-50 sm:text-xs"
+                >
+                  Insert link
+                </button>
+              </div>
+
+              <p className="mt-1 text-[9px] text-gray-500 sm:text-xs">
+                The link is inserted where your cursor is in the answer.
+              </p>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
