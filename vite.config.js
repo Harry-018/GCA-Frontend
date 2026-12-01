@@ -10,6 +10,9 @@ const API_PROXY_TARGET =
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // Vite only exposes VITE_* vars by default. Also expose API_* so a deployment
+  // env var named API_URL is available to client code.
+  envPrefix: ["VITE_", "API_"],
   server: {
     proxy: {
       // Proxying makes /api requests same-origin in dev, so the browser never
