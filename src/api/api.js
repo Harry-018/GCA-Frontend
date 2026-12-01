@@ -3,8 +3,9 @@ import useSessionStore from "../stores/sessionStore.js";
 
 const api = axios.create({
   // In dev, use a relative base so Vite's /api proxy serves requests from the
-  // same origin (no CORS). Production still talks to VITE_API_URL directly.
-  baseURL: import.meta.env.API_URL,
+  // same origin (no CORS). Production uses the deployed API URL.
+  // Vite only exposes env vars prefixed with VITE_ to client code.
+  baseURL: import.meta.env.DEV ? "" : import.meta.env.VITE_API_URL,
   withCredentials: true,
 });
 
