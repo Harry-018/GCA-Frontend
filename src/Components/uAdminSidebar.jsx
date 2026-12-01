@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import SchoolInformation from "./SchoolInformation.jsx";
+import { endSession } from "../lib/sessionCache.js";
 
 import AdminMobileSidebar from "./uAdminMobileSidebar";
 
@@ -55,6 +56,7 @@ const SidebarContent = () => {
   };
 
   const handleLogout = () => {
+    endSession();
     navigate("/login");
   };
 

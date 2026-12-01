@@ -1,26 +1,35 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+
+const STORAGE_KEY = "authSession";
+const LEGACY_STORAGE_KEY = "authLocalStorage";
+
+// Remove the legacy storage entry that may still contain a bearer token.
+if (typeof window !== "undefined") {
+  window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+}
+
 const authStore = create(
   persist(
     (set) => ({
-      token: null,
       user: null,
 
-      login: (token, user) => {
+      login: (user) => {
         set({
-          token,
           user,
         });
       },
 
       logout: () => {
         set({
-          token: null,
           user: null,
         });
       },
     }),
-    { name: "authLocalStorage" },
+    {
+      name: STORAGE_KEY,
+      partialize: (state) => ({ user: state.user }),
+    },
   ),
 );
 

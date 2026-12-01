@@ -44,9 +44,10 @@ const Login = () => {
 
       const response = await authLogin(formData);
 
-      const { token, user } = response.data.data;
+      const payload = response.data?.data ?? {};
+      const user = payload.user ?? payload;
 
-      login(token, user);
+      login(user);
 
       const roleRoutes = {
         admin: "/admin",

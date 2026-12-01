@@ -1,9 +1,25 @@
+import process from "node:process";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
+// Local backend used by the dev proxy. Override with an exported
+// VITE_API_PROXY_TARGET when the API runs somewhere else.
+const API_PROXY_TARGET =
+  process.env.VITE_API_PROXY_TARGET || "http://localhost:5000";
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    proxy: {
+      // Proxying makes /api requests same-origin in dev, so the browser never
+      // applies CORS and the backend's origin allowlist is not involved.
+      "/api": {
+        target: API_PROXY_TARGET,
+        changeOrigin: true,
+      },
+    },
+  },
   build: {
     rolldownOptions: {
       output: {

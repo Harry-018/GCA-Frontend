@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import SchoolInformation from "./SchoolInformation";
+import { endSession } from "../lib/sessionCache.js";
 
 const MENU_ITEMS = [
   { label: "Dashboard", icon: LayoutDashboard, path: "/admin", end: true },
@@ -125,6 +126,7 @@ const MobileLogout = ({ onNavigate }) => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
+    endSession();
     onNavigate?.();
     navigate("/login");
   };

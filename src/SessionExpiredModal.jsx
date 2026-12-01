@@ -1,17 +1,18 @@
 import React from "react";
 import { LogIn } from "lucide-react";
 import useSessionStore from "./stores/sessionStore";
-import authStore from "./stores/authStore";
+import { endSession } from "./lib/sessionCache.js";
 
 const SessionExpiredModal = () => {
   const sessionExpired = useSessionStore((state) => state.sessionExpired);
 
   if (!sessionExpired) return null;
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     // The hard navigation discards the in-memory QueryClient cache; clear the
-    // persisted auth here so the stale token cannot be reused on the next load.
-    authStore.getState().logout();
+    // persisted auth and the HttpOnly cookie before reloading so stale session
+    // data cannot be reused on the next load.
+    await endSession();
     window.location.href = "/login";
   };
 

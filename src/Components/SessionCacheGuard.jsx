@@ -8,13 +8,12 @@ import { clearSessionQueries, getSessionIdentity } from "../lib/sessionCache.js"
  * This lives in an effect so it runs after React has committed the logout
  * navigation and unmounted protected pages. Clearing synchronously inside a
  * logout click handler would let still-mounted observers refetch immediately
- * without a token and trigger the 401 session-expired modal.
+ * and trigger the 401 session-expired modal.
  */
 const SessionCacheGuard = () => {
-  const token = authStore((state) => state.token);
   const user = authStore((state) => state.user);
 
-  const identity = getSessionIdentity(token, user);
+  const identity = getSessionIdentity(user);
   const previousIdentity = useRef(identity);
 
   useEffect(() => {
