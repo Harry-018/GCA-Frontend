@@ -1,5 +1,5 @@
 import React from "react";
-import { ChevronDown, LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 
 const EditProgramModal = ({
   isOpen,
@@ -7,7 +7,6 @@ const EditProgramModal = ({
   gradeLevel = "",
   minAge = "",
   maxAge = "",
-  image = null,
   description = "",
   onChange,
   onClose,
@@ -18,9 +17,6 @@ const EditProgramModal = ({
 
   const selectStyle =
     "w-full appearance-none rounded-lg border border-parent-accent/25 bg-bone px-3 py-2 pr-7 font-[Poppins] text-[9px] sm:text-2xs text-[#555555] outline-none focus:border-parent-accent";
-
-  const chevronClass =
-    "pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-gray-500";
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 p-4">
@@ -63,7 +59,7 @@ const EditProgramModal = ({
               type="file"
               accept="image/*"
               onChange={(e) => onChange?.("image", e.target.files?.[0] || null)}
-              className="w-full rounded-lg border border-parent-accent/25 bg-bone px-3 py-2 font-[Poppins] text-[9px] sm:text-2xs text-[#555555] outline-none file:mr-2 file:border-0 file:bg-transparent file:font-[Poppins] file:text-[9px] file:text-[#777777] focus:border-parent-accent"
+              className="w-full rounded-lg border border-parent-accent/25 bg-bone px-3 py-2 font-[Poppins] text-[9px] sm:text-2xs text-[#555555] outline-none file:mr-3 file:rounded-md file:border-0 file:bg-parent-green file:px-3 file:py-1 file:font-[Poppins] file:text-[9px] file:text-white hover:file:bg-parent-green focus:border-parent-accent"
             />
           </div>
         </div>

@@ -716,8 +716,6 @@ const Home = () => {
         {activeTab === "mission-vision" && (
           <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
             <Mission
-              image="/image/bb.webp"
-              overlay="/image/90.webp"
               label="Our Mission"
               title={missionData?.title || "Raising Godly and Lifelong Learners"}
               description={missionData?.description || ""}
@@ -725,8 +723,6 @@ const Home = () => {
             />
 
             <Vision
-              image="/image/nut.webp"
-              overlay="/image/123.webp"
               label="Our Vision"
               title={visionData?.title || "Teach with Love, Faith, and Excellence"}
               description={visionData?.description || ""}
@@ -737,8 +733,8 @@ const Home = () => {
 
         {activeTab === "activities" && (
           <div className="flex flex-col gap-4">
-            <div className="flex items-center justify-between">
-              <div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0">
                 <span className="font-[PoppinsBold] text-xs uppercase tracking-[0.2em] text-lime-dark">
                   Learn · Play · Grow
                 </span>
@@ -750,7 +746,7 @@ const Home = () => {
               <button
                 type="button"
                 onClick={openAddActivity}
-                className="rounded-xl bg-parent-green px-4 py-2 text-xs font-[PoppinsBold] text-white transition hover:bg-parent-accent"
+                className="shrink-0 rounded-xl bg-parent-green px-3 py-2 text-xs font-[PoppinsBold] text-white transition hover:bg-parent-accent sm:px-4"
               >
                 Add activity
               </button>
@@ -774,8 +770,8 @@ const Home = () => {
 
         {activeTab === "faqs" && (
           <div className="flex flex-col gap-4">
-            <div className="flex items-center justify-between">
-              <div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0">
                 <span className="font-[PoppinsBold] text-xs uppercase tracking-[0.2em] text-lime-dark">
                   Help · Support · Guidance
                 </span>
@@ -787,7 +783,7 @@ const Home = () => {
               <button
                 type="button"
                 onClick={openAddFaq}
-                className="rounded-xl bg-parent-green px-4 py-2 text-xs font-[PoppinsBold] text-white transition hover:bg-parent-accent"
+                className="shrink-0 rounded-xl bg-parent-green px-3 py-2 text-xs font-[PoppinsBold] text-white transition hover:bg-parent-accent sm:px-4"
               >
                 Add FAQ
               </button>

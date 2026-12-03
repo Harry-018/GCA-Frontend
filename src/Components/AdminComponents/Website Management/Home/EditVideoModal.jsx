@@ -44,7 +44,7 @@ const EditVideoModal = ({
             type="file"
             accept="video/mp4,video/webm,video/quicktime"
             onChange={(e) => onChange?.("video", e.target.files?.[0] || null)}
-            className="w-full rounded-lg border border-parent-accent/25 bg-bone px-3 py-2 font-[Poppins] text-[9px] text-[#555555] outline-none sm:text-2xs"
+            className="w-full rounded-lg border border-parent-accent/25 bg-bone px-3 py-2 font-[Poppins] text-[9px] text-[#555555] outline-none file:mr-3 file:rounded-md file:border-0 file:bg-parent-green file:px-3 file:py-1 file:font-[Poppins] file:text-[9px] file:text-white hover:file:bg-parent-green sm:text-2xs"
           />
 
           <p className="font-[Poppins] text-[8px] text-gray-500 sm:text-xs">

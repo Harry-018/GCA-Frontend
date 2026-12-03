@@ -1,44 +1,67 @@
 const WhyParentsChooseUs = ({ reasons = [], onAdd, onEdit, onRemove }) => {
   return (
-    <section className="relative mx-auto w-full max-w-5xl overflow-hidden rounded-2xl border border-parent-accent/30 bg-egg shadow-[0_8px_20px_rgba(47,107,69,0.12)]">
-      <button
-        type="button"
-        onClick={onAdd}
-        className="absolute right-4 top-4 z-30 rounded-xl bg-parent-green px-4 py-2 text-xs font-[PoppinsBold] text-white transition hover:bg-parent-accent"
-      >
-        Add reason
-      </button>
-
-      <div className="px-4 pb-6 pt-12 sm:px-5 sm:pb-7 sm:pt-14 lg:px-6">
-        <div>
-          <span className="font-[PoppinsBold] text-xs uppercase tracking-[0.25em] text-parent-green/75 sm:text-sm sm:tracking-[0.35em]">Parent Highlights</span>
-          <h2 className="mt-2 max-w-2xl font-[SuperJoyful] text-3xl leading-[1.05] text-parent-green sm:mt-3 sm:text-4xl">
-            Why Parents Choose Us
+    <section className="flex h-full min-w-0 flex-col rounded-3xl border border-parent-accent/15 bg-bone p-4 shadow-sm sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-xs font-[PoppinsBold] uppercase tracking-[0.14em] text-parent-accent">
+            Parent highlights
+          </p>
+          <h2 className="mt-1 text-sm font-[PoppinsBold] text-parent-green sm:text-base">
+            Why parents choose us
           </h2>
-
-          <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:gap-3">
-            {reasons.length === 0 ? (
-              <div className="rounded-xl bg-parent-pale/50 px-4 py-6 text-center text-sm text-parent-green/75 shadow-sm ring-1 ring-parent-green/10">
-                No parent highlights yet. Add a reason to show families what makes your school special.
-              </div>
-            ) : (
-              reasons.map((reason, index) => (
-                <div key={reason.id} className="flex flex-wrap items-start gap-3 rounded-xl bg-parent-pale/50 p-3 shadow-sm ring-1 ring-parent-green/10 sm:flex-nowrap sm:items-center sm:gap-3.5 sm:p-3.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-parent-green/10 text-xs font-[PoppinsBold] text-parent-green">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <p className="min-w-0 flex-1 basis-[calc(100%-3rem)] text-xs leading-relaxed text-egg-dark/80 sm:basis-auto sm:text-sm">
-                    {reason.text}
-                  </p>
-                  <div className="flex w-full shrink-0 justify-end gap-2 sm:w-auto">
-                    <button type="button" onClick={() => onEdit?.(reason)} className="rounded-lg bg-parent-green/10 px-3 py-1.5 text-xs font-[PoppinsBold] text-parent-green ring-1 ring-parent-green/15 transition hover:bg-parent-green/20">Edit</button>
-                    <button type="button" onClick={() => onRemove?.(reason)} className="rounded-lg bg-reject/10 px-3 py-1.5 text-xs font-[PoppinsBold] text-reject ring-1 ring-reject/20 transition hover:bg-reject/15">Remove</button>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
         </div>
+
+        <button
+          type="button"
+          onClick={onAdd}
+          className="shrink-0 rounded-xl bg-parent-green px-3 py-2 text-xs font-[PoppinsBold] text-white transition hover:bg-parent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parent-green sm:px-4"
+        >
+          Add reason
+        </button>
+      </div>
+
+      <div className="thin-scrollbar mt-4 flex max-h-[32.375rem] flex-1 flex-col gap-2.5 overflow-y-auto pr-1">
+        {reasons.length === 0 ? (
+          <div className="rounded-2xl border border-parent-accent/10 bg-white px-3 py-6 text-center text-xs text-gray-400">
+            No parent highlights yet. Add a reason to show families what makes
+            your school special.
+          </div>
+        ) : (
+          reasons.map((reason, index) => (
+            <div
+              key={reason.id}
+              className="flex shrink-0 flex-col gap-2 rounded-2xl border border-parent-accent/10 bg-white px-3 py-3"
+            >
+              <div className="flex items-start gap-3">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-parent-pale/50 text-[10px] font-[PoppinsBold] text-parent-green">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+
+                <p className="min-w-0 flex-1 text-xs leading-relaxed text-gray-600 sm:text-sm">
+                  {reason.text}
+                </p>
+              </div>
+
+              <div className="flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => onEdit?.(reason)}
+                  className="rounded-xl border border-parent-accent/20 px-3 py-1.5 text-xs font-[Poppins] text-parent-green transition hover:bg-parent-pale/30"
+                >
+                  Edit
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onRemove?.(reason)}
+                  className="rounded-xl border border-reject/20 bg-reject/5 px-3 py-1.5 text-xs font-[Poppins] text-reject transition hover:bg-reject/10"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          ))
+        )}
       </div>
     </section>
   );
