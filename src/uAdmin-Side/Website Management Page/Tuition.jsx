@@ -606,39 +606,41 @@ const Tuition = () => {
       <div className="no-scrollbar flex min-h-0 w-full flex-1 flex-col gap-5 overflow-y-auto pb-6">
         <section className="relative w-full rounded-2xl">
           <div className="flex flex-col gap-4 py-3">
-            <div className="flex items-center justify-between gap-3">
-              <span className="font-[PoppinsBold] text-xs uppercase tracking-[0.25em] text-lime-dark sm:text-sm sm:tracking-[0.35em]">
-                Tuition &amp; Fees
-              </span>
-              <button
-                type="button"
-                onClick={openAddLevel}
-                className="shrink-0 rounded-xl bg-parent-green px-4 py-2 text-xs font-[PoppinsBold] text-white transition hover:bg-parent-accent"
-              >
-                + Add grade level
-              </button>
-            </div>
+            <div className="flex flex-col gap-4 rounded-2xl bg-bone p-4 shadow-sm ring-1 ring-parent-accent/10 sm:p-6">
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-[PoppinsBold] text-xs uppercase tracking-[0.25em] text-lime-dark sm:text-sm sm:tracking-[0.35em]">
+                  Tuition &amp; Fees
+                </span>
+                <button
+                  type="button"
+                  onClick={openAddLevel}
+                  className="shrink-0 rounded-xl bg-parent-green px-4 py-2 text-xs font-[PoppinsBold] text-white transition hover:bg-parent-accent"
+                >
+                  + Add grade level
+                </button>
+              </div>
 
-            <div className="min-w-0">
-              <h2 className="wrap-break-word font-[SuperJoyful] text-2xl leading-[1.05] text-parent-green sm:text-4xl lg:text-5xl">
-                {activeGrade?.grade_level_name || "Grade Level Fees"}
-              </h2>
+              <div className="min-w-0">
+                <h2 className="wrap-break-word font-[SuperJoyful] text-2xl leading-[1.05] text-parent-green sm:text-4xl lg:text-5xl">
+                  {activeGrade?.grade_level_name || "Grade Level Fees"}
+                </h2>
 
-              <div className="mt-4 flex flex-wrap gap-2 sm:mt-6">
-                {gradeLevels.map((grade) => (
-                  <button
-                    key={grade.grade_level_id}
-                    type="button"
-                    onClick={() => setActiveLevel(grade.grade_level_id)}
-                    className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-[PoppinsBold] transition sm:px-4 sm:py-2 sm:text-xs ${
-                      String(activeLevel) === String(grade.grade_level_id)
-                        ? "bg-parent-green text-white"
-                        : "bg-parent-pale/60 text-parent-green hover:bg-parent-pale"
-                    }`}
-                  >
-                    {grade.grade_level_name}
-                  </button>
-                ))}
+                <div className="mt-4 flex flex-wrap gap-2 sm:mt-6">
+                  {gradeLevels.map((grade) => (
+                    <button
+                      key={grade.grade_level_id}
+                      type="button"
+                      onClick={() => setActiveLevel(grade.grade_level_id)}
+                      className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-[PoppinsBold] transition sm:px-4 sm:py-2 sm:text-xs ${
+                        String(activeLevel) === String(grade.grade_level_id)
+                          ? "bg-parent-green text-white"
+                          : "bg-parent-pale/60 text-parent-green hover:bg-parent-pale"
+                      }`}
+                    >
+                      {grade.grade_level_name}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
