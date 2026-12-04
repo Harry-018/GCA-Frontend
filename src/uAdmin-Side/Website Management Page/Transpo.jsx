@@ -130,29 +130,31 @@ const Transpo = () => {
       <div className="no-scrollbar flex min-h-0 w-full flex-1 flex-col gap-5 overflow-y-auto pb-6">
         <section className="relative w-full rounded-2xl">
           <div className="flex flex-col gap-4 py-3">
-            <div className="flex items-center justify-between gap-3">
-              <span className="font-[PoppinsBold] text-xs uppercase tracking-[0.25em] text-lime-dark sm:text-sm sm:tracking-[0.35em]">
-                Transportation
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setEditingRoute(null);
-                  setAddOpen(true);
-                }}
-                className="shrink-0 rounded-xl bg-parent-green px-4 py-2 text-xs font-[PoppinsBold] text-white transition hover:bg-parent-accent"
-              >
-                + Add route
-              </button>
-            </div>
+            <div className="flex flex-col gap-4 rounded-2xl bg-bone p-4 shadow-sm ring-1 ring-parent-accent/10 sm:p-6">
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-[PoppinsBold] text-xs uppercase tracking-[0.25em] text-lime-dark sm:text-sm sm:tracking-[0.35em]">
+                  Transportation
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingRoute(null);
+                    setAddOpen(true);
+                  }}
+                  className="shrink-0 rounded-xl bg-parent-green px-4 py-2 text-xs font-[PoppinsBold] text-white transition hover:bg-parent-accent"
+                >
+                  + Add route
+                </button>
+              </div>
 
-            <div>
-              <h2 className="wrap-break-word font-[SuperJoyful] text-2xl leading-[1.05] text-parent-green sm:text-4xl lg:text-5xl">
-                School Service Routes
-              </h2>
-              <p className="mt-3 max-w-2xl font-[Poppins] text-xs leading-relaxed text-parent-green/80 sm:text-base">
-                Manage pickup locations, distances, and transportation fees displayed on the landing page.
-              </p>
+              <div>
+                <h2 className="wrap-break-word font-[SuperJoyful] text-2xl leading-[1.05] text-parent-green sm:text-4xl lg:text-5xl">
+                  School Service Routes
+                </h2>
+                <p className="mt-3 max-w-2xl font-[Poppins] text-xs leading-relaxed text-parent-green/80 sm:text-base">
+                  Manage pickup locations, distances, and transportation fees displayed on the landing page.
+                </p>
+              </div>
             </div>
 
             <div className="flex flex-col gap-8 sm:mt-8">
