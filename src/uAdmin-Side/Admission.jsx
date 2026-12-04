@@ -32,6 +32,20 @@ const STATUS_STYLES = {
 
 const STATUSES = ["Pending", "Approved", "Rejected"];
 
+const REJECTED_RETENTION_DAYS = 30;
+
+const isWithinRejectedRetention = (rejectedAt) => {
+  if (!rejectedAt) return true;
+
+  const rejectedTime = new Date(rejectedAt).getTime();
+
+  if (Number.isNaN(rejectedTime)) return true;
+
+  const cutoff = Date.now() - REJECTED_RETENTION_DAYS * 24 * 60 * 60 * 1000;
+
+  return rejectedTime >= cutoff;
+};
+
 const TABS = [
   { label: "Applications", path: "/admin/admission" },
   { label: "Document Submission", path: "/admin/submission" },
@@ -99,7 +113,16 @@ const Admission = () => {
     staleTime: QUERY_STALE_TIME.tableData,
   });
 
-  const applications = applicationsResult?.applications ?? [];
+  const applications = useMemo(() => {
+    const rows = applicationsResult?.applications ?? [];
+
+    if (activeStatus.toLowerCase() !== "rejected") return rows;
+
+    return rows.filter((application) =>
+      isWithinRejectedRetention(application.rejected_at),
+    );
+  }, [applicationsResult, activeStatus]);
+
   const pagination = applicationsResult?.pagination ?? initialPagination;
 
   const { data: rejectionReasons = [] } = useQuery({
