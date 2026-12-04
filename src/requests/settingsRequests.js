@@ -97,7 +97,9 @@ export const renameSubject = async (subjectId, data) => {
 };
 
 export const removeSubject = async (subjectId) => {
-  const response = await API.patch(`/api/subjects/${subjectId}/archive`);
+  const response = await API.patch(
+    `/api/settings/subjects/${subjectId}/archive`,
+  );
 
   return response.data;
 };

@@ -8,6 +8,7 @@ import DataTable from "../Components/DataTable.jsx";
 import {
   getAllSubjects,
   getSkillsBySubject,
+  createSkill,
   updateSkill,
   removeSkill,
   getArchivedSkillsBySubject,
@@ -93,6 +94,13 @@ const AdminSkills = () => {
     }
   };
 
+  const openAddModal = () => {
+    setEditingSkill(null);
+    setSkillName("");
+    setDescription("");
+    setShowModal(true);
+  };
+
   const openEditModal = (skill) => {
     setEditingSkill(skill);
     setSkillName(skill.skill_name);
@@ -113,13 +121,21 @@ const AdminSkills = () => {
     const name = skillName.trim();
     const desc = description.trim();
 
-    if (!editingSkill || !name) return;
+    if (!name) return;
 
     try {
-      await updateSkill(editingSkill.skill_id, {
-        skill_name: name,
-        description: desc,
-      });
+      if (editingSkill) {
+        await updateSkill(editingSkill.skill_id, {
+          skill_name: name,
+          description: desc,
+        });
+      } else {
+        await createSkill({
+          subject_id: Number(subjectId),
+          skill_name: name,
+          description: desc,
+        });
+      }
 
       await loadSkills();
       closeModal();
@@ -228,13 +244,22 @@ const AdminSkills = () => {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => navigate("/admin/settings/subjects")}
-          className="h-8 shrink-0 rounded-xl bg-parent-green px-4 py-2 text-xs font-[PoppinsBold] text-white ring-1 ring-parent-green transition hover:bg-parent-accent lg:text-xs xl:text-sm"
-        >
-          Go Back
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={openAddModal}
+            className="h-8 shrink-0 rounded-xl bg-parent-green px-4 py-2 text-xs font-[PoppinsBold] text-white ring-1 ring-parent-green transition hover:bg-parent-accent lg:text-xs xl:text-sm"
+          >
+            + Add Skill
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate("/admin/settings/subjects")}
+            className="h-8 shrink-0 rounded-xl border border-parent-green/30 bg-bone px-4 py-2 text-xs font-[PoppinsBold] text-parent-green transition hover:bg-parent-accent/10 lg:text-xs xl:text-sm"
+          >
+            Go Back
+          </button>
+        </div>
       </div>
 
       {/* Skills */}
