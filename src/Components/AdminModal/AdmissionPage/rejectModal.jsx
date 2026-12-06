@@ -17,8 +17,7 @@ const RejectModal = ({
         <p className="pt-4 text-xs leading-6 text-gray-600">
           Upon clicking &quot;Reject&quot;, you confirm that this
           applicant&apos;s submitted documents will not proceed to enrollment
-          and the application will be marked as rejected. Rejected applicants
-          will automatically be deleted in 30 days.
+          and the application will be marked as rejected.
         </p>
         <div className="flex items-center gap-4 py-5">
           <label className="w-20 shrink-0 text-xs text-gray-600">

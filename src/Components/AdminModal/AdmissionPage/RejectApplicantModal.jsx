@@ -25,10 +25,6 @@ const RejectApplicantModal = ({
 
         <h2 className="text-base font-[Poppins] text-reject">{title}</h2>
 
-        <p className="pt-3 text-xs leading-6 text-gray-600">
-          Rejected applicants will automatically be deleted in 30 days.
-        </p>
-
         <div className="flex items-center gap-4 py-5">
           <label className="w-20 shrink-0 text-xs text-gray-600">
             Select Reason:
