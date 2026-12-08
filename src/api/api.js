@@ -19,7 +19,9 @@ api.interceptors.response.use(
   (error) => {
     const url = error.config?.url ?? "";
     const isAuthRequest =
-      url.includes("/api/auth/login") || url.includes("/api/auth/logout");
+      url.includes("/api/auth/login") ||
+      url.includes("/api/auth/logout") ||
+      url.includes("/api/auth/me");
 
     if (error.response?.status === 401 && !isAuthRequest) {
       useSessionStore.getState().showSessionExpired();

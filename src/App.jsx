@@ -25,6 +25,7 @@ import { enrollmentFormLoader } from "./loaders/formLoaderGuard.js";
 
 import SessionExpiredModal from "./SessionExpiredModal.jsx";
 import SessionCacheGuard from "./Components/SessionCacheGuard.jsx";
+import SessionValidator from "./Components/SessionValidator.jsx";
 import PageSkeleton from "./Components/PageSkeleton.jsx";
 import {
   AdmissionPageSkeleton,
@@ -304,6 +305,7 @@ const router = createBrowserRouter(
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <SessionCacheGuard />
+    <SessionValidator />
     <ParentInquiryProvider>
       <Suspense fallback={<PageSkeleton />}>
         <RouterProvider router={router} />

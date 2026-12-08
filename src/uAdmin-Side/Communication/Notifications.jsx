@@ -130,7 +130,9 @@ const ReminderModal = ({ reminder, onClose, onSave, serverError = "" }) => {
       !Number.isInteger(daysBefore) ||
       daysBefore < 0
     ) {
-      setError("Select a valid month and day, and enter a valid reminder lead time.");
+      setError(
+        "Select a valid month and day, and enter a valid reminder lead time.",
+      );
       return;
     }
 
@@ -385,7 +387,8 @@ const Notification = () => {
 
   const activeReminders = reminders[activePaymentType] ?? [];
   const editingReminder =
-    activeReminders.find((reminder) => reminder.id === editingReminderId) ?? null;
+    activeReminders.find((reminder) => reminder.id === editingReminderId) ??
+    null;
 
   const closeModal = () => {
     setIsModalOpen(false);
