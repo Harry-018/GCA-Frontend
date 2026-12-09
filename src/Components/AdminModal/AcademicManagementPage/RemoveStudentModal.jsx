@@ -1,4 +1,5 @@
 import React from "react";
+import { Loader2 } from "lucide-react";
 
 const RemoveStudentModal = ({
   isOpen,
@@ -57,8 +58,9 @@ const RemoveStudentModal = ({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className="rounded-full bg-reject px-5 py-2 text-xs text-white hover:bg-reject/80 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-reject px-5 py-2 text-xs text-white hover:bg-reject/80 disabled:cursor-not-allowed disabled:opacity-50"
           >
+            {loading && <Loader2 size={13} className="animate-spin" />}
             {loading ? "Removing..." : "Remove Student"}
           </button>
         </div>

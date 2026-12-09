@@ -253,6 +253,7 @@ const ChangePasswordModal = ({ email = "", onCancel, onComplete }) => {
               error={error}
               message={message}
               submitLabel="SEND CODE"
+              submitting={submitting}
             />
           )}
 
@@ -274,6 +275,7 @@ const ChangePasswordModal = ({ email = "", onCancel, onComplete }) => {
               error={error}
               message={message}
               submitLabel="VERIFY CODE"
+              submitting={submitting}
             />
           )}
 
@@ -300,6 +302,7 @@ const ChangePasswordModal = ({ email = "", onCancel, onComplete }) => {
               error={error}
               message={message}
               submitLabel="SAVE PASSWORD"
+              submitting={submitting}
             />
           )}
 
@@ -318,7 +321,8 @@ const ChangePasswordModal = ({ email = "", onCancel, onComplete }) => {
             <button
               type="button"
               onClick={onCancel}
-              className="rounded-full border border-gray-400 px-5 py-1.5 text-2xs font-[PoppinsBold] text-gray-500 transition hover:bg-gray-100"
+              disabled={submitting}
+              className="rounded-full border border-gray-400 px-5 py-1.5 text-2xs font-[PoppinsBold] text-gray-500 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
             >
               CANCEL
             </button>

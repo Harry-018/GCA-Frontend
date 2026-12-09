@@ -1,4 +1,5 @@
 import React from "react";
+import { Loader2 } from "lucide-react";
 
 const AddSectionModal = ({
   isOpen,
@@ -10,6 +11,7 @@ const AddSectionModal = ({
   onSectionNameChange,
   onTeacherChange,
   onCreate,
+  isSubmitting = false,
 }) => {
   if (!isOpen) return null;
 
@@ -60,7 +62,8 @@ const AddSectionModal = ({
           <button
             type="button"
             onClick={onClose}
-            className="h-9 flex-1 rounded-full border border-parent-accent/25 bg-transparent font-[Poppins] text-xs text-gray-500 transition hover:bg-gray-100"
+            disabled={isSubmitting}
+            className="h-9 flex-1 rounded-full border border-parent-accent/25 bg-transparent font-[Poppins] text-xs text-gray-500 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>
@@ -68,14 +71,15 @@ const AddSectionModal = ({
           <button
             type="button"
             onClick={onCreate}
-            disabled={!sectionNameId || !teacherId}
-            className={`h-9 flex-1 rounded-full font-[Poppins] text-xs text-white transition ${
+            disabled={!sectionNameId || !teacherId || isSubmitting}
+            className={`inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full font-[Poppins] text-xs text-white transition ${
               !sectionNameId || !teacherId
                 ? "cursor-not-allowed bg-gray-300"
-                : "bg-parent-green hover:bg-parent-accent"
+                : "bg-parent-green hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-50"
             }`}
           >
-            Assign
+            {isSubmitting && <Loader2 size={13} className="animate-spin" />}
+            {isSubmitting ? "Assigning..." : "Assign"}
           </button>
         </div>
       </div>

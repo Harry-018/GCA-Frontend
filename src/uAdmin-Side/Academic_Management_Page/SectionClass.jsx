@@ -40,6 +40,8 @@ const SectionClass = () => {
   const [isRemoveOpen, setIsRemoveOpen] = useState(false);
 
   const [removeTarget, setRemoveTarget] = useState(null);
+  const [savingCreate, setSavingCreate] = useState(false);
+  const [savingRemove, setSavingRemove] = useState(false);
 
   const [sectionNames, setSectionNames] = useState([]);
   const [teachers, setTeachers] = useState([]);
@@ -97,11 +99,13 @@ const SectionClass = () => {
   };
 
   const handleCreateSection = async () => {
-    if (!sectionNameId || !teacherId) {
+    if (!sectionNameId || !teacherId || savingCreate) {
       return;
     }
 
     try {
+      setSavingCreate(true);
+
       await createSection({
         section_name_id: Number(sectionNameId),
         adviser_teacher_id: Number(teacherId),
@@ -116,6 +120,8 @@ const SectionClass = () => {
       await loadSections();
     } catch (error) {
       console.error("Failed to create section:", error);
+    } finally {
+      setSavingCreate(false);
     }
   };
 
@@ -125,9 +131,11 @@ const SectionClass = () => {
   };
 
   const handleRemove = async () => {
-    if (!removeTarget) return;
+    if (!removeTarget || savingRemove) return;
 
     try {
+      setSavingRemove(true);
+
       await updateSectionStatus(removeTarget.section_id, "inactive");
 
       setIsRemoveOpen(false);
@@ -136,6 +144,8 @@ const SectionClass = () => {
       await loadSections();
     } catch (error) {
       console.error("Failed to deactivate section:", error);
+    } finally {
+      setSavingRemove(false);
     }
   };
 
@@ -210,6 +220,7 @@ const SectionClass = () => {
         onSectionNameChange={setSectionNameId}
         onTeacherChange={setTeacherId}
         onCreate={handleCreateSection}
+        isSubmitting={savingCreate}
       />
 
       <RemoveSectionModal
@@ -220,6 +231,7 @@ const SectionClass = () => {
         }}
         sectionName={removeTarget ? removeTarget.section_name : ""}
         onRemove={handleRemove}
+        isSubmitting={savingRemove}
       />
     </div>
   );

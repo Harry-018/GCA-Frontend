@@ -18,6 +18,8 @@ const Transpo = () => {
   const [editingRoute, setEditingRoute] = useState(null);
   const [removingRoute, setRemovingRoute] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [savingRoute, setSavingRoute] = useState(false);
+  const [removingRouteLoading, setRemovingRouteLoading] = useState(false);
 
   const loadTransportation = async () => {
     try {
@@ -44,8 +46,10 @@ const Transpo = () => {
   }, []);
 
   const handleAddSubmit = async (formData) => {
+    if (savingRoute) return;
+
     try {
-      setLoading(true);
+      setSavingRoute(true);
 
       await addTransportation({
         location: formData.location,
@@ -60,7 +64,7 @@ const Transpo = () => {
     } catch (error) {
       console.error("Failed to add transportation:", error);
     } finally {
-      setLoading(false);
+      setSavingRoute(false);
     }
   };
 
@@ -74,8 +78,10 @@ const Transpo = () => {
   };
 
   const handleEditSubmit = async (formData) => {
+    if (savingRoute) return;
+
     try {
-      setLoading(true);
+      setSavingRoute(true);
 
       await editTransportation(editingRoute.transportation_id, {
         location: formData.location,
@@ -91,7 +97,7 @@ const Transpo = () => {
     } catch (error) {
       console.error("Failed to edit transportation:", error);
     } finally {
-      setLoading(false);
+      setSavingRoute(false);
     }
   };
 
@@ -100,8 +106,10 @@ const Transpo = () => {
   };
 
   const handleRemoveConfirm = async () => {
+    if (removingRouteLoading) return;
+
     try {
-      setLoading(true);
+      setRemovingRouteLoading(true);
 
       await deleteTransportation(removingRoute.transportation_id);
 
@@ -111,7 +119,7 @@ const Transpo = () => {
     } catch (error) {
       console.error("Failed to remove transportation:", error);
     } finally {
-      setLoading(false);
+      setRemovingRouteLoading(false);
     }
   };
 
@@ -205,6 +213,7 @@ const Transpo = () => {
           setEditingRoute(null);
         }}
         onSubmit={handleSubmit}
+        isSubmitting={savingRoute}
       />
 
       <RemoveModal
@@ -213,6 +222,7 @@ const Transpo = () => {
         itemName={removingRoute?.location}
         onClose={() => setRemovingRoute(null)}
         onRemove={handleRemoveConfirm}
+        deleting={removingRouteLoading}
       />
     </div>
   );

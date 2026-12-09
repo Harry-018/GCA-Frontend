@@ -1,5 +1,5 @@
 import React from "react";
-import { X } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 
 const TIME_OPTIONS = [
   "08:00",
@@ -20,6 +20,7 @@ const RescheduleModal = ({
   onSubmit,
   onClose,
   title = "Reschedule Applicant",
+  isSubmitting = false,
 }) => {
   if (!applicant) return null;
 
@@ -145,7 +146,8 @@ const RescheduleModal = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-gray-400 px-8 py-2 text-xs text-gray-600 transition hover:bg-gray-100"
+            disabled={isSubmitting}
+            className="rounded-full border border-gray-400 px-8 py-2 text-xs text-gray-600 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>
@@ -153,10 +155,11 @@ const RescheduleModal = ({
           <button
             type="button"
             onClick={onSubmit}
-            disabled={!isScheduleComplete}
-            className="rounded-full bg-parent-green px-8 py-2 text-xs font-[Poppins] text-white transition hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-parent-accent"
+            disabled={!isScheduleComplete || isSubmitting}
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-parent-green px-8 py-2 text-xs font-[Poppins] text-white transition hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-parent-accent"
           >
-            Confirm Schedule
+            {isSubmitting && <Loader2 size={13} className="animate-spin" />}
+            {isSubmitting ? "Scheduling..." : "Confirm Schedule"}
           </button>
         </div>
       </div>

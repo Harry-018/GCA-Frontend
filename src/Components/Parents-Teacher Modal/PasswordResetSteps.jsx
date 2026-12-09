@@ -4,6 +4,7 @@ import {
   Eye,
   EyeOff,
   KeyRound,
+  Loader2,
   Mail,
   ShieldCheck,
 } from "lucide-react";
@@ -40,6 +41,7 @@ export const EmailStep = ({
   error,
   message,
   submitLabel = "SEND CODE",
+  submitting = false,
 }) => (
   <form onSubmit={onSubmit} className="flex flex-col gap-3">
     <div className="flex flex-col gap-1">
@@ -79,8 +81,13 @@ export const EmailStep = ({
       </p>
     )}
 
-    <button type="submit" className={primaryButtonClass}>
-      {submitLabel}
+    <button
+      type="submit"
+      disabled={submitting}
+      className={`${primaryButtonClass} inline-flex items-center justify-center gap-2`}
+    >
+      {submitting && <Loader2 size={16} className="animate-spin" />}
+      {submitting ? "SENDING..." : submitLabel}
     </button>
   </form>
 );
@@ -95,6 +102,7 @@ export const OtpStep = ({
   error,
   message,
   submitLabel = "VERIFY CODE",
+  submitting = false,
 }) => (
   <form onSubmit={onSubmit} className="flex flex-col gap-3">
     <p className="text-center text-2xs leading-relaxed text-gray-600 sm:text-xs">
@@ -143,20 +151,31 @@ export const OtpStep = ({
 
     <button
       type="submit"
-      disabled={otp.length !== 6}
-      className={primaryButtonClass}
+      disabled={otp.length !== 6 || submitting}
+      className={`${primaryButtonClass} inline-flex items-center justify-center gap-2`}
     >
-      {submitLabel}
+      {submitting && <Loader2 size={16} className="animate-spin" />}
+      {submitting ? "VERIFYING..." : submitLabel}
     </button>
 
     <div className="flex items-center justify-between gap-2">
-      <button type="button" onClick={onBack} className={secondaryButtonClass}>
+      <button
+        type="button"
+        onClick={onBack}
+        disabled={submitting}
+        className={`${secondaryButtonClass} disabled:cursor-not-allowed disabled:opacity-50`}
+      >
         <ArrowLeft size={12} />
         Change email
       </button>
 
-      <button type="button" onClick={onResend} className={secondaryButtonClass}>
-        Resend code
+      <button
+        type="button"
+        onClick={onResend}
+        disabled={submitting}
+        className={`${secondaryButtonClass} disabled:cursor-not-allowed disabled:opacity-50`}
+      >
+        {submitting ? "Sending..." : "Resend code"}
       </button>
     </div>
   </form>
@@ -214,6 +233,7 @@ export const PasswordStep = ({
   error,
   message,
   submitLabel = "SAVE PASSWORD",
+  submitting = false,
 }) => (
   <form onSubmit={onSubmit} className="flex flex-col gap-3">
     <PasswordField
@@ -252,12 +272,22 @@ export const PasswordStep = ({
       </p>
     )}
 
-    <button type="submit" className={primaryButtonClass}>
-      {submitLabel}
+    <button
+      type="submit"
+      disabled={submitting}
+      className={`${primaryButtonClass} inline-flex items-center justify-center gap-2`}
+    >
+      {submitting && <Loader2 size={16} className="animate-spin" />}
+      {submitting ? "SAVING..." : submitLabel}
     </button>
 
     <div className="text-center">
-      <button type="button" onClick={onBack} className={secondaryButtonClass}>
+      <button
+        type="button"
+        onClick={onBack}
+        disabled={submitting}
+        className={`${secondaryButtonClass} disabled:cursor-not-allowed disabled:opacity-50`}
+      >
         <ArrowLeft size={12} />
         Back to code
       </button>

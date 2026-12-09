@@ -1,4 +1,5 @@
 import React from "react";
+import { Loader2 } from "lucide-react";
 
 const EditScheduleModal = ({
   gradeLevel,
@@ -13,6 +14,7 @@ const EditScheduleModal = ({
   onChange,
   onCancel,
   onSave,
+  isSubmitting = false,
 }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center font-[Poppins] justify-center bg-black/20 p-5">
@@ -181,7 +183,8 @@ const EditScheduleModal = ({
           <button
             type="button"
             onClick={onCancel}
-            className="h-7.5 rounded-full border border-gray-400 bg-transparent font-[Poppins] text-[11px] lg:text-xs xl:text-sm text-gray-500"
+            disabled={isSubmitting}
+            className="h-7.5 rounded-full border border-gray-400 bg-transparent font-[Poppins] text-[11px] lg:text-xs xl:text-sm text-gray-500 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>
@@ -189,9 +192,11 @@ const EditScheduleModal = ({
           <button
             type="button"
             onClick={onSave}
-            className="h-7.5 rounded-full bg-parent-green font-[Poppins] text-[11px] lg:text-xs xl:text-sm text-bone"
+            disabled={isSubmitting}
+            className="inline-flex h-7.5 items-center justify-center gap-1.5 rounded-full bg-parent-green font-[Poppins] text-[11px] lg:text-xs xl:text-sm text-bone disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Save
+            {isSubmitting && <Loader2 size={12} className="animate-spin" />}
+            {isSubmitting ? "Saving..." : "Save"}
           </button>
         </div>
       </div>

@@ -1,9 +1,11 @@
 import React from "react";
+import { Loader2 } from "lucide-react";
 
 const RemoveSkillModal = ({
   isOpen,
   onCancel,
   onRemove,
+  isSubmitting = false,
 }) => {
   if (!isOpen) return null;
 
@@ -25,7 +27,8 @@ const RemoveSkillModal = ({
           <button
             type="button"
             onClick={onCancel}
-            className="flex-1 rounded-full border border-parent-accent/25 px-4 py-2 font-[Poppins] text-xs text-gray-600"
+            disabled={isSubmitting}
+            className="flex-1 rounded-full border border-parent-accent/25 px-4 py-2 font-[Poppins] text-xs text-gray-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>
@@ -33,9 +36,11 @@ const RemoveSkillModal = ({
           <button
             type="button"
             onClick={onRemove}
-            className="flex-1 rounded-full bg-reject px-4 py-2 text-xs font-[Poppins] text-white"
+            disabled={isSubmitting}
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-reject px-4 py-2 text-xs font-[Poppins] text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Remove
+            {isSubmitting && <Loader2 size={13} className="animate-spin" />}
+            {isSubmitting ? "Removing..." : "Remove"}
           </button>
         </div>
       </div>

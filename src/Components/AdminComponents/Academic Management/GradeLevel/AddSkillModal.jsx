@@ -1,3 +1,5 @@
+import { Loader2 } from "lucide-react";
+
 const AddSkillModal = ({
   isOpen,
   skills = [],
@@ -5,6 +7,7 @@ const AddSkillModal = ({
   onToggle,
   onCancel,
   onAdd,
+  isSubmitting = false,
 }) => {
   if (!isOpen) return null;
 
@@ -69,7 +72,8 @@ const AddSkillModal = ({
           <button
             type="button"
             onClick={onCancel}
-            className="w-1/2 rounded-full border border-parent-accent/25 py-1.5 text-xs font-[Poppins] text-gray-500 transition hover:bg-gray-100"
+            disabled={isSubmitting}
+            className="w-1/2 rounded-full border border-parent-accent/25 py-1.5 text-xs font-[Poppins] text-gray-500 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>
@@ -77,10 +81,11 @@ const AddSkillModal = ({
           <button
             type="button"
             onClick={onAdd}
-            disabled={selectedSkillIds.length === 0}
-            className="w-1/2 rounded-full bg-parent-green py-1.5 text-xs font-[Poppins] text-white transition hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-40"
+            disabled={selectedSkillIds.length === 0 || isSubmitting}
+            className="inline-flex w-1/2 items-center justify-center gap-1.5 rounded-full bg-parent-green py-1.5 text-xs font-[Poppins] text-white transition hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Add Selected
+            {isSubmitting && <Loader2 size={13} className="animate-spin" />}
+            {isSubmitting ? "Adding..." : "Add Selected"}
           </button>
         </div>
       </div>

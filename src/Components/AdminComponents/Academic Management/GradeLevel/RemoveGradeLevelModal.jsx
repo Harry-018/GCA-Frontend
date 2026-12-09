@@ -1,4 +1,5 @@
 import React from "react";
+import { Loader2 } from "lucide-react";
 
 const RemoveGradeLevelModal = ({
   isOpen,
@@ -57,8 +58,9 @@ const RemoveGradeLevelModal = ({
               type="button"
               onClick={onRemove}
               disabled={isSubmitting}
-              className="w-1/2 rounded-full bg-reject py-1.5 text-xs font-[Poppins] text-white hover:bg-reject/80 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex w-1/2 items-center justify-center gap-1.5 rounded-full bg-reject py-1.5 text-xs font-[Poppins] text-white hover:bg-reject/80 disabled:cursor-not-allowed disabled:opacity-40"
             >
+              {isSubmitting && <Loader2 size={13} className="animate-spin" />}
               {isSubmitting ? "Removing..." : "Remove"}
             </button>
           )}

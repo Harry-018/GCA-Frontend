@@ -5,6 +5,9 @@ import { isValidContactNumber } from "./formUtils";
 const GuardianInfoSection = ({
   guardian = {},
   guardianIsAccountParent,
+  fatherAvailable = false,
+  motherAvailable = false,
+  onCopyParent,
   onChange,
 }) => {
   const field = (key) => (e) => {
@@ -18,8 +21,38 @@ const GuardianInfoSection = ({
       ? "Enter a valid 11-digit mobile number starting with 09."
       : "";
 
+  const copyButtonClass = (available) =>
+    `rounded-md border px-3 py-1.5 text-2xs font-[PoppinsBold] uppercase transition ${
+      available
+        ? "border-parent-green bg-transparent text-parent-green hover:bg-parent-pale"
+        : "cursor-not-allowed border-gray-300 text-gray-400"
+    }`;
+
   return (
-    <InfoSection title="Guardian Information">
+    <InfoSection
+      title="Guardian Information"
+      action={
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => onCopyParent?.(0)}
+            disabled={!fatherAvailable}
+            className={copyButtonClass(fatherAvailable)}
+          >
+            Same as Father
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onCopyParent?.(1)}
+            disabled={!motherAvailable}
+            className={copyButtonClass(motherAvailable)}
+          >
+            Same as Mother
+          </button>
+        </div>
+      }
+    >
       <div className="flex flex-col gap-y-4 sm:col-span-2 md:col-span-3 lg:col-span-4">
         <div className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-3">
           <InfoField
@@ -49,8 +82,16 @@ const GuardianInfoSection = ({
             label="Relation to Student"
             value={guardian.relationship_type}
             options={[
-              "Father",
-              "Mother",
+              {
+                label: "Father",
+                value: "Father",
+                disabled: !fatherAvailable,
+              },
+              {
+                label: "Mother",
+                value: "Mother",
+                disabled: !motherAvailable,
+              },
               "Grandparent",
               "Aunt",
               "Uncle",

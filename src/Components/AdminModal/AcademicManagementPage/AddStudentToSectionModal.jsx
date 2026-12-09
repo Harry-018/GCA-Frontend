@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Search, X } from "lucide-react";
+import { Loader2, Search, X } from "lucide-react";
 import { searchStudentsForSection } from "../../../requests/sectionsRequests.js";
 
 const AddStudentToSectionModal = ({ isOpen, onClose, sectionId, onAdd }) => {
@@ -7,6 +7,7 @@ const AddStudentToSectionModal = ({ isOpen, onClose, sectionId, onAdd }) => {
   const [students, setStudents] = useState([]);
   const [selectedStudentIds, setSelectedStudentIds] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const loadStudents = async (search = "") => {
     if (!sectionId) return;
@@ -48,11 +49,15 @@ const AddStudentToSectionModal = ({ isOpen, onClose, sectionId, onAdd }) => {
   };
 
   const handleAdd = async () => {
-    if (selectedStudentIds.length === 0) return;
+    if (selectedStudentIds.length === 0 || submitting) return;
 
-    await onAdd(selectedStudentIds);
-
-    setSelectedStudentIds([]);
+    try {
+      setSubmitting(true);
+      await onAdd(selectedStudentIds);
+      setSelectedStudentIds([]);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -199,18 +204,20 @@ const AddStudentToSectionModal = ({ isOpen, onClose, sectionId, onAdd }) => {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full border border-parent-accent/25 px-5 py-2 text-[9px] md:text-sm text-gray-600 hover:bg-gray-100"
+              disabled={submitting}
+              className="rounded-full border border-parent-accent/25 px-5 py-2 text-[9px] md:text-sm text-gray-600 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Cancel
             </button>
 
             <button
               type="button"
-              disabled={selectedStudentIds.length === 0}
+              disabled={selectedStudentIds.length === 0 || submitting}
               onClick={handleAdd}
-              className="rounded-full bg-parent-green px-5 py-2 text-[9px] md:text-sm text-white disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-parent-green px-5 py-2 text-[9px] md:text-sm text-white disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Add Students
+              {submitting && <Loader2 size={13} className="animate-spin" />}
+              {submitting ? "Adding..." : "Add Students"}
             </button>
           </div>
         </div>

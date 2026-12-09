@@ -63,6 +63,7 @@ const SectionInformation = () => {
   const [loading, setLoading] = useState(true);
 
   const [isChangeTeacherOpen, setIsChangeTeacherOpen] = useState(false);
+  const [savingTeacher, setSavingTeacher] = useState(false);
 
   const [isAddStudentOpen, setIsAddStudentOpen] = useState(false);
 
@@ -183,6 +184,7 @@ const SectionInformation = () => {
 
   const handleChangeTeacher = async (teacherId) => {
     try {
+      setSavingTeacher(true);
       await changeSectionTeacher(Number(sectionId), Number(teacherId));
 
       setIsChangeTeacherOpen(false);
@@ -190,6 +192,8 @@ const SectionInformation = () => {
       await loadSection();
     } catch (error) {
       console.error("Failed to change teacher:", error);
+    } finally {
+      setSavingTeacher(false);
     }
   };
 
@@ -366,6 +370,7 @@ const SectionInformation = () => {
           currentTeacherId={section?.adviser_teacher_id}
           onCancel={() => setIsChangeTeacherOpen(false)}
           onChange={handleChangeTeacher}
+          saving={savingTeacher}
         />
       )}
 

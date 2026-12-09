@@ -1,6 +1,13 @@
 import React from "react";
+import { Loader2 } from "lucide-react";
 
-const RemoveSectionModal = ({ isOpen, onClose, sectionName, onRemove }) => {
+const RemoveSectionModal = ({
+  isOpen,
+  onClose,
+  sectionName,
+  onRemove,
+  isSubmitting = false,
+}) => {
   if (!isOpen) return null;
 
   return (
@@ -31,7 +38,8 @@ const RemoveSectionModal = ({ isOpen, onClose, sectionName, onRemove }) => {
           <button
             type="button"
             onClick={onClose}
-            className="h-9 flex-1 rounded-full border border-parent-accent/25 bg-transparent font-[Poppins] text-xs text-gray-500 transition hover:bg-gray-100"
+            disabled={isSubmitting}
+            className="h-9 flex-1 rounded-full border border-parent-accent/25 bg-transparent font-[Poppins] text-xs text-gray-500 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>
@@ -39,9 +47,11 @@ const RemoveSectionModal = ({ isOpen, onClose, sectionName, onRemove }) => {
           <button
             type="button"
             onClick={onRemove}
-            className="h-9 flex-1 rounded-full bg-reject font-[Poppins] text-xs text-white transition hover:bg-reject/80"
+            disabled={isSubmitting}
+            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-reject font-[Poppins] text-xs text-white transition hover:bg-reject/80 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Deactivate
+            {isSubmitting && <Loader2 size={13} className="animate-spin" />}
+            {isSubmitting ? "Deactivating..." : "Deactivate"}
           </button>
         </div>
       </div>

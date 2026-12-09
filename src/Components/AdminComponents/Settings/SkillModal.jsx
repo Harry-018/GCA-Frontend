@@ -1,4 +1,5 @@
 import React from "react";
+import { Loader2 } from "lucide-react";
 
 const SkillModal = ({
   isOpen,
@@ -9,6 +10,7 @@ const SkillModal = ({
   setSkillName,
   description,
   setDescription,
+  saving = false,
 }) => {
   if (!isOpen) return null;
 
@@ -58,16 +60,19 @@ const SkillModal = ({
           <button
             type="button"
             onClick={onClose}
-            className="h-9 flex-1 rounded-full border border-parent-accent/25 text-xs text-gray-500 transition hover:bg-gray-100"
+            disabled={saving}
+            className="h-9 flex-1 rounded-full border border-parent-accent/25 text-xs text-gray-500 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>
 
           <button
             type="submit"
-            className="h-9 flex-1 rounded-full bg-parent-green text-xs text-white transition hover:bg-parent-accent"
+            disabled={saving}
+            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-parent-green text-xs text-white transition hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isEditing ? "Save" : "Add "}
+            {saving && <Loader2 size={13} className="animate-spin" />}
+            {saving ? "Saving..." : isEditing ? "Save" : "Add"}
           </button>
         </div>
       </form>

@@ -8,7 +8,7 @@ import {
   renameSubject,
   removeSubject,
 } from "../requests/settingsRequests.js";
-import { Pencil } from "lucide-react";
+import { Pencil, Loader2 } from "lucide-react";
 import AdminPageSkeleton from "../Components/AdminPageSkeleton.jsx";
 
 const AdminSubjects = () => {
@@ -23,6 +23,8 @@ const AdminSubjects = () => {
 
   const [showRemoveModal, setShowRemoveModal] = useState(false);
   const [removingSubject, setRemovingSubject] = useState(null);
+  const [savingSubject, setSavingSubject] = useState(false);
+  const [removingLoading, setRemovingLoading] = useState(false);
 
   const loadSubjects = async () => {
     try {
@@ -74,9 +76,11 @@ const AdminSubjects = () => {
   };
 
   const handleRemoveSubject = async () => {
-    if (!removingSubject) return;
+    if (!removingSubject || removingLoading) return;
 
     try {
+      setRemovingLoading(true);
+
       await removeSubject(removingSubject.subject_id);
 
       await loadSubjects();
@@ -86,6 +90,8 @@ const AdminSubjects = () => {
       console.error("Failed to remove subject:", error);
 
       alert(error.response?.data?.message || "Failed to remove subject.");
+    } finally {
+      setRemovingLoading(false);
     }
   };
 
@@ -94,9 +100,11 @@ const AdminSubjects = () => {
 
     const name = subjectName.trim();
 
-    if (!name) return;
+    if (!name || savingSubject) return;
 
     try {
+      setSavingSubject(true);
+
       if (editingSubject) {
         await renameSubject(editingSubject.subject_id, {
           subject_name: name,
@@ -113,6 +121,8 @@ const AdminSubjects = () => {
       console.error("Failed to save subject:", error);
 
       alert(error.response?.data?.message || "Failed to save subject.");
+    } finally {
+      setSavingSubject(false);
     }
   };
 
@@ -225,17 +235,25 @@ const AdminSubjects = () => {
               <button
                 type="button"
                 onClick={closeModal}
-                className="h-9 flex-1 rounded-full border border-parent-accent/25 text-xs text-gray-500"
+                disabled={savingSubject}
+                className="h-9 flex-1 rounded-full border border-parent-accent/25 text-xs text-gray-500 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Cancel
               </button>
 
               <button
                 type="submit"
-                disabled={!subjectName.trim()}
-                className="h-9 flex-1 rounded-full bg-parent-green text-xs text-white disabled:cursor-not-allowed disabled:opacity-50"
+                disabled={!subjectName.trim() || savingSubject}
+                className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-parent-green text-xs text-white disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {editingSubject ? "Save" : "Add"}
+                {savingSubject && <Loader2 size={13} className="animate-spin" />}
+                {savingSubject
+                  ? editingSubject
+                    ? "Saving..."
+                    : "Adding..."
+                  : editingSubject
+                    ? "Save"
+                    : "Add"}
               </button>
             </div>
           </form>
@@ -265,7 +283,8 @@ const AdminSubjects = () => {
               <button
                 type="button"
                 onClick={closeRemoveModal}
-                className="h-9 flex-1 rounded-full border border-parent-accent/25 text-xs text-gray-500 transition hover:bg-gray-100"
+                disabled={removingLoading}
+                className="h-9 flex-1 rounded-full border border-parent-accent/25 text-xs text-gray-500 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -273,9 +292,11 @@ const AdminSubjects = () => {
               <button
                 type="button"
                 onClick={handleRemoveSubject}
-                className="h-9 flex-1 rounded-full bg-reject text-xs text-white transition hover:opacity-75"
+                disabled={removingLoading}
+                className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-reject text-xs text-white transition hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Remove
+                {removingLoading && <Loader2 size={13} className="animate-spin" />}
+                {removingLoading ? "Removing..." : "Remove"}
               </button>
             </div>
           </div>

@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react";
+import { Loader2 } from "lucide-react";
 
 const RemoveAnnouncementModal = ({
   isOpen,
@@ -6,10 +7,19 @@ const RemoveAnnouncementModal = ({
   onRemove,
   announcement,
 }) => {
+  const [removing, setRemoving] = useState(false);
+
   if (!isOpen) return null;
 
-  const handleRemove = () => {
-    onRemove?.(announcement);
+  const handleRemove = async () => {
+    if (removing) return;
+
+    try {
+      setRemoving(true);
+      await onRemove?.(announcement);
+    } finally {
+      setRemoving(false);
+    }
   };
 
   return (
@@ -31,7 +41,8 @@ const RemoveAnnouncementModal = ({
           <button
             type="button"
             onClick={onClose}
-            className="h-9 flex-1 rounded-full border border-parent-accent/25 bg-transparent font-[Poppins] text-xs text-gray-500 transition hover:bg-gray-100"
+            disabled={removing}
+            className="h-9 flex-1 rounded-full border border-parent-accent/25 bg-transparent font-[Poppins] text-xs text-gray-500 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>
@@ -39,9 +50,11 @@ const RemoveAnnouncementModal = ({
           <button
             type="button"
             onClick={handleRemove}
-            className="h-9 flex-1 rounded-full bg-reject font-[Poppins] text-xs text-white transition hover:bg-reject/80"
+            disabled={removing}
+            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-reject font-[Poppins] text-xs text-white transition hover:bg-reject/80 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Remove
+            {removing && <Loader2 size={13} className="animate-spin" />}
+            {removing ? "Removing..." : "Remove"}
           </button>
         </div>
       </div>

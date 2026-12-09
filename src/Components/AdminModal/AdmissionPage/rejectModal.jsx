@@ -1,4 +1,5 @@
 import React from "react";
+import { Loader2 } from "lucide-react";
 
 const RejectModal = ({
   isOpen,
@@ -54,8 +55,9 @@ const RejectModal = ({
             type="button"
             onClick={onConfirm}
             disabled={!rejectionReasonId || loading}
-            className="h-9 flex-1 rounded-full bg-reject text-xs font-[Poppins] text-white hover:bg-reject/80 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-reject text-xs font-[Poppins] text-white hover:bg-reject/80 disabled:cursor-not-allowed disabled:opacity-50"
           >
+            {loading && <Loader2 size={13} className="animate-spin" />}
             {loading ? "Rejecting..." : "Reject"}
           </button>
         </div>

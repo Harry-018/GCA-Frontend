@@ -1,5 +1,5 @@
 import React from "react";
-import { X } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 
 const RejectApplicantModal = ({
   isOpen,
@@ -9,6 +9,7 @@ const RejectApplicantModal = ({
   selectedReason,
   onReasonChange,
   title = "Reject Applicant",
+  isSubmitting = false,
 }) => {
   if (!isOpen) return null;
 
@@ -54,7 +55,8 @@ const RejectApplicantModal = ({
           <button
             type="button"
             onClick={onClose}
-            className="h-9 flex-1 rounded-full border border-gray-500 bg-transparent text-xs font-[Poppins] text-gray-500 hover:bg-gray-100"
+            disabled={isSubmitting}
+            className="h-9 flex-1 rounded-full border border-gray-500 bg-transparent text-xs font-[Poppins] text-gray-500 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>
@@ -62,10 +64,11 @@ const RejectApplicantModal = ({
           <button
             type="button"
             onClick={onReject}
-            disabled={!selectedReason}
-            className="h-9 flex-1 rounded-full bg-reject text-xs font-[Poppins] text-white hover:bg-reject/80 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={!selectedReason || isSubmitting}
+            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-reject text-xs font-[Poppins] text-white hover:bg-reject/80 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Reject
+            {isSubmitting && <Loader2 size={13} className="animate-spin" />}
+            {isSubmitting ? "Rejecting..." : "Reject"}
           </button>
         </div>
       </div>

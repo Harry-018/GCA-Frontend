@@ -1,5 +1,5 @@
 import React from "react";
-import { CalendarDays, Search } from "lucide-react";
+import { CalendarDays, Loader2, Search } from "lucide-react";
 
 const AttendanceToolbar = ({
   studentName,
@@ -9,6 +9,7 @@ const AttendanceToolbar = ({
   onSearch,
   onSave,
   onReport,
+  saving = false,
 }) => {
   return (
     <div className="flex w-full flex-col gap-2 rounded-2xl border border-parent-accent/15 bg-bone px-3 py-3 sm:px-4 md:flex-row md:items-center md:justify-between md:gap-3">
@@ -54,9 +55,11 @@ const AttendanceToolbar = ({
         <button
           type="button"
           onClick={onSave}
-          className="h-9 shrink-0 rounded-xl bg-parent-green px-2.5 text-[9px] font-[PoppinsBold] text-white transition-colors hover:bg-parent-accent cursor-pointer sm:h-8 sm:px-5 sm:text-xs"
+          disabled={saving}
+          className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-parent-green px-2.5 text-[9px] font-[PoppinsBold] text-white transition-colors hover:bg-parent-accent cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 sm:h-8 sm:px-5 sm:text-xs"
         >
-          SAVE
+          {saving && <Loader2 size={12} className="animate-spin" />}
+          {saving ? "SAVING..." : "SAVE"}
         </button>
 
         <button

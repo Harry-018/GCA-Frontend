@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Loader2 } from "lucide-react";
 const StudentInfoModal = ({ student, onClose, onSave, saving = false }) => {
   const [formData, setFormData] = useState({
     lrn: student?.lrn ?? "",
@@ -154,8 +155,9 @@ const StudentInfoModal = ({ student, onClose, onSave, saving = false }) => {
             type="button"
             onClick={handleSubmit}
             disabled={saving}
-            className="flex h-8 flex-1 items-center justify-center rounded-full bg-parent-green font-[Poppins] text-xs text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full bg-parent-green font-[Poppins] text-xs text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
+            {saving && <Loader2 size={13} className="animate-spin" />}
             {saving ? "Saving..." : "Save"}
           </button>
         </div>

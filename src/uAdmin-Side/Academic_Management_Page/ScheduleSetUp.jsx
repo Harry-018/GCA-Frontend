@@ -91,6 +91,9 @@ const ScheduleSetUp = () => {
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [editData, setEditData] = useState(EMPTY_FORM);
   const [loading, setLoading] = useState(true);
+  const [savingAdd, setSavingAdd] = useState(false);
+  const [savingEdit, setSavingEdit] = useState(false);
+  const [savingRemove, setSavingRemove] = useState(false);
 
   useEffect(() => {
     if (!sectionId || sectionId <= 0) {
@@ -176,6 +179,7 @@ const ScheduleSetUp = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
   const handleAdd = async () => {
+    if (savingAdd) return;
     if (
       !formData.subject ||
       !formData.teacher ||
@@ -194,6 +198,7 @@ const ScheduleSetUp = () => {
       return;
     }
     try {
+      setSavingAdd(true);
       const result = await createSchedule({
         section_id: sectionId,
         subject_id: Number(formData.subject),
@@ -213,6 +218,8 @@ const ScheduleSetUp = () => {
         error.response?.data?.message ||
         "Failed to create schedule.";
       alert(message);
+    } finally {
+      setSavingAdd(false);
     }
   };
   const handleEdit = (schedule) => {
@@ -232,7 +239,7 @@ const ScheduleSetUp = () => {
     setEditData((prev) => ({ ...prev, [name]: value }));
   };
   const handleSave = async () => {
-    if (!editingSchedule) return;
+    if (!editingSchedule || savingEdit) return;
     if (
       !editData.subject ||
       !editData.teacher ||
@@ -251,6 +258,7 @@ const ScheduleSetUp = () => {
       return;
     }
     try {
+      setSavingEdit(true);
       const result = await editSchedule(editingSchedule.schedule_id, {
         section_id: sectionId,
         subject_id: Number(editData.subject),
@@ -272,6 +280,8 @@ const ScheduleSetUp = () => {
         error.response?.data?.message ||
         "Failed to update schedule.";
       alert(message);
+    } finally {
+      setSavingEdit(false);
     }
   };
   const handleRemove = (schedule) => {
@@ -279,8 +289,9 @@ const ScheduleSetUp = () => {
     setIsRemoveOpen(true);
   };
   const confirmRemove = async () => {
-    if (!scheduleToRemove) return;
+    if (!scheduleToRemove || savingRemove) return;
     try {
+      setSavingRemove(true);
       await deleteSchedule(scheduleToRemove.schedule_id);
       const updatedSchedules = await getSectionSchedules(sectionId);
       setSchedules(updatedSchedules);
@@ -293,6 +304,8 @@ const ScheduleSetUp = () => {
         error.response?.data?.message ||
         "Failed to delete schedule.";
       alert(message);
+    } finally {
+      setSavingRemove(false);
     }
   };
   const activeDayId = days.find(
@@ -393,6 +406,7 @@ const ScheduleSetUp = () => {
           onChange={handleChange}
           onCancel={() => setIsAddScheduleOpen(false)}
           onAdd={handleAdd}
+          isSubmitting={savingAdd}
         />
       )}
 
@@ -413,6 +427,7 @@ const ScheduleSetUp = () => {
             setEditingSchedule(null);
           }}
           onSave={handleSave}
+          isSubmitting={savingEdit}
         />
       )}
 
@@ -429,6 +444,7 @@ const ScheduleSetUp = () => {
               : ""
           }
           onRemove={confirmRemove}
+          isSubmitting={savingRemove}
         />
       )}
     </div>

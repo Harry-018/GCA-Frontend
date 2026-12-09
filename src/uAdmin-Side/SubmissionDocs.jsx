@@ -63,6 +63,7 @@ const SubmissionDocs = () => {
   const [rejectLoading, setRejectLoading] = useState(false);
 
   const [applicantToResched, setApplicantToResched] = useState(null);
+  const [reschedLoading, setReschedLoading] = useState(false);
 
   const [reschedSchedule, setReschedSchedule] = useState({
     date: "",
@@ -200,9 +201,11 @@ const SubmissionDocs = () => {
   };
 
   const confirmResched = async () => {
-    if (!applicantToResched) return;
+    if (!applicantToResched || reschedLoading) return;
 
     try {
+      setReschedLoading(true);
+
       await rescheduleApprovedApplicant(applicantToResched.app_approval_id, {
         sub_date: reschedSchedule.date,
         from_time: reschedSchedule.from,
@@ -216,6 +219,8 @@ const SubmissionDocs = () => {
       });
     } catch (error) {
       console.error("Failed to reschedule applicant:", error);
+    } finally {
+      setReschedLoading(false);
     }
   };
 
@@ -435,7 +440,11 @@ const SubmissionDocs = () => {
         schedule={reschedSchedule}
         onScheduleChange={handleReschedChange}
         onSubmit={confirmResched}
-        onClose={() => setApplicantToResched(null)}
+        onClose={() => {
+          if (reschedLoading) return;
+          setApplicantToResched(null);
+        }}
+        isSubmitting={reschedLoading}
       />
     </div>
   );

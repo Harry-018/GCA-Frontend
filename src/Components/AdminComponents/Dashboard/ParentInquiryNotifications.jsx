@@ -1,4 +1,4 @@
-import { Check, ChevronLeft, MessageCircle, X } from "lucide-react";
+import { Check, ChevronLeft, Loader2, MessageCircle, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
@@ -44,6 +44,7 @@ const ParentInquiryDetailModal = ({
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [isSending, setIsSending] = useState(false);
+  const [isMarkingRead, setIsMarkingRead] = useState(false);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -62,9 +63,14 @@ const ParentInquiryDetailModal = ({
   }, [onClose]);
 
   const handleMarkRead = async () => {
+    if (isMarkingRead) return;
+
     setError("");
+    setIsMarkingRead(true);
 
     const saved = await onMarkAsRead(inquiry.id);
+
+    setIsMarkingRead(false);
 
     if (!saved) {
       setError("Unable to update inquiry status. Please try again.");
@@ -217,10 +223,15 @@ const ParentInquiryDetailModal = ({
                 <button
                   type="button"
                   onClick={handleMarkRead}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-parent-green/25 px-3 py-2 text-xs font-[PoppinsBold] text-parent-green transition hover:bg-parent-pale/40"
+                  disabled={isMarkingRead}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-parent-green/25 px-3 py-2 text-xs font-[PoppinsBold] text-parent-green transition hover:bg-parent-pale/40 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  <Check className="h-4 w-4" />
-                  Mark as read
+                  {isMarkingRead ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Check className="h-4 w-4" />
+                  )}
+                  {isMarkingRead ? "Marking..." : "Mark as read"}
                 </button>
               )}
             </div>

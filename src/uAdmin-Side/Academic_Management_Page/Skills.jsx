@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { Loader2 } from "lucide-react";
 import Header from "../../Components/AdminComponents/Academic Management/Header";
 import AddSkillModal from "../../Components/AdminComponents/Academic Management/GradeLevel/AddSkillModal";
 import RemoveSkillModal from "../../Components/AdminComponents/Academic Management/GradeLevel/RemoveSkillModal";
@@ -41,6 +42,9 @@ const Skills = () => {
 
   const [isRemoveOpen, setIsRemoveOpen] = useState(false);
   const [removeTarget, setRemoveTarget] = useState(null);
+  const [savingAssign, setSavingAssign] = useState(false);
+  const [savingRemove, setSavingRemove] = useState(false);
+  const [restoringId, setRestoringId] = useState(null);
   const loadSkills = async () => {
     if (!syGradeLevelSubjectId) return;
     try {
@@ -68,10 +72,11 @@ const Skills = () => {
     );
   };
   const handleAssign = async () => {
-    if (selectedSkillIds.length === 0 || !syGradeLevelSubjectId) {
+    if (selectedSkillIds.length === 0 || !syGradeLevelSubjectId || savingAssign) {
       return;
     }
     try {
+      setSavingAssign(true);
       await assignSkillsToGradeLevelSubject(
         Number(syGradeLevelSubjectId),
         selectedSkillIds,
@@ -81,6 +86,8 @@ const Skills = () => {
       await loadSkills();
     } catch (error) {
       console.error("Failed to assign skills:", error);
+    } finally {
+      setSavingAssign(false);
     }
   };
 
@@ -89,11 +96,13 @@ const Skills = () => {
     setIsRemoveOpen(true);
   };
   const confirmRemove = async () => {
-    if (!removeTarget || !syGradeLevelSubjectId) {
+    if (!removeTarget || !syGradeLevelSubjectId || savingRemove) {
       return;
     }
 
     try {
+      setSavingRemove(true);
+
       await archiveSkill(
         Number(syGradeLevelSubjectId),
         Number(removeTarget.skill_id),
@@ -106,18 +115,24 @@ const Skills = () => {
     } catch (error) {
       console.error("Failed to archive skill:", error);
       console.error("RESPONSE:", error.response?.data);
+    } finally {
+      setSavingRemove(false);
     }
   };
   const handleRestore = async (skill) => {
-    if (!syGradeLevelSubjectId) return;
+    if (!syGradeLevelSubjectId || restoringId !== null) return;
 
     try {
+      setRestoringId(Number(skill.skill_id));
+
       await restoreSkill(Number(syGradeLevelSubjectId), Number(skill.skill_id));
 
       await loadSkills();
     } catch (error) {
       console.error("RESTORE REQUEST FAILED:", error);
       console.error("RESPONSE:", error.response?.data);
+    } finally {
+      setRestoringId(null);
     }
   };
 
@@ -157,14 +172,18 @@ const Skills = () => {
         const skill = row.original;
 
         if (skill.skill_status === "archived") {
+          const isRestoring = restoringId === Number(skill.skill_id);
+
           return (
             <button
               type="button"
               onClick={() => handleRestore(skill)}
+              disabled={restoringId !== null}
               title="Restore skill"
-              className="rounded-full bg-parent-green px-4 py-1 text-[11px] text-white hover:bg-parent-accent lg:text-xs xl:text-sm"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-parent-green px-4 py-1 text-[11px] text-white hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-50 lg:text-xs xl:text-sm"
             >
-              Reassign
+              {isRestoring && <Loader2 size={12} className="animate-spin" />}
+              {isRestoring ? "Restoring..." : "Reassign"}
             </button>
           );
         }
@@ -231,6 +250,7 @@ const Skills = () => {
           setSelectedSkillIds([]);
         }}
         onAdd={handleAssign}
+        isSubmitting={savingAssign}
       />
 
       {/* ARCHIVE SKILL MODAL */}
@@ -241,6 +261,7 @@ const Skills = () => {
           setRemoveTarget(null);
         }}
         onRemove={confirmRemove}
+        isSubmitting={savingRemove}
       />
     </div>
   );

@@ -380,6 +380,7 @@ const Attendance = () => {
           onSearch={handleSearch}
           onSave={handleSave}
           onReport={handleReport}
+          saving={saving}
         />
 
         {/* STATUS MESSAGES */}

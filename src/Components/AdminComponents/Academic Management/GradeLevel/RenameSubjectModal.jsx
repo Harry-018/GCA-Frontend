@@ -1,4 +1,5 @@
 import React from "react";
+import { Loader2 } from "lucide-react";
 
 const RenameSubjectModal = ({
   isOpen,
@@ -6,6 +7,7 @@ const RenameSubjectModal = ({
   onChange,
   onCancel,
   onSave,
+  isSubmitting = false,
 }) => {
   if (!isOpen) return null;
 
@@ -35,7 +37,8 @@ const RenameSubjectModal = ({
           <button
             type="button"
             onClick={onCancel}
-            className="flex-1 rounded-full border border-parent-accent/25 px-4 py-2 font-[Poppins] text-xs text-gray-600"
+            disabled={isSubmitting}
+            className="flex-1 rounded-full border border-parent-accent/25 px-4 py-2 font-[Poppins] text-xs text-gray-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>
@@ -43,9 +46,11 @@ const RenameSubjectModal = ({
           <button
             type="button"
             onClick={onSave}
-            className="flex-1 rounded-full bg-parent-green px-4 py-2 font-[Poppins] text-xs text-white"
+            disabled={isSubmitting}
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-parent-green px-4 py-2 font-[Poppins] text-xs text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Save
+            {isSubmitting && <Loader2 size={13} className="animate-spin" />}
+            {isSubmitting ? "Saving..." : "Save"}
           </button>
         </div>
       </div>

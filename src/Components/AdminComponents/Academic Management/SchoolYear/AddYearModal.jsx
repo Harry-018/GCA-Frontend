@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Loader2 } from "lucide-react";
 
 const INITIAL_FORM = {
   schoolYear: "",
@@ -9,6 +10,7 @@ const INITIAL_FORM = {
 
 const AddYearModal = ({ isOpen, onClose, onAdd }) => {
   const [formData, setFormData] = useState(INITIAL_FORM);
+  const [saving, setSaving] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -35,12 +37,18 @@ const AddYearModal = ({ isOpen, onClose, onAdd }) => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    onAdd?.(formData);
+    if (saving) return;
 
-    setFormData(INITIAL_FORM);
+    try {
+      setSaving(true);
+      await onAdd?.(formData);
+      setFormData(INITIAL_FORM);
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleClose = () => {
@@ -130,16 +138,19 @@ const AddYearModal = ({ isOpen, onClose, onAdd }) => {
             <button
               type="button"
               onClick={handleClose}
-              className="w-1/2 rounded-full border border-parent-accent/25 py-1.5 text-xs font-[Poppins] text-gray-500 transition hover:bg-gray-100"
+              disabled={saving}
+              className="w-1/2 rounded-full border border-parent-accent/25 py-1.5 text-xs font-[Poppins] text-gray-500 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Cancel
             </button>
 
             <button
               type="submit"
-              className="w-1/2 rounded-full bg-parent-green py-1.5 text-xs font-[Poppins] text-white transition hover:bg-parent-accent"
+              disabled={saving}
+              className="inline-flex w-1/2 items-center justify-center gap-1.5 rounded-full bg-parent-green py-1.5 text-xs font-[Poppins] text-white transition hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Add
+              {saving && <Loader2 size={13} className="animate-spin" />}
+              {saving ? "Adding..." : "Add"}
             </button>
           </div>
         </form>

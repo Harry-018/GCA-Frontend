@@ -1,4 +1,5 @@
 import React from "react";
+import { Loader2 } from "lucide-react";
 
 const AddScheduleModal = ({
   gradeLevel,
@@ -13,6 +14,7 @@ const AddScheduleModal = ({
   onChange,
   onCancel,
   onAdd,
+  isSubmitting = false,
 }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 p-5">
@@ -149,16 +151,19 @@ const AddScheduleModal = ({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-lg border border-parent-accent/25 px-4 py-2 font-[Poppins] text-2xs text-gray-600 transition hover:bg-gray-200"
+            disabled={isSubmitting}
+            className="rounded-lg border border-parent-accent/25 px-4 py-2 font-[Poppins] text-2xs text-gray-600 transition hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={onAdd}
-            className="rounded-lg bg-parent-green px-4 py-2 font-[Poppins] text-2xs text-white transition hover:opacity-90"
+            disabled={isSubmitting}
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-parent-green px-4 py-2 font-[Poppins] text-2xs text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Add Schedule
+            {isSubmitting && <Loader2 size={12} className="animate-spin" />}
+            {isSubmitting ? "Adding..." : "Add Schedule"}
           </button>
         </div>
       </div>

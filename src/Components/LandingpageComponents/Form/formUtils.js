@@ -90,6 +90,21 @@ const hasParentInformation = (parent, blankParent) =>
     (key) => String(parent?.[key] ?? "") !== String(blankParent?.[key] ?? ""),
   );
 
+export const hasParentDetails = (parent) =>
+  PARENT_INFO_KEYS.some((key) => {
+    if (key === "relationship_type" || key === "will_receive_account") {
+      return false;
+    }
+
+    const value = String(parent?.[key] ?? "").trim();
+
+    if (key === "p_contact_number") {
+      return value.replace(/\D/g, "").length > 2;
+    }
+
+    return Boolean(value);
+  });
+
 export const hasFormInformation = (data, agreed = false) => {
   if (agreed) return true;
 

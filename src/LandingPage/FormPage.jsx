@@ -14,6 +14,7 @@ import {
   createInitialData,
   createStudent,
   hasFormInformation,
+  hasParentDetails,
   isAtLeast3YearsOld,
   isValidContactNumber,
   normalizeFormData,
@@ -226,7 +227,43 @@ function FormPage() {
     }));
   };
 
+  const copyGuardianFromParent = (parentIndex) => {
+    setFormData((prev) => {
+      const parent = (prev.students || [])
+        .map((student) => student.parents?.[parentIndex])
+        .find((parentEntry) => hasParentDetails(parentEntry));
+
+      if (!parent) {
+        return prev;
+      }
+
+      return {
+        ...prev,
+        guardian: {
+          ...prev.guardian,
+          relationship_type: parentIndex === 0 ? "Father" : "Mother",
+          p_last_name: parent.p_last_name ?? "",
+          p_first_name: parent.p_first_name ?? "",
+          p_middle_name: parent.p_middle_name ?? "",
+          p_contact_number: parent.p_contact_number || "09",
+          p_occupation: parent.p_occupation ?? "",
+          p_email: prev.guardian?.will_receive_account
+            ? prev.guardian.p_email
+            : (parent.p_email ?? ""),
+        },
+      };
+    });
+  };
+
   const handleGuardianChange = (key, value) => {
+    if (
+      key === "relationship_type" &&
+      (value === "Father" || value === "Mother")
+    ) {
+      copyGuardianFromParent(value === "Father" ? 0 : 1);
+      return;
+    }
+
     setFormData((prev) => ({
       ...prev,
       guardian: {
@@ -475,6 +512,16 @@ function FormPage() {
     try {
       const verification_id = localStorage.getItem("verification_id");
 
+      const resultEmail =
+        localStorage.getItem("verified_email") ||
+        formData.students
+          .flatMap((student) => student.parents ?? [])
+          .find((parent) => parent.will_receive_account)?.p_email ||
+        (formData.guardian?.will_receive_account
+          ? formData.guardian.p_email
+          : "") ||
+        "";
+
       const submissionData = buildSubmissionData(formData, verification_id);
 
       await applyApplication(submissionData);
@@ -485,7 +532,7 @@ function FormPage() {
       localStorage.removeItem("account_parent_relationship");
 
       allowLeaveRef.current = true;
-      navigate("/thanksforapply");
+      navigate("/thanksforapply", { state: { email: resultEmail } });
     } catch (error) {
       console.error("APPLICATION ERROR:", error);
 
@@ -525,6 +572,7 @@ function FormPage() {
                 onStudentChange={handleStudentChange}
                 onParentChange={handleParentChange}
                 onGuardianChange={handleGuardianChange}
+                onCopyGuardianParent={copyGuardianFromParent}
                 onAddStudent={handleAddStudent}
                 onRemoveStudent={handleRemoveStudent}
                 onSameAddress={handleSameAddress}
@@ -572,6 +620,7 @@ function FormPage() {
         data={formData}
         gradeLevels={gradeLevels}
         paymentOptionsMap={paymentOptionsMap}
+        submitting={isSubmitting}
       />
 
       <LeaveFormModal

@@ -7,6 +7,7 @@ import ParentInfoSections from "./ParentInfoSections";
 import GuardianInfoSection from "./GuardianInfoSection";
 import PaymentOptionSection from "./PaymentOptionSection";
 import TermsAndConditionsModal from "./TermsAndConditionsModal";
+import { hasParentDetails } from "./formUtils";
 
 const StudentInfo = ({
   formData,
@@ -17,6 +18,7 @@ const StudentInfo = ({
   onStudentChange,
   onParentChange,
   onGuardianChange,
+  onCopyGuardianParent,
   onAddStudent,
   onRemoveStudent,
   onSameAddress,
@@ -93,6 +95,13 @@ const StudentInfo = ({
   const motherIsAccountParent = verifiedParentIndex === 1;
   const guardianIsAccountParent = verifiedParentIndex === 2;
 
+  const fatherSource = students
+    .map((student) => student.parents?.[0])
+    .find((parent) => hasParentDetails(parent));
+  const motherSource = students
+    .map((student) => student.parents?.[1])
+    .find((parent) => hasParentDetails(parent));
+
   const gradeLevelOptions = Array.isArray(gradeLevels) ? gradeLevels : [];
 
   const handleAgreementChange = (event) => {
@@ -159,6 +168,9 @@ const StudentInfo = ({
         <GuardianInfoSection
           guardian={guardian}
           guardianIsAccountParent={guardianIsAccountParent}
+          fatherAvailable={Boolean(fatherSource)}
+          motherAvailable={Boolean(motherSource)}
+          onCopyParent={onCopyGuardianParent}
           onChange={onGuardianChange}
         />
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
+import { Loader2 } from "lucide-react";
 
-const AddTranspoModal = ({ isOpen, routeData = null, onClose, onSubmit }) => {
+const AddTranspoModal = ({ isOpen, routeData = null, onClose, onSubmit, isSubmitting = false }) => {
   const [formData, setFormData] = useState({
     city: "",
     location: "",
@@ -28,9 +29,10 @@ const AddTranspoModal = ({ isOpen, routeData = null, onClose, onSubmit }) => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    onSubmit?.(formData);
+    if (isSubmitting) return;
+    await onSubmit?.(formData);
   };
 
   if (!isOpen) return null;
@@ -115,16 +117,25 @@ const AddTranspoModal = ({ isOpen, routeData = null, onClose, onSubmit }) => {
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 rounded-full border border-parent-accent/25 px-4 py-2 font-[Poppins] text-[9px] sm:text-xs text-gray-600"
+              disabled={isSubmitting}
+              className="flex-1 rounded-full border border-parent-accent/25 px-4 py-2 font-[Poppins] text-[9px] sm:text-xs text-gray-600 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Cancel
             </button>
 
             <button
               type="submit"
-              className="flex-1 rounded-full bg-parent-green px-4 py-2 font-[Poppins] text-[9px] sm:text-xs text-white"
+              disabled={isSubmitting}
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-parent-green px-4 py-2 font-[Poppins] text-[9px] sm:text-xs text-white disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {routeData ? "Save" : "Add"}
+              {isSubmitting && <Loader2 size={12} className="animate-spin" />}
+              {isSubmitting
+                ? routeData
+                  ? "Saving..."
+                  : "Adding..."
+                : routeData
+                  ? "Save"
+                  : "Add"}
             </button>
           </div>
         </form>

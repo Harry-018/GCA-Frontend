@@ -128,6 +128,7 @@ const Admission = () => {
   const [viewedApplicant, setViewedApplicant] = useState(null);
 
   const [applicantToApprove, setApplicantToApprove] = useState(null);
+  const [isApproving, setIsApproving] = useState(false);
 
   const [approvalSchedule, setApprovalSchedule] = useState({
     date: "",
@@ -194,6 +195,7 @@ const Admission = () => {
 
   const [applicantToReject, setApplicantToReject] = useState(null);
   const [selectedReason, setSelectedReason] = useState("");
+  const [isRejecting, setIsRejecting] = useState(false);
 
   // =========================
   // STATUS
@@ -316,8 +318,11 @@ const Admission = () => {
   };
 
   const confirmApproveApplicant = async () => {
-    if (!applicantToApprove || !canSubmitApproval) return;
+    if (!applicantToApprove || !canSubmitApproval || isApproving) return;
+
     try {
+      setIsApproving(true);
+
       await approveApplicant({
         application_id: applicantToApprove.application_id,
         sub_date: approvalSchedule.date,
@@ -334,6 +339,8 @@ const Admission = () => {
       });
     } catch (error) {
       console.error("Failed to approve applicant:", error);
+    } finally {
+      setIsApproving(false);
     }
   };
 
@@ -347,9 +354,11 @@ const Admission = () => {
   };
 
   const confirmRejectApplicant = async () => {
-    if (!applicantToReject || !selectedReason) return;
+    if (!applicantToReject || !selectedReason || isRejecting) return;
 
     try {
+      setIsRejecting(true);
+
       await rejectApplicant(
         applicantToReject.application_id,
         Number(selectedReason),
@@ -365,6 +374,8 @@ const Admission = () => {
       });
     } catch (error) {
       console.error("Failed to reject applicant:", error);
+    } finally {
+      setIsRejecting(false);
     }
   };
 
@@ -388,9 +399,11 @@ const Admission = () => {
    * Backend bulk approval request is not connected yet.
    */
   const confirmApproveSelected = async () => {
-    if (selectedIds.length === 0 || !canSubmitApproval) return;
+    if (selectedIds.length === 0 || !canSubmitApproval || isApproving) return;
 
     try {
+      setIsApproving(true);
+
       await bulkApproveApplicants({
         application_ids: selectedIds,
         sub_date: approvalSchedule.date,
@@ -409,6 +422,8 @@ const Admission = () => {
       });
     } catch (error) {
       console.error("Failed to approve applicants:", error);
+    } finally {
+      setIsApproving(false);
     }
   };
   const selectedCount = selectedIds.length;
@@ -689,9 +704,12 @@ const Admission = () => {
           availabilityLoading={checkingScheduleAvailability}
           availabilityError={scheduleAvailabilityError}
           canApprove={canSubmitApproval}
+          isApproving={isApproving}
           onScheduleChange={handleScheduleChange}
           onApprove={confirmApproveApplicant}
-          onCancel={() => setApplicantToApprove(null)}
+          onCancel={() => {
+            if (!isApproving) setApplicantToApprove(null);
+          }}
         />
       )}
 
@@ -699,6 +717,7 @@ const Admission = () => {
       <RejectApplicantModal
         isOpen={Boolean(applicantToReject)}
         onClose={() => {
+          if (isRejecting) return;
           setApplicantToReject(null);
           setSelectedReason("");
         }}
@@ -706,6 +725,7 @@ const Admission = () => {
         reasons={rejectionReasons}
         selectedReason={selectedReason}
         onReasonChange={setSelectedReason}
+        isSubmitting={isRejecting}
       />
 
       {/* Bulk Approve */}
@@ -720,10 +740,13 @@ const Admission = () => {
           availabilityLoading={checkingScheduleAvailability}
           availabilityError={scheduleAvailabilityError}
           canApprove={canSubmitApproval}
+          isApproving={isApproving}
           title={`Approve ${selectedIds.length} Applicants`}
           onScheduleChange={handleScheduleChange}
           onApprove={confirmApproveSelected}
-          onCancel={() => setActiveModal(null)}
+          onCancel={() => {
+            if (!isApproving) setActiveModal(null);
+          }}
           approveLabel="Approve All"
         />
       )}

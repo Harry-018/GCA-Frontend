@@ -1,6 +1,7 @@
 import React from "react";
+import { Loader2 } from "lucide-react";
 
-const AddTeacherModal = ({ email, onChange, onCancel, onSend }) => {
+const AddTeacherModal = ({ email, onChange, onCancel, onSend, loading = false }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4">
       <div className="w-full max-w-md rounded-2xl border border-parent-accent/25 bg-bone p-5 shadow-lg">
@@ -37,7 +38,8 @@ const AddTeacherModal = ({ email, onChange, onCancel, onSend }) => {
           <button
             type="button"
             onClick={onCancel}
-            className="flex h-8 flex-1 items-center justify-center rounded-full border border-gray-400 bg-bone font-[Poppins] text-xs text-gray-500 transition hover:bg-gray-100"
+            disabled={loading}
+            className="flex h-8 flex-1 items-center justify-center rounded-full border border-gray-400 bg-bone font-[Poppins] text-xs text-gray-500 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>
@@ -45,9 +47,11 @@ const AddTeacherModal = ({ email, onChange, onCancel, onSend }) => {
           <button
             type="button"
             onClick={() => onSend(email)}
-            className="flex h-8 flex-1 items-center justify-center rounded-full bg-parent-green font-[Poppins] text-xs text-white transition hover:opacity-90"
+            disabled={loading}
+            className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full bg-parent-green font-[Poppins] text-xs text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Send
+            {loading && <Loader2 size={13} className="animate-spin" />}
+            {loading ? "Sending..." : "Send"}
           </button>
         </div>
       </div>

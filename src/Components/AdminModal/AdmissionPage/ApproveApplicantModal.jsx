@@ -1,4 +1,5 @@
 import React from "react";
+import { Loader2 } from "lucide-react";
 
 import {
   FROM_TIME_OPTIONS,
@@ -22,6 +23,7 @@ const ApproveApplicantModal = ({
   availabilityLoading = false,
   availabilityError = false,
   canApprove,
+  isApproving = false,
 }) => {
   if (!applicant) return null;
 
@@ -176,7 +178,8 @@ const ApproveApplicantModal = ({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-full border border-gray-400 px-8 py-2 text-xs text-gray-600 transition hover:bg-gray-100"
+            disabled={isApproving}
+            className="rounded-full border border-gray-400 px-8 py-2 text-xs text-gray-600 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
           >
             {cancelLabel}
           </button>
@@ -184,10 +187,11 @@ const ApproveApplicantModal = ({
           <button
             type="button"
             onClick={onApprove}
-            disabled={!isApproveEnabled}
-            className="rounded-full bg-parent-green px-8 py-2 text-xs font-[Poppins] text-white transition hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-parent-accent"
+            disabled={!isApproveEnabled || isApproving}
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-parent-green px-8 py-2 text-xs font-[Poppins] text-white transition hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-parent-accent"
           >
-            {approveLabel}
+            {isApproving && <Loader2 size={14} className="animate-spin" />}
+            {isApproving ? "Approving..." : approveLabel}
           </button>
         </div>
       </div>

@@ -4,6 +4,7 @@ import {
   GraduationCap,
   IdCard,
   Layers3,
+  Loader2,
   Pencil,
   Save,
   UserRound,
@@ -109,6 +110,7 @@ const StudentGradeModal = ({
   const [remarkErrors, setRemarkErrors] = useState({});
   const [saveError, setSaveError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+  const [saving, setSaving] = useState(false);
 
   const subjectsWithSkills = useMemo(() => {
     const subjects = new Map();
@@ -283,12 +285,16 @@ const StudentGradeModal = ({
     );
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     setSaveError("");
 
-    if (!validateDrafts()) return;
+    if (saving || !validateDrafts()) return;
 
     try {
+      setSaving(true);
+
+      await new Promise((resolve) => setTimeout(resolve, 0));
+
       const updates = records.map((record) => {
         const draft = gradeDrafts[recordKey(record)] ?? { grade: "" };
 
@@ -318,6 +324,8 @@ const StudentGradeModal = ({
           ? error.message
           : "Unable to save the changes. Please try again.",
       );
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -646,7 +654,8 @@ const StudentGradeModal = ({
               <button
                 type="button"
                 onClick={cancelEditing}
-                className="cursor-pointer rounded-full border border-gray-400 px-5 py-2 text-xs text-gray-600 transition hover:bg-parent-pale/40"
+                disabled={saving}
+                className="cursor-pointer rounded-full border border-gray-400 px-5 py-2 text-xs text-gray-600 transition hover:bg-parent-pale/40 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -654,10 +663,15 @@ const StudentGradeModal = ({
               <button
                 type="button"
                 onClick={handleSave}
-                className="flex cursor-pointer items-center justify-center gap-1.5 rounded-full bg-parent-green px-5 py-2 text-xs font-[PoppinsBold] text-white transition hover:bg-parent-accent"
+                disabled={saving}
+                className="flex cursor-pointer items-center justify-center gap-1.5 rounded-full bg-parent-green px-5 py-2 text-xs font-[PoppinsBold] text-white transition hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-50"
               >
-                <Save size={14} />
-                Save Changes
+                {saving ? (
+                  <Loader2 size={14} className="animate-spin" />
+                ) : (
+                  <Save size={14} />
+                )}
+                {saving ? "Saving..." : "Save Changes"}
               </button>
             </>
           ) : (

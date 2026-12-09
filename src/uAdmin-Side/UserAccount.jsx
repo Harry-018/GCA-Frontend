@@ -45,6 +45,7 @@ const ACTION_CONFIG = {
 const UserAccount = () => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [actionLoading, setActionLoading] = useState(false);
 
   // Main account status tab
   const [status, setStatus] = useState("pending");
@@ -144,7 +145,7 @@ const UserAccount = () => {
   // -----------------------------
 
   const handleConfirm = async () => {
-    if (!selectedUser || !modalAction) return;
+    if (!selectedUser || !modalAction || actionLoading) return;
 
     if (
       modalAction === "disable" &&
@@ -155,7 +156,7 @@ const UserAccount = () => {
     }
 
     try {
-      setLoading(true);
+      setActionLoading(true);
 
       if (modalAction === "invite" || modalAction === "resend") {
         await inviteUserAccount(selectedUser.user_id);
@@ -180,7 +181,7 @@ const UserAccount = () => {
     } catch (error) {
       console.error(`Failed to ${modalAction} account:`, error);
     } finally {
-      setLoading(false);
+      setActionLoading(false);
     }
   };
 
@@ -381,6 +382,18 @@ const UserAccount = () => {
         onReasonChange={setDisableReason}
         customReason={customDisableReason}
         onCustomReasonChange={setCustomDisableReason}
+        loading={actionLoading}
+        loadingLabel={
+          modalAction === "invite"
+            ? "Inviting..."
+            : modalAction === "resend"
+              ? "Resending..."
+              : modalAction === "disable"
+                ? "Disabling..."
+                : modalAction === "reactivate"
+                  ? "Reactivating..."
+                  : "Processing..."
+        }
       />
     </div>
   );

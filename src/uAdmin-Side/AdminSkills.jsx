@@ -25,6 +25,7 @@ const AdminSkills = () => {
 
   const [loading, setLoading] = useState(true);
   const [togglingSkillId, setTogglingSkillId] = useState(null);
+  const [saving, setSaving] = useState(false);
 
   const [showModal, setShowModal] = useState(false);
   const [editingSkill, setEditingSkill] = useState(null);
@@ -118,12 +119,16 @@ const AdminSkills = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (saving) return;
+
     const name = skillName.trim();
     const desc = description.trim();
 
     if (!name) return;
 
     try {
+      setSaving(true);
+
       if (editingSkill) {
         await updateSkill(editingSkill.skill_id, {
           skill_name: name,
@@ -143,6 +148,8 @@ const AdminSkills = () => {
       console.error("Failed to save skill:", error);
 
       alert(error.response?.data?.message || "Failed to save skill.");
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -280,6 +287,7 @@ const AdminSkills = () => {
         setSkillName={setSkillName}
         description={description}
         setDescription={setDescription}
+        saving={saving}
       />
     </div>
   );

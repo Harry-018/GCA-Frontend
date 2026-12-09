@@ -44,6 +44,10 @@ const CoreSubjects = () => {
   const [isRemoveOpen, setIsRemoveOpen] = useState(false);
   const [removeTarget, setRemoveTarget] = useState(null);
 
+  const [savingAdd, setSavingAdd] = useState(false);
+  const [savingRename, setSavingRename] = useState(false);
+  const [savingRemove, setSavingRemove] = useState(false);
+
   const assignedSubjectIds = new Set(
     subjects.map((subject) => Number(subject.subject_id)),
   );
@@ -76,9 +80,11 @@ const CoreSubjects = () => {
   }, [syGradeLevelId]);
 
   const handleAdd = async () => {
-    if (selectedSubjectIds.length === 0 || !syGradeLevelId) return;
+    if (selectedSubjectIds.length === 0 || !syGradeLevelId || savingAdd) return;
 
     try {
+      setSavingAdd(true);
+
       await addSubjectsToGradeLevel({
         sy_grade_level_id: Number(syGradeLevelId),
         subject_ids: selectedSubjectIds,
@@ -90,17 +96,27 @@ const CoreSubjects = () => {
       await loadSubjects();
     } catch (error) {
       console.error("Failed to add subjects:", error);
+    } finally {
+      setSavingAdd(false);
     }
   };
 
-  const handleRename = () => {
-    if (!renameValue.trim() || !renameTarget) return;
+  const handleRename = async () => {
+    if (!renameValue.trim() || !renameTarget || savingRename) return;
+
+    try {
+      setSavingRename(true);
+    } finally {
+      setSavingRename(false);
+    }
   };
 
   const handleRemove = async () => {
-    if (!removeTarget) return;
+    if (!removeTarget || savingRemove) return;
 
     try {
+      setSavingRemove(true);
+
       await removeSubjectFromGradeLevel(removeTarget.sy_gradelevel_subject_id);
 
       setIsRemoveOpen(false);
@@ -109,6 +125,8 @@ const CoreSubjects = () => {
       await loadSubjects();
     } catch (error) {
       console.error("Failed to remove subject:", error);
+    } finally {
+      setSavingRemove(false);
     }
   };
 
@@ -202,6 +220,7 @@ const CoreSubjects = () => {
           setSelectedSubjectIds([]);
         }}
         onAdd={handleAdd}
+        isSubmitting={savingAdd}
       />
 
       <RenameSubjectModal
@@ -214,6 +233,7 @@ const CoreSubjects = () => {
           setRenameValue("");
         }}
         onSave={handleRename}
+        isSubmitting={savingRename}
       />
 
       <RemoveSubjectModal
@@ -224,6 +244,7 @@ const CoreSubjects = () => {
           setRemoveTarget(null);
         }}
         onRemove={handleRemove}
+        isSubmitting={savingRemove}
       />
     </div>
   );

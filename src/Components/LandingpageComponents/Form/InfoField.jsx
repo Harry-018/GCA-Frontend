@@ -101,8 +101,15 @@ const InfoField = ({
               const optionLabel =
                 typeof option === "object" ? option.label : option;
 
+              const optionDisabled =
+                typeof option === "object" ? Boolean(option.disabled) : false;
+
               return (
-                <option key={optionValue} value={optionValue}>
+                <option
+                  key={optionValue}
+                  value={optionValue}
+                  disabled={optionDisabled}
+                >
                   {optionLabel.toUpperCase()}
                 </option>
               );

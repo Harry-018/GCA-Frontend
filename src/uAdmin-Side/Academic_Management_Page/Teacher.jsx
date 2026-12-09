@@ -46,6 +46,8 @@ const Teacher = () => {
 
   const [editingTeacher, setEditingTeacher] = useState(null);
   const [email, setEmail] = useState("");
+  const [sendingInvite, setSendingInvite] = useState(false);
+  const [savingTeacher, setSavingTeacher] = useState(false);
 
   // ----------------------------------------
   // LOAD TEACHERS
@@ -127,8 +129,11 @@ const Teacher = () => {
   // ----------------------------------------
 
   const handleAddTeacher = async (email) => {
+    if (sendingInvite) return;
+
     try {
       setError("");
+      setSendingInvite(true);
 
       await createRegistrationInvitation(email);
 
@@ -137,6 +142,8 @@ const Teacher = () => {
       setIsAddTeacherOpen(false);
     } catch (error) {
       console.error(error);
+    } finally {
+      setSendingInvite(false);
     }
   };
 
@@ -178,10 +185,11 @@ const Teacher = () => {
   // ----------------------------------------
 
   const handleSaveTeacher = async (formData) => {
-    if (!editingTeacher) return;
+    if (!editingTeacher || savingTeacher) return;
 
     try {
       setError("");
+      setSavingTeacher(true);
 
       const data = {
         teacher_status: formData.teacher_status,
@@ -196,6 +204,8 @@ const Teacher = () => {
       console.error("Error updating teacher:", error);
 
       setError(error.response?.data?.message || "Failed to update teacher.");
+    } finally {
+      setSavingTeacher(false);
     }
   };
 
@@ -366,6 +376,7 @@ const Teacher = () => {
           onChange={(event) => setEmail(event.target.value)}
           onCancel={() => setIsAddTeacherOpen(false)}
           onSend={handleAddTeacher}
+          loading={sendingInvite}
         />
       )}
 
@@ -375,6 +386,7 @@ const Teacher = () => {
           teacher={editingTeacher}
           onClose={() => setEditingTeacher(null)}
           onSave={handleSaveTeacher}
+          saving={savingTeacher}
         />
       )}
     </div>

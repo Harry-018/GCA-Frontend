@@ -5,6 +5,7 @@ import {
   CalendarDays,
   ChevronDown,
   Clock3,
+  Loader2,
   Pencil,
   Plus,
   Trash2,
@@ -66,7 +67,13 @@ const mapReminder = (reminder, index) => ({
 const formatDueDate = (month, day) =>
   month && day ? `${month.slice(0, 3)} ${day}` : "No due date";
 
-const ReminderModal = ({ reminder, onClose, onSave, serverError = "" }) => {
+const ReminderModal = ({
+  reminder,
+  onClose,
+  onSave,
+  saving = false,
+  serverError = "",
+}) => {
   const inputStyle =
     "w-full rounded-lg border border-parent-accent/25 bg-bone px-3 py-2 font-[Poppins] text-[9px] text-[#555555] outline-none focus:border-parent-accent sm:text-2xs";
   const selectStyle =
@@ -118,6 +125,8 @@ const ReminderModal = ({ reminder, onClose, onSave, serverError = "" }) => {
 
   const handleSubmit = (event) => {
     event.preventDefault();
+
+    if (saving) return;
 
     const daysBefore = Number(form.daysBefore);
     const dueDay = Number(form.dueDay);
@@ -298,15 +307,18 @@ const ReminderModal = ({ reminder, onClose, onSave, serverError = "" }) => {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full border border-parent-accent/30 px-5 py-2 text-[9px] font-[PoppinsBold] text-[#555555] transition hover:bg-bone sm:text-xs"
+              disabled={saving}
+              className="rounded-full border border-parent-accent/30 px-5 py-2 text-[9px] font-[PoppinsBold] text-[#555555] transition hover:bg-bone disabled:cursor-not-allowed disabled:opacity-50 sm:text-xs"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-full bg-parent-green px-5 py-2 text-[9px] font-[PoppinsBold] text-white transition hover:bg-parent-accent sm:text-xs"
+              disabled={saving}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-parent-green px-5 py-2 text-[9px] font-[PoppinsBold] text-white transition hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-60 sm:text-xs"
             >
-              {reminder ? "Save" : "Add"}
+              {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+              {saving ? "Saving..." : reminder ? "Save" : "Add"}
             </button>
           </div>
         </form>
@@ -323,6 +335,8 @@ const Notification = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingReminderId, setEditingReminderId] = useState(null);
   const [saveError, setSaveError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [removingId, setRemovingId] = useState(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -409,6 +423,8 @@ const Notification = () => {
   };
 
   const saveReminder = async (reminderData) => {
+    if (saving) return;
+
     const payload = {
       payment_option_id: Number(activePaymentType),
       due_month: MONTHS.indexOf(reminderData.dueMonth) + 1,
@@ -422,6 +438,8 @@ const Notification = () => {
     }
 
     try {
+      setSaving(true);
+
       const response = editingReminderId
         ? await updateTuitionReminder(editingReminderId, payload)
         : await createTuitionReminder(payload);
@@ -467,11 +485,17 @@ const Notification = () => {
           error.message ||
           "Failed to save reminder.",
       );
+    } finally {
+      setSaving(false);
     }
   };
 
   const removeReminder = async (reminderId) => {
+    if (removingId !== null) return;
+
     try {
+      setRemovingId(reminderId);
+
       await deleteTuitionReminder(reminderId);
 
       setReminders((current) => ({
@@ -482,6 +506,8 @@ const Notification = () => {
       }));
     } catch (error) {
       console.error("Failed to delete tuition reminder:", error);
+    } finally {
+      setRemovingId(null);
     }
   };
 
@@ -579,11 +605,16 @@ const Notification = () => {
                 <button
                   type="button"
                   onClick={() => removeReminder(reminder.id)}
+                  disabled={removingId !== null}
                   aria-label={`Remove ${reminder.name}`}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-reject/15 bg-reject/5 px-3 py-2 text-xs font-[PoppinsBold] text-reject transition hover:bg-reject/10 sm:text-xs"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-reject/15 bg-reject/5 px-3 py-2 text-xs font-[PoppinsBold] text-reject transition hover:bg-reject/10 disabled:cursor-not-allowed disabled:opacity-50 sm:text-xs"
                 >
-                  <Trash2 className="h-3.5 w-3.5" />
-                  Remove
+                  {removingId === reminder.id ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Trash2 className="h-3.5 w-3.5" />
+                  )}
+                  {removingId === reminder.id ? "Removing..." : "Remove"}
                 </button>
               </article>
             ))
@@ -596,6 +627,7 @@ const Notification = () => {
           reminder={editingReminder}
           onClose={closeModal}
           onSave={saveReminder}
+          saving={saving}
           serverError={saveError}
         />
       )}

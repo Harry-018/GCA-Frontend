@@ -280,6 +280,7 @@ const ForgotPassword = () => {
                         error={error}
                         message={message}
                         submitLabel="SEND CODE"
+                        submitting={submitting}
                       />
                     )}
 
@@ -301,6 +302,7 @@ const ForgotPassword = () => {
                         error={error}
                         message={message}
                         submitLabel="VERIFY CODE"
+                        submitting={submitting}
                       />
                     )}
 
@@ -329,6 +331,7 @@ const ForgotPassword = () => {
                         error={error}
                         message={message}
                         submitLabel="RESET PASSWORD"
+                        submitting={submitting}
                       />
                     )}
                   </div>

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Loader2 } from "lucide-react";
 
 import { getStudentLabel } from "./formUtils";
 
@@ -52,6 +53,7 @@ const ReviewFormModal = ({
   data = {},
   gradeLevels = [],
   paymentOptionsMap = {},
+  submitting = false,
 }) => {
   const [isDownloading, setIsDownloading] = useState(false);
 
@@ -536,9 +538,11 @@ const ReviewFormModal = ({
             <button
               type="button"
               onClick={onSubmit}
-              className="w-full rounded-md bg-parent-green px-5 py-2.5 text-xs font-[PoppinsBold] uppercase text-white shadow-sm transition hover:bg-parent-accent sm:w-auto"
+              disabled={submitting}
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-parent-green px-5 py-2.5 text-xs font-[PoppinsBold] uppercase text-white shadow-sm transition hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
-              Submit
+              {submitting && <Loader2 size={14} className="animate-spin" />}
+              {submitting ? "Submitting..." : "Submit"}
             </button>
           </div>
         </div>

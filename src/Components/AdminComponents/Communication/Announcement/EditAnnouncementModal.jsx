@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 
 import {
   ANNOUNCEMENT_TIME_OPTIONS,
@@ -21,6 +21,7 @@ const emptyForm = {
 const EditAnnouncementModal = ({ isOpen, onClose, onSave, announcement }) => {
   const [formData, setFormData] = useState(emptyForm);
   const [timeError, setTimeError] = useState("");
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (announcement) {
@@ -48,8 +49,10 @@ const EditAnnouncementModal = ({ isOpen, onClose, onSave, announcement }) => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (saving) return;
 
     if (
       !isAllowedAnnouncementTime(formData.startTime) ||
@@ -64,12 +67,17 @@ const EditAnnouncementModal = ({ isOpen, onClose, onSave, announcement }) => {
       return;
     }
 
-    onSave?.({
-      ...announcement,
-      ...formData,
-      startTime: normalizeAnnouncementTime(formData.startTime),
-      endTime: normalizeAnnouncementTime(formData.endTime),
-    });
+    try {
+      setSaving(true);
+      await onSave?.({
+        ...announcement,
+        ...formData,
+        startTime: normalizeAnnouncementTime(formData.startTime),
+        endTime: normalizeAnnouncementTime(formData.endTime),
+      });
+    } finally {
+      setSaving(false);
+    }
   };
 
   if (!isOpen) return null;
@@ -236,16 +244,19 @@ const EditAnnouncementModal = ({ isOpen, onClose, onSave, announcement }) => {
             <button
               type="button"
               onClick={onClose}
-              className="w-1/2 rounded-full border border-parent-accent/25 px-4 py-2 text-xs font-[Poppins] text-gray-500 transition-colors hover:bg-gray-100"
+              disabled={saving}
+              className="w-1/2 rounded-full border border-parent-accent/25 px-4 py-2 text-xs font-[Poppins] text-gray-500 transition-colors hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Cancel
             </button>
 
             <button
               type="submit"
-              className="w-1/2 rounded-full bg-parent-green px-4 py-2 text-xs font-[Poppins] text-white transition-colors hover:bg-parent-accent"
+              disabled={saving}
+              className="inline-flex w-1/2 items-center justify-center gap-1.5 rounded-full bg-parent-green px-4 py-2 text-xs font-[Poppins] text-white transition-colors hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Save
+              {saving && <Loader2 size={13} className="animate-spin" />}
+              {saving ? "Saving..." : "Save"}
             </button>
           </div>
         </form>

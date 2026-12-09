@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
+import { Loader2 } from "lucide-react";
 
 const ChangeTeacherModal = ({
   teachers = [],
   currentTeacherId,
   onCancel,
   onChange,
+  saving = false,
 }) => {
   const [selectedTeacherId, setSelectedTeacherId] = useState("");
 
@@ -17,7 +19,7 @@ const ChangeTeacherModal = ({
   }, [currentTeacherId]);
 
   const handleChange = () => {
-    if (!selectedTeacherId) return;
+    if (!selectedTeacherId || saving) return;
 
     onChange(Number(selectedTeacherId));
   };
@@ -59,18 +61,20 @@ const ChangeTeacherModal = ({
           <button
             type="button"
             onClick={onCancel}
-            className="h-10 flex-1 rounded-full border border-parent-accent/25 bg-transparent font-[Poppins] text-xs text-gray-600 transition hover:bg-gray-100"
+            disabled={saving}
+            className="h-10 flex-1 rounded-full border border-parent-accent/25 bg-transparent font-[Poppins] text-xs text-gray-600 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>
 
           <button
             type="button"
-            disabled={!selectedTeacherId}
+            disabled={!selectedTeacherId || saving}
             onClick={handleChange}
-            className="h-10 flex-1 rounded-full bg-parent-green font-[Poppins] text-xs text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-parent-green font-[Poppins] text-xs text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Change
+            {saving && <Loader2 size={13} className="animate-spin" />}
+            {saving ? "Changing..." : "Change"}
           </button>
         </div>
       </div>

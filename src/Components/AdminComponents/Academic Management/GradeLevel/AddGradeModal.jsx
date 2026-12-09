@@ -1,4 +1,5 @@
 import React from "react";
+import { Loader2 } from "lucide-react";
 
 const AddGradeLevelModal = ({
   isOpen,
@@ -51,8 +52,9 @@ const AddGradeLevelModal = ({
             type="button"
             onClick={onAdd}
             disabled={!selectedGradeLevel || isSubmitting}
-            className="w-1/2 rounded-full bg-parent-green py-1.5 text-xs font-[Poppins] text-white hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex w-1/2 items-center justify-center gap-1.5 rounded-full bg-parent-green py-1.5 text-xs font-[Poppins] text-white hover:bg-parent-accent disabled:cursor-not-allowed disabled:opacity-40"
           >
+            {isSubmitting && <Loader2 size={13} className="animate-spin" />}
             {isSubmitting ? "Adding..." : "Add"}
           </button>
         </div>

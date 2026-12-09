@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Loader2 } from "lucide-react";
 
 const REASON_OPTIONS = [
   "Account policy violation",
@@ -23,6 +23,8 @@ const UserActionModal = ({
   onReasonChange,
   customReason = "",
   onCustomReasonChange,
+  loading = false,
+  loadingLabel = "Processing...",
 }) => {
   const [isReasonOpen, setIsReasonOpen] = useState(false);
 
@@ -137,7 +139,8 @@ const UserActionModal = ({
           <button
             type="button"
             onClick={handleClose}
-            className="flex h-9 flex-1 items-center justify-center rounded-full border border-parent-accent/25 bg-transparent font-[Poppins] text-xs text-gray-500 transition hover:bg-gray-100"
+            disabled={loading}
+            className="flex h-9 flex-1 items-center justify-center rounded-full border border-parent-accent/25 bg-transparent font-[Poppins] text-xs text-gray-500 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>
@@ -145,14 +148,15 @@ const UserActionModal = ({
           <button
             type="button"
             onClick={handleConfirm}
-            disabled={isConfirmDisabled}
-            className={`flex h-9 flex-1 items-center justify-center rounded-full font-[Poppins] text-xs text-white transition disabled:cursor-not-allowed disabled:opacity-50 ${
+            disabled={isConfirmDisabled || loading}
+            className={`flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full font-[Poppins] text-xs text-white transition disabled:cursor-not-allowed disabled:opacity-50 ${
               danger
                 ? "bg-reject hover:bg-reject/80"
                 : "bg-parent-green hover:bg-parent-accent"
             }`}
           >
-            {confirmLabel}
+            {loading && <Loader2 size={13} className="animate-spin" />}
+            {loading ? loadingLabel : confirmLabel}
           </button>
         </div>
       </div>

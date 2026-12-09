@@ -1,4 +1,5 @@
 import React from "react";
+import { Loader2 } from "lucide-react";
 
 const ApprovedModal = ({
   title,
@@ -7,6 +8,7 @@ const ApprovedModal = ({
   onConfirm,
   onCancel,
   danger = false,
+  loading = false,
 }) => {
 
   return (
@@ -25,7 +27,8 @@ const ApprovedModal = ({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-full border border-gray-400 px-5 py-1.5 text-md font-[Poppins] text-gray-500 transition hover:bg-gray-100"
+            disabled={loading}
+            className="rounded-full border border-gray-400 px-5 py-1.5 text-md font-[Poppins] text-gray-500 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
           >
             CANCEL
           </button>
@@ -33,12 +36,14 @@ const ApprovedModal = ({
           <button
             type="button"
             onClick={onConfirm}
-            className={`rounded-full px-6 py-1.5 text-md font-[Poppins] text-white transition ${
+            disabled={loading}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-full px-6 py-1.5 text-md font-[Poppins] text-white transition disabled:cursor-not-allowed disabled:opacity-50 ${
               danger
                 ? "bg-reject hover:bg-reject/80"
                 : "bg-parent-green hover:bg-parent-accent"
             }`}
           >
+            {loading && <Loader2 size={14} className="animate-spin" />}
             {confirmLabel}
           </button>
         </div>

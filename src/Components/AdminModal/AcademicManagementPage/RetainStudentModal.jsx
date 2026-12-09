@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { X } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 
 const RetainStudentModal = ({
   isOpen,
@@ -160,8 +160,9 @@ const RetainStudentModal = ({
             type="button"
             disabled={!selectedAcademicPlacement || submitting}
             onClick={handleRetain}
-            className="rounded-full bg-reject px-5 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-reject px-5 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
+            {submitting && <Loader2 size={13} className="animate-spin" />}
             {submitting ? "Retaining..." : "Retain Students"}
           </button>
         </div>

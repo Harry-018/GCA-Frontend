@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { X } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 
 const GRADE_ORDER_BY_NAME = {
   nursery: 1,
@@ -224,8 +224,9 @@ const PromoteStudentModal = ({
             type="button"
             disabled={!selectedAcademicPlacement || submitting}
             onClick={handlePromote}
-            className="rounded-full bg-parent-green px-5 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-parent-green px-5 py-2 text-xs text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
+            {submitting && <Loader2 size={13} className="animate-spin" />}
             {submitting ? "Promoting..." : "Promote Students"}
           </button>
         </div>
