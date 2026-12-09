@@ -73,7 +73,6 @@ const ScheduleSetUp = () => {
   const level = searchParams.get("level") || "";
   const section = searchParams.get("section") || "";
   const schoolYear = searchParams.get("schoolYear") || "—";
-  const schoolYearId = searchParams.get("school_year_id") || "";
 
   const [activeDay, setActiveDay] = useState("monday");
   const [isScheduleOpen, setIsScheduleOpen] = useState(false);
@@ -199,7 +198,7 @@ const ScheduleSetUp = () => {
     }
     try {
       setSavingAdd(true);
-      const result = await createSchedule({
+      await createSchedule({
         section_id: sectionId,
         subject_id: Number(formData.subject),
         teacher_id: Number(formData.teacher),

@@ -2,7 +2,6 @@ import { NavLink, useNavigate } from "react-router-dom";
 import {
   Bus,
   CheckCircle,
-  GraduationCap,
   Home,
   LogIn,
   School,

@@ -56,21 +56,35 @@ const Activities = ({ title, activities = [] }) => {
   const galleryRef = useRef(null);
 
   useEffect(() => {
+    const gallery = galleryRef.current;
+
+    if (!gallery) return undefined;
+
     const measure = () => {
-      const gallery = galleryRef.current;
-
-      if (!gallery) return;
-
       const fullHeight = gallery.scrollHeight;
 
       setContentHeight(fullHeight);
       setCanExpand(fullHeight > COLLAPSED_HEIGHT);
     };
 
-    measure();
+    // Defer the first read until layout is settled, then keep re-measuring so
+    // the button appears even if the gallery mounts inside a hidden container
+    // or the cards reflow when the viewport changes.
+    const frame = requestAnimationFrame(measure);
+    const observer = new ResizeObserver(measure);
+
+    observer.observe(gallery);
+    if (gallery.firstElementChild) {
+      observer.observe(gallery.firstElementChild);
+    }
+
     window.addEventListener("resize", measure);
 
-    return () => window.removeEventListener("resize", measure);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, [activities.length]);
 
   if (!activities.length) return null;

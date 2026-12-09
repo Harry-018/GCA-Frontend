@@ -23,10 +23,6 @@ const SectionToolbar = ({
     return "School year unavailable";
   };
 
-  const selectedYear = schoolYears.find(
-    (year) => String(year.school_year_id) === String(selectedSchoolYearId),
-  );
-
   return (
     <div className="flex min-h-11 max-w-full flex-wrap items-center gap-2 px-4 py-1">
       <h2 className="text-md font-[PoppinsBold] text-parent-green">

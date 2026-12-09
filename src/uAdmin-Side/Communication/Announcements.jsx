@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import Header from "../../Components/AdminComponents/Communication/Announcement/Header";
-import SchoolYearLabel from "../../Components/AdminComponents/Academic Management/Schedule/SchoolYearLabel";
 import YearCard from "../../Components/AdminComponents/Communication/Announcement/YearCard";
 import AdminPageSkeleton from "../../Components/AdminPageSkeleton.jsx";
 

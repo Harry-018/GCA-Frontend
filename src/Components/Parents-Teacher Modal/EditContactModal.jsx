@@ -3,10 +3,8 @@ import React from "react";
 const EditContactModal = ({
   contactNo,
   email,
-  address,
   onContactNoChange,
   onEmailChange,
-  onAddressChange,
   onCancel,
   onSave,
   saving = false,

@@ -1,10 +1,10 @@
 const ACADEMIC_TILTS = [
-  "-rotate-1",
-  "rotate-1",
-  "-rotate-2",
+  "-rotate-3",
   "rotate-2",
-  "rotate-1",
+  "-rotate-2",
+  "rotate-3",
   "-rotate-1",
+  "rotate-2",
 ];
 
 const AcademicCard = ({ card, image, index = 0 }) => {
@@ -23,6 +23,10 @@ const AcademicCard = ({ card, image, index = 0 }) => {
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-linear-to-b from-transparent to-egg-dark" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_0_0_1px_rgba(255,255,255,0.12),inset_0_-28px_40px_rgba(0,0,0,0.28)]"
+      />
 
       <div className="relative z-10 flex h-full flex-col justify-end gap-y-2">
         <span className="inline-block w-fit rounded-full bg-swamp-green/40 px-3 py-1 text-xs backdrop-blur-sm transition-all duration-300 group-hover:px-2 group-hover:py-0.5 group-hover:text-[10px] lg:text-sm lg:group-hover:text-[11px]">
