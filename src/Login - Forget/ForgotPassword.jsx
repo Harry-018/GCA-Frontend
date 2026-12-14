@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import LoginHeader from "../Components/LoginHeader.jsx";
 import HomeSidebar from "../Components/HomeSidebar.jsx";
 import Copyright from "../Components/Copyright.jsx";
+import Seo from "../Components/Seo.jsx";
 import {
   EmailStep,
   OtpStep,
@@ -233,6 +234,8 @@ const ForgotPassword = () => {
 
   return (
     <>
+      <Seo title="Forgot Password" noindex path="/forgot-password" />
+
       <LoginHeader onMenuToggle={() => setSidebarOpen(true)} />
 
       <HomeSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />

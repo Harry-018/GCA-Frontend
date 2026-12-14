@@ -24,6 +24,7 @@ import {
 import { Bus, GraduationCap } from "lucide-react";
 import { optimizeCloudinaryImage } from "../lib/cloudinary.js";
 import BackToTopButton from "../Components/BackToTopButton.jsx";
+import Seo from "../Components/Seo.jsx";
 
 const HomePage = () => {
   const { banner, acadprog, childact, missionvision, reasons, video, faqs } =
@@ -40,6 +41,12 @@ const HomePage = () => {
 
   return (
     <div className="flex h-full w-full flex-col">
+      <Seo
+        description="Grace Christian Academy nurtures joyful learners through faith, character, and meaningful discovery in Trece Martires, Cavite. Explore our academic programs, admission, tuition, and transportation services."
+        image="/image/kinder.webp"
+        path="/"
+      />
+
       <LoginHeader onMenuToggle={() => setSidebarOpen(true)} />
 
       <HomeSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />

@@ -9,6 +9,7 @@ import HomeSidebar from "../Components/HomeSidebar.jsx";
 import { TuitionContentSkeleton } from "../Components/LandingpageComponents/LandingPageSkeletons.jsx";
 import BackToTopButton from "../Components/BackToTopButton.jsx";
 import LandingPageHeader from "../Components/LandingpageComponents/LandingPageHeader.jsx";
+import Seo from "../Components/Seo.jsx";
 
 const PAGE_TITLE = "TUITION FEES";
 
@@ -109,6 +110,13 @@ const TuitionPage = () => {
 
   return (
     <div className="flex min-h-dvh w-full flex-col">
+      <Seo
+        title="Tuition & Fees"
+        description="View the tuition and fee breakdown for each grade level at Grace Christian Academy in Trece Martires, Cavite, including payment options and miscellaneous fees."
+        image="/image/money.webp"
+        path="/tuitionfee"
+      />
+
       <LoginHeader onMenuToggle={() => setSidebarOpen(true)} />
 
       <HomeSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />

@@ -5,6 +5,7 @@ import {
   verifyAccountInvitation,
   activateAccount,
 } from "../api/accountInvitation.js";
+import Seo from "../Components/Seo.jsx";
 
 const AccountActivation = () => {
   const [searchParams] = useSearchParams();
@@ -137,6 +138,8 @@ const AccountActivation = () => {
 
   return (
     <div className="flex min-h-dvh items-center justify-center bg-egg px-4 font-[Poppins]">
+      <Seo title="Account Activation" noindex path="/account-activation" />
+
       <div className="w-full max-w-md rounded-2xl border border-parent-accent/15 bg-bone p-6 shadow-lg ring-1 ring-parent-accent/10">
         <div className="mb-6 text-center">
           <h1 className="font-[PoppinsBold] text-lg text-parent-green">

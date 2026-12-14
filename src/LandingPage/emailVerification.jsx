@@ -4,6 +4,7 @@ import {
   sendVerification,
   verifyOtp,
 } from "../requests/emailVerificationRequests.js";
+import Seo from "../Components/Seo.jsx";
 
 const EmailVerificationPage = () => {
   const navigate = useNavigate();
@@ -95,6 +96,8 @@ const EmailVerificationPage = () => {
 
   return (
     <div className="flex min-h-dvh items-center justify-center bg-[#eeece8] px-4 font-[Poppins]">
+      <Seo title="Verify Email" noindex path="/email-verification" />
+
       <div className="w-full max-w-md rounded-xl bg-bone p-6 shadow-sm sm:p-8">
         {/* Header */}
         <div className="mb-6 text-center">

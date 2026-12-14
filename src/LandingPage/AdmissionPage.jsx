@@ -11,6 +11,7 @@ import Footer from "../Components/Footer";
 import { FileBadge, Camera, FileEdit } from "lucide-react";
 import BackToTopButton from "../Components/BackToTopButton.jsx";
 import LandingPageHeader from "../Components/LandingpageComponents/LandingPageHeader.jsx";
+import Seo from "../Components/Seo.jsx";
 
 const PAGE_TITLE = "ADMISSION";
 
@@ -22,6 +23,13 @@ const AdmissionPage = () => {
 
   return (
     <div className="flex min-h-dvh w-full flex-col">
+      <Seo
+        title="Admission"
+        description="Apply to Grace Christian Academy in Trece Martires, Cavite. Learn about admission requirements, the enrollment process, and important school dates."
+        image="/image/sb.webp"
+        path="/admission"
+      />
+
       <LoginHeader onMenuToggle={() => setSidebarOpen(true)} />
 
       <HomeSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />

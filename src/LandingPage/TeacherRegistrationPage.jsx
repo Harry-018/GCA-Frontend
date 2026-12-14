@@ -4,6 +4,7 @@ import {
   verifyTeacherRegistration,
   submitTeacherRegistration,
 } from "../api/teacherRegistration";
+import Seo from "../Components/Seo.jsx";
 
 const TeacherRegistrationPage = () => {
   const [searchParams] = useSearchParams();
@@ -185,6 +186,8 @@ const TeacherRegistrationPage = () => {
 
   return (
     <div className="min-h-dvh bg-egg px-4 py-10">
+      <Seo title="Teacher Registration" noindex path="/teacher-registration" />
+
       <div className="mx-auto max-w-4xl rounded-xl bg-bone p-6 shadow-md md:p-8">
         {/* Header */}
         <div className="mb-8 border-b border-gray-200 pb-5">

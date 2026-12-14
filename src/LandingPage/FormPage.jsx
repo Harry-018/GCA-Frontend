@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useNavigate, useLoaderData, useBlocker } from "react-router-dom";
 import { applyApplication } from "../requests/preEnrollmentRequests";
 import LoginHeader from "../Components/LoginHeader";
+import Seo from "../Components/Seo.jsx";
 import Footer from "../Components/Footer";
 import StudentInfo from "../Components/LandingpageComponents/Form/StudentInfo";
 import ReviewFormModal from "../Components/LandingpageComponents/Form/ReviewFormModal";
@@ -548,6 +549,8 @@ function FormPage() {
 
   return (
     <div className="flex min-h-screen w-full flex-col">
+      <Seo title="Enrollment Form" noindex path="/enrollmentform" />
+
       <LoginHeader />
 
       <div className="flex w-full flex-1 flex-col overflow-x-hidden">

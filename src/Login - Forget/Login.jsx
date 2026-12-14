@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import LoginHeader from "../Components/LoginHeader.jsx";
 import HomeSidebar from "../Components/HomeSidebar.jsx";
 import Copyright from "../Components/Copyright.jsx";
+import Seo from "../Components/Seo.jsx";
 import logImg from "../assets/log.jpg";
 import logoImg from "../assets/logowbg.png";
 
@@ -72,6 +73,8 @@ const Login = () => {
 
   return (
     <>
+      <Seo title="Login" noindex path="/login" />
+
       <LoginHeader onMenuToggle={() => setSidebarOpen(true)} />
       <HomeSidebar
         open={sidebarOpen}

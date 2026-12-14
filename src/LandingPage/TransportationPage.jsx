@@ -12,6 +12,7 @@ import LandingPageHeader from "../Components/LandingpageComponents/LandingPageHe
 import { getTransportation } from "../requests/transporationRequests.js";
 import BackToTopButton from "../Components/BackToTopButton.jsx";
 import { formatCurrency, formatDistanceKm } from "../lib/formatters.js";
+import Seo from "../Components/Seo.jsx";
 
 const PAGE_TITLE = "TRANSPORTATION";
 
@@ -119,6 +120,13 @@ const TransportationPage = () => {
 
   return (
     <div className="flex min-h-dvh w-full flex-col">
+      <Seo
+        title="Transportation"
+        description="Learn about the school bus routes, service areas, and transportation fees offered by Grace Christian Academy in Trece Martires, Cavite."
+        image="/image/sb.webp"
+        path="/transport"
+      />
+
       <LoginHeader onMenuToggle={() => setSidebarOpen(true)} />
 
       <HomeSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
